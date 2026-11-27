@@ -124,5 +124,32 @@ class T(unittest.TestCase):
         defs = json.loads((ROOT / "schema" / "contracts.schema.json").read_text(encoding="utf-8"))["$defs"]
         errs = []; _check(d, defs["RoutingDecision"], "$", errs); self.assertEqual(errs, [])
 
+    def test_expand_pass_restores_length(self):
+        from cognitive_engine.runtime import execute
+
+        class Short(MockModel):
+            def __init__(self): self.calls = []; self.name = "short"
+
+            def complete(self, prompt, system=None):
+                self.calls.append((system or "")[:12])
+                if system and "严格的审核者" in system:
+                    return {"text": "问题清单：删除一处。\n\n修订全文\n\n短稿。", "usage": {"total_tokens": 5}}
+                if system and "补足" in system:
+                    return {"text": "长稿" * 300, "usage": {"total_tokens": 7}}
+                return {"text": "草稿内容" * 100, "usage": {"total_tokens": 6}}
+
+        t = normalize({"objective": "写", "inputs": {"material": [{"name": "甲"}]},
+                       "assertions": [{"type": "min_chars", "value": 480}]})
+        m = Short()
+        rec = execute(m, t, "composition", plan=[], verify=True)
+        self.assertEqual([p["stage"] for p in rec["passes"]], ["draft", "verify", "expand"])
+        self.assertGreaterEqual(len(rec["output"]), 480)
+        self.assertEqual(rec["usage"]["total_tokens"], 18)
+
+        m2 = Short()
+        t2 = normalize({"objective": "写", "inputs": {}, "assertions": []})
+        rec2 = execute(m2, t2, "composition", plan=[], verify=True)
+        self.assertEqual([p["stage"] for p in rec2["passes"]], ["draft", "verify"])
+
 if __name__ == "__main__":
     unittest.main()

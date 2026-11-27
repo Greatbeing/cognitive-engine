@@ -40,7 +40,10 @@ def normalize(task: dict | str) -> dict:
     t = {"id": task.get("id") or f"task-{uuid.uuid4().hex[:8]}", "objective": task["objective"].strip(),
          "inputs": task.get("inputs", {}), "constraints": task.get("constraints", {}),
          "risk_class": task.get("risk_class"), "success_criteria": task.get("success_criteria", []),
-         "budget": task.get("budget", {"max_steps": 6})}
+         "budget": task.get("budget", {"max_steps": 6}),
+         # passthrough fields used by the evaluator; losing them silently breaks length targets
+         "assertions": task.get("assertions", []), "domain": task.get("domain"),
+         "split": task.get("split"), "trap": task.get("trap")}
     if not t["objective"]:
         raise ValueError("empty objective")
     return t

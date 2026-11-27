@@ -50,6 +50,33 @@ def load_task_file(path) -> list[dict]:
 
 
 # ------------------------------------------------------------ objective scoring
+def objective_violations(task: dict, text: str) -> list[str]:
+    """Machine-measured problems, worded so a model can fix them directly."""
+    out = []
+    for a in task.get("assertions", []):
+        if check(a, text) is not False:
+            continue
+        t = a["type"]
+        if t == "numbers_from_material":
+            allowed = set(re.findall(r"\d+(?:\.\d+)?", a.get("value") or ""))
+            extra = sorted(set(re.findall(r"\d+(?:\.\d+)?", text)) - allowed)
+            if extra:
+                out.append("以下数字在素材中不存在，属于编造，必须删掉或改写成素材里确有的说法：" + "、".join(extra))
+        elif t == "uses_all":
+            miss = [x for x in a["value"] if x not in text]
+            if miss:
+                out.append("缺少这些素材要素，必须补入（原样引用）:" + "、".join(miss))
+        elif t == "no_regex":
+            hits = sorted(set(re.findall(a["value"], text)))
+            if hits:
+                out.append("出现了不应出现的表达，必须删除或改写:" + "、".join(h[:20] for h in hits[:5]))
+        elif t == "max_named_people":
+            out.append("出现了素材之外的人物，必须删掉或改写为素材中已有的人物。")
+        elif t in ("min_chars", "max_chars"):
+            out.append(f"字数不符合要求：当前 {_chars(text)} 字，要求 {a.get('value')}。")
+    return out
+
+
 def usage_tokens(usage: dict) -> int:
     """Prefer the provider's total; never add prompt+completion on top of it (double counting)."""
     if isinstance(usage.get("total_tokens"), int):
@@ -124,6 +151,7 @@ def run_benchmark(tasks, registry: Registry, model, out_dir: str | Path, conditi
                 # composition is a genuine two-pass run (draft -> independent verify -> repair),
                 # not only a longer prompt. The extra call is a real cost and is reported as such.
                 rec = execute(model, task, cond_eff, trace, verify=(cond_eff == "composition"),
+                              repair=(objective_violations if cond_eff == "composition" else None),
                               registry=registry, plan=plan)
                 s = score_output(task, rec["output"]) if not rec["error"] else {"pass_rate": 0.0, "success": False, "failed": ["error"]}
                 rows.append({"task": task["id"], "condition": cond, "effective": cond_eff, "trial": trial,

@@ -94,7 +94,42 @@ VERIFY_PROMPT = """你是一名严格的审核者，不是作者。给你一份�
 4. 矛盾：素材之间是否有互相冲突的说法？草稿是否只取一说当事实？应同时呈现或注明分歧。
 5. 未证实：素材中的传言、听说、指控，草稿是否写成了事实？须加限定语。
 6. 套话：删掉空泛的升华和套话。
+
+长度硬要求：修订全文的字数不得低于原稿的 90%。删除违规内容导致变短时，必须用素材里已有的其他细节（动作、场景、时间、引语）补足，**不得为了凑字数新增任何素材之外的事实、数字或人物**。
+
 先输出"问题清单"（每条一行，指出位置和改法），然后输出"修订全文"。修订全文里不要出现"审核""检查""问题清单"等字样，也不要在文中提及这次流程。"""
+
+EXPAND_PROMPT = """你是一名编辑。给你一份素材和一篇已经合规但过短的稿子，把它补足到要求的字数。
+硬规则：只能扩写素材里已有的人物、动作、场景、引语；**严禁新增任何素材之外的人物、数字、比例、事件、时间**；不得加入评论性升华和套话；保持原有结构。
+只输出补足后的全文，不要输出说明。"""
+
+
+REPAIR_PROMPT = """你是一名修订者。给你素材、一篇稿子和一份机器测出的问题清单。只修清单里列出的问题，其余内容保持不动。
+硬规则：不得新增素材之外的事实、数字、人物、时间；不得加入评论性升华和套话；篇幅不得明显缩短。
+只输出修订后的全文，不要输出说明或清单。"""
+
+
+def build_repair_prompt(task: dict, draft: str, issues: list[str]) -> tuple[str, str]:
+    mats = task.get("inputs", {}).get("material", [])
+    mat_txt = "\n".join("- " + "｜".join(str(m[k]) for k in ("tag", "name", "scene", "quote") if k in m) for m in mats)
+    user = (f"任务：{task['objective']}\n\n素材：\n{mat_txt}\n\n问题清单：\n"
+            + "\n".join(f"- {i}" for i in issues) + f"\n\n待修订的稿子：\n{draft}")
+    return REPAIR_PROMPT, user
+
+
+def _min_chars(task: dict) -> int | None:
+    for a in task.get("assertions", []):
+        if a.get("type") == "min_chars":
+            return a.get("value")
+    return None
+
+
+def build_expand_prompt(task: dict, draft: str, target: int) -> tuple[str, str]:
+    mats = task.get("inputs", {}).get("material", [])
+    mat_txt = "\n".join("- " + "｜".join(str(m[k]) for k in ("tag", "name", "scene", "quote") if k in m) for m in mats)
+    user = (f"任务：{task['objective']}\n\n目标字数：不少于 {target} 字。\n\n"
+            f"素材（唯一可用的内容来源）：\n{mat_txt}\n\n待补足的稿子：\n{draft}")
+    return EXPAND_PROMPT, user
 
 
 def _merge_usage(a: dict, b: dict) -> dict:
@@ -125,7 +160,12 @@ def build_verify_prompt(task: dict, draft: str) -> tuple[str, str]:
 
 
 def execute(model, task: dict, condition: str, trace_path: str | Path | None = None,
-            verify: bool = False, **kw) -> dict:
+            verify: bool = False, repair=None, **kw) -> dict:
+    """verify: draft -> independent verify -> repair -> length restore.
+    repair: optional callable(task, text) -> list[str] of machine-measured violations;
+    each round feeds the measured violations back for a targeted fix, which is the point of
+    having a runtime instead of a longer prompt.
+    """
     system, user = compile_prompt(task, condition, **kw)
     t0 = time.time()
     err, out, passes = None, {"text": "", "usage": {}}, []
@@ -136,9 +176,31 @@ def execute(model, task: dict, condition: str, trace_path: str | Path | None = N
         if verify:
             vsys, vuser = build_verify_prompt(task, out["text"])
             fix = model.complete(vuser, system=vsys)
-            out = {"text": _strip_checklist(fix["text"]), "usage": _merge_usage(out.get("usage", {}), fix.get("usage", {}))}
+            revised = _strip_checklist(fix["text"])
+            usage = _merge_usage(out.get("usage", {}), fix.get("usage", {}))
             passes.append({"stage": "verify", "usage": fix.get("usage", {}),
                            "prompt_sha": hashlib.sha256((vsys + vuser).encode()).hexdigest()[:12]})
+            # Measured violations drive a targeted repair, not another vague "check again".
+            if repair:
+                issues = repair(task, revised)
+                if issues:
+                    rsys, ruser = build_repair_prompt(task, revised, issues)
+                    rep = model.complete(ruser, system=rsys)
+                    revised = _strip_checklist(rep["text"])
+                    usage = _merge_usage(usage, rep.get("usage", {}))
+                    passes.append({"stage": "repair", "issues": issues, "usage": rep.get("usage", {}),
+                                   "prompt_sha": hashlib.sha256((rsys + ruser).encode()).hexdigest()[:12]})
+            # The verifier tends to shorten by deletion; restore length without new facts.
+            target = _min_chars(task)
+            floor = max(int(0.85 * len(out["text"])), target or 0)
+            if target and len(revised) < floor:
+                esys, euser = build_expand_prompt(task, revised, target)
+                exp = model.complete(euser, system=esys)
+                revised = _strip_checklist(exp["text"])
+                usage = _merge_usage(usage, exp.get("usage", {}))
+                passes.append({"stage": "expand", "usage": exp.get("usage", {}),
+                               "prompt_sha": hashlib.sha256((esys + euser).encode()).hexdigest()[:12]})
+            out = {"text": revised, "usage": usage}
     except Exception as e:  # failure is a result
         err = repr(e)
     rec = {"schema_version": "0.1", "type": "ExecutionTrace", "task_id": task["id"], "condition": condition,
