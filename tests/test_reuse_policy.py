@@ -86,6 +86,16 @@ class ReusePolicyTests(unittest.TestCase):
         self.assertEqual(result["action"], "build_gap")
         self.assertEqual(result["not_fit"], ["weak.match"])
 
+    def test_irrelevant_unreviewed_candidate_does_not_block_build_gap(self):
+        result = decide_reuse(
+            {"objective": "specialized task"},
+            [candidate("unrelated.tool", fit_score=0.1, license_status="review_required",
+                       security_status="review_required", compatibility="unknown")],
+        )
+        self.assertEqual(result["action"], "build_gap")
+        self.assertEqual(result["not_fit"], ["unrelated.tool"])
+        self.assertEqual(result["deferred"], [])
+
     def test_deterministic_tie_breaking(self):
         result = decide_reuse({"objective": "do task"},
                               [candidate("z.tool"), candidate("a.tool")])
