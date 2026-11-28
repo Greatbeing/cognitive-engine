@@ -48,6 +48,9 @@ def _assess(candidate: dict[str, Any], min_fit: float) -> dict[str, Any]:
     if compatibility == "incompatible":
         return {"id": cid, "status": "rejected", "fit_score": fit, "reasons": ["interface or runtime incompatible"]}
 
+    # Relevance is checked before trust gates: unrelated unreviewed assets
+    # must not block a legitimate build-gap decision.
+
     if license_status not in APPROVED_LICENSE:
         blockers.append("license review required")
     if security_status not in APPROVED_SECURITY:
