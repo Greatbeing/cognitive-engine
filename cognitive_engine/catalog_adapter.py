@@ -18,6 +18,7 @@ from typing import Any, Mapping
 _SHA40 = re.compile(r"^[a-f0-9]{40}$")
 _SHA64 = re.compile(r"^[a-f0-9]{64}$")
 _WORD = re.compile(r"[a-z0-9][a-z0-9._+-]*", re.I)
+_CJK = re.compile(r"[\\u3400-\\u9fff]+")
 _STOP_WORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from",
     "how", "in", "into", "is", "of", "on", "or", "the", "to", "with",
@@ -75,8 +76,16 @@ def _tokens(value: Any) -> set[str]:
         text = " ".join(str(item) for item in value)
     else:
         text = str(value or "")
-    return {token.casefold() for token in _WORD.findall(text)
-            if token.casefold() not in _STOP_WORDS and len(token) > 1}
+    tokens = {token.casefold() for token in _WORD.findall(text)
+              if token.casefold() not in _STOP_WORDS and len(token) > 1}
+    # Preserve Chinese-language retrieval with overlapping character bigrams.
+    # This is a deterministic baseline, not a substitute for evaluated semantic search.
+    for segment in _CJK.findall(text):
+        if len(segment) == 1:
+            tokens.add(segment)
+        else:
+            tokens.update(segment[index:index + 2] for index in range(len(segment) - 1))
+    return tokens
 
 
 def _fit_score(task: Mapping[str, Any], manifest: Mapping[str, Any]) -> float:
