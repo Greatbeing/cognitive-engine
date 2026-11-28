@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -113,6 +114,20 @@ class CatalogAdapterTests(unittest.TestCase):
         self.assertEqual(result["plan"][0]["primitive"], record["id"])
         self.assertEqual(result["plan"][0]["provenance"]["repository"], "example/report-tools")
         self.assertFalse(result["execution_authorized"])
+
+    @unittest.skipUnless(os.environ.get("AKB_CATALOG_PATH"), "real AKB snapshot not configured")
+    def test_real_phase_one_snapshot_loads_and_routes_fail_closed(self):
+        records = load_catalog_records(os.environ["AKB_CATALOG_PATH"])
+        self.assertEqual(len(records), 231)
+        task = {"id": "real-akb-snapshot", "objective": records[0]["name"]}
+        candidates = candidates_from_manifests(records, task)
+        self.assertEqual(len(candidates), 231)
+        self.assertTrue(all(len(item["provenance"]["commit_sha"]) == 40 for item in candidates))
+        result = route_with_catalog(task, Registry(), records)
+        self.assertEqual(result["catalog_candidate_count"], 231)
+        self.assertFalse(result["execution_authorized"])
+        self.assertEqual(result["status"], "abstain")
+        self.assertEqual(result["reuse_decision"]["action"], "defer")
 
     def test_catalog_candidates_are_not_executed_or_auto_trusted(self):
         record = manifest()
