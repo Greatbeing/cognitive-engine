@@ -1,0 +1,34 @@
+name: Python tests
+
+on:
+  push:
+    branches: [main, reuse-first-policy]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Greatbeing/AI-Knowledge-Bank
+          ref: 2af5b4622a2024bdf1ba56159d79bc6449c972ef
+          path: AI-Knowledge-Bank
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install AI Knowledge Bank importer dependencies
+        run: npm ci
+        working-directory: AI-Knowledge-Bank
+      - name: Export pinned AI Knowledge Bank catalog snapshot
+        run: node scripts/phase1-import.mjs --out data/phase1-catalog.snapshot.json
+        working-directory: AI-Knowledge-Bank
+      - name: Run unit tests and full catalog integration
+        env:
+          AKB_CATALOG_PATH: ${{ github.workspace }}/AI-Knowledge-Bank/data/phase1-catalog.snapshot.json
+        run: python -m unittest discover -s tests -v
