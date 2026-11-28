@@ -50,6 +50,9 @@ def _assess(candidate: dict[str, Any], min_fit: float) -> dict[str, Any]:
 
     # Relevance is checked before trust gates: unrelated unreviewed assets
     # must not block a legitimate build-gap decision.
+    if fit < min_fit:
+        return {"id": cid, "status": "not_fit", "fit_score": fit,
+                "reasons": [f"fit score {fit:.3f} is below threshold {min_fit:.3f}"]}
 
     if license_status not in APPROVED_LICENSE:
         blockers.append("license review required")
@@ -64,9 +67,6 @@ def _assess(candidate: dict[str, Any], min_fit: float) -> dict[str, Any]:
     if blockers:
         return {"id": cid, "status": "deferred", "fit_score": fit, "reasons": blockers}
 
-    if fit < min_fit:
-        return {"id": cid, "status": "not_fit", "fit_score": fit,
-                "reasons": [f"fit score {fit:.3f} is below threshold {min_fit:.3f}"]}
     if compatibility == "partial":
         return {"id": cid, "status": "adapt", "fit_score": fit,
                 "reasons": ["capability is relevant but requires an explicit adapter or modification"]}
