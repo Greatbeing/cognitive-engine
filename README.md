@@ -43,7 +43,7 @@ Let S_t be a versioned library of cognitive primitives and strategies, T_t the t
 - `docs/`: architecture and evolution
 - `spec/`: normative interface specifications
 - `tests/`: policy, contract, and adapter tests
-- `eval/`: evaluation methodology
+- `eval/`: evaluation methodology, including [EXP-003 reuse and learning protocol](eval/EXP-003-REUSE-LEARNING.md)
 - `ROADMAP.md`: staged delivery plan
 
 ## Milestones
