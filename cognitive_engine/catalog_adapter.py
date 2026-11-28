@@ -18,7 +18,7 @@ from typing import Any, Mapping
 _SHA40 = re.compile(r"^[a-f0-9]{40}$")
 _SHA64 = re.compile(r"^[a-f0-9]{64}$")
 _WORD = re.compile(r"[a-z0-9][a-z0-9._+-]*", re.I)
-_CJK = re.compile(r"[\\u3400-\\u9fff]+")
+_CJK = re.compile(r"[\u3400-\u9fff]+")
 _STOP_WORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from",
     "how", "in", "into", "is", "of", "on", "or", "the", "to", "with",
