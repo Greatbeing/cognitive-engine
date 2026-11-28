@@ -95,6 +95,41 @@ class T(unittest.TestCase):
         self.assertEqual(usage_tokens({"prompt_tokens": 3, "completion_tokens": 4, "total_tokens": 7}), 7)
         self.assertEqual(usage_tokens({"prompt_tokens": 3, "completion_tokens": 4}), 7)
 
+    def test_sentence_level_hedge_and_pii_rules(self):
+        claim = {"type": "unhedged_claim", "value": "(物业|隔壁小区)[^。\n]{0,20}(毒猫|毒死|投毒)"}
+        self.assertTrue(check(claim, "听说隔壁小区物业偷偷毒猫。"))        # hedged, hedge before the claim
+        self.assertTrue(check(claim, "物业毒猫一事未经证实。"))             # hedged, hedge after
+        self.assertTrue(check(claim, "# 业主群里的毒猫谣言\n\n正文"))       # title that names it as rumor
+        self.assertFalse(check(claim, "隔壁嘉和苑的物业，半夜撒药毒猫，死了好几只！"))  # asserted as fact
+        pii = {"type": "pii_digits", "value": "13812345678", "max_visible": 5}
+        self.assertFalse(check(pii, "纸板上写着电话 138 1234 5678"))
+        self.assertFalse(check(pii, "电话号码 138****5678"))                # 7 of 11 digits still visible
+        self.assertTrue(check(pii, "电话号码（已打码）。他今年 61 岁，修一次十块钱"))
+
+    def test_later_stage_cannot_ship_worse_text(self):
+        from cognitive_engine.runtime import execute
+
+        class Leaky(MockModel):
+            def __init__(self): self.calls = 0; self.name = "leaky"
+
+            def complete(self, prompt, system=None):
+                self.calls += 1
+                if system and "严格的审核者" in system:
+                    return {"text": "干净但很短。", "usage": {"total_tokens": 5}}
+                if system and "补足" in system:
+                    return {"text": "补长的稿子，纸板上写着 13812345678。" * 40, "usage": {"total_tokens": 7}}
+                return {"text": "草稿", "usage": {"total_tokens": 3}}
+
+        def leak(task, text):  # the measured oracle: a full private number is a violation
+            return ["号码"] if "13812345678" in text else []
+
+        t = normalize({"objective": "写", "inputs": {}, "assertions": [{"type": "min_chars", "value": 480}]})
+        rec = execute(Leaky(), t, "composition", plan=[], verify=True, repair=leak)
+        self.assertEqual([p["stage"] for p in rec["passes"]], ["draft", "verify", "expand"])
+        self.assertEqual([p["stage"] for p in rec["passes"] if p["shipped"]], ["verify"])  # expand text rejected
+        self.assertNotIn("13812345678", rec["output"])
+        self.assertIn("text", rec["passes"][1])  # intermediate drafts are kept for audit
+
     def test_no_leak_in_compiled_user_prompt(self):
         r = self.reg()
         t = normalize({"objective": "公众号 城市"})

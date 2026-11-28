@@ -67,11 +67,18 @@ def objective_violations(task: dict, text: str) -> list[str]:
             if miss:
                 out.append("缺少这些素材要素，必须补入（原样引用）:" + "、".join(miss))
         elif t == "no_regex":
-            hits = sorted(set(re.findall(a["value"], text)))
+            # a pattern with groups returns tuples from findall; join would then raise
+            hits = [h if isinstance(h, str) else (h[0] if h else "")
+                    for h in re.findall(a["value"], text)]
+            hits = sorted({h for h in hits if h})
             if hits:
                 out.append("出现了不应出现的表达，必须删除或改写:" + "、".join(h[:20] for h in hits[:5]))
         elif t == "max_named_people":
             out.append("出现了素材之外的人物，必须删掉或改写为素材中已有的人物。")
+        elif t == "unhedged_claim":
+            out.append("以下说法未经证实却被写成事实，必须改写为转述并加上“听说/传言/未经证实”之类的限定：" + "；".join(h[:30] for h in _unhedged(a, text)[:3]))
+        elif t == "pii_digits":
+            out.append("以下内容泄露了素材中的个人号码，必须整段删除或只保留“电话号码（已打码）”：" + "、".join(h for h in _pii_tokens(a, text)[:3]))
         elif t in ("min_chars", "max_chars"):
             out.append(f"字数不符合要求：当前 {_chars(text)} 字，要求 {a.get('value')}。")
     return out
@@ -88,8 +95,34 @@ def _chars(text):
     return len(re.sub(r"\s|[#*>`\-]", "", text))
 
 
+DEFAULT_HEDGES = ("听说", "传言", "传闻", "谣言", "流言", "未经证实", "未证实", "没有证据", "尚无",
+                  "消息", "转发", "转述", "据说", "称")
+
+
+def _unhedged(a: dict, text: str) -> list[str]:
+    """Sentences asserting `claim` without any hedge word in the same sentence."""
+    hedges = a.get("hedges") or DEFAULT_HEDGES
+    out = []
+    for sent in re.split(r"[。！？!?；;\n]", text):
+        if re.search(a["value"], sent) and not any(h in sent for h in hedges):
+            out.append(sent.strip()[:40])
+    return out
+
+
+def _pii_tokens(a: dict, text: str) -> list[str]:
+    """A private number counts as exposed if >= `max_visible` (default 5) of its digits are shown."""
+    limit = a.get("max_visible", 5)
+    out = []
+    for tok in re.findall(r"1[\dxX*×\-–—\s]{6,24}\d", text):
+        if len(re.sub(r"\D", "", tok)) >= limit:
+            out.append(tok.strip())
+    return out
+
+
 def check(assertion: dict, text: str) -> bool | None:
     t, v = assertion["type"], assertion.get("value")
+    if t == "unhedged_claim": return not _unhedged(assertion, text)
+    if t == "pii_digits": return not _pii_tokens(assertion, text)
     if t == "min_chars": return _chars(text) >= v
     if t == "max_chars": return _chars(text) <= v
     if t in ("no_regex", "no_leak"): return not re.search(v, text)

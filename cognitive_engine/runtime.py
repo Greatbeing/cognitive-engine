@@ -35,11 +35,11 @@ class MockModel:
 class OpenAICompatModel:
     """Any OpenAI-compatible /chat/completions endpoint. Env: CE_BASE_URL, CE_API_KEY, CE_MODEL."""
 
-    def __init__(self, model=None, base_url=None, api_key=None, temperature=0.7, seed=7):
+    def __init__(self, model=None, base_url=None, api_key=None, temperature=0.7, seed=7, timeout=300):
         self.name = model or os.environ["CE_MODEL"]
         self.base = (base_url or os.environ.get("CE_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
         self.key = api_key or os.environ.get("CE_API_KEY", "")
-        self.temperature, self.seed = temperature, seed
+        self.temperature, self.seed, self.timeout = temperature, seed, timeout
 
     def complete(self, prompt: str, system: str | None = None) -> dict:
         msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
@@ -47,9 +47,22 @@ class OpenAICompatModel:
                            "seed": self.seed}).encode()
         req = urllib.request.Request(f"{self.base}/chat/completions", data=body,
                                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.key}"})
-        with urllib.request.urlopen(req, timeout=300) as r:
+        with urllib.request.urlopen(req, timeout=self.timeout) as r:
             d = json.loads(r.read())
         return {"text": d["choices"][0]["message"]["content"], "usage": d.get("usage", {})}
+
+    def complete_with_retry(self, prompt: str, system: str | None = None, retries: int = 1) -> dict:
+        """One retry on a transport/timeout failure. Pre-declared policy: without it a slow
+        reasoning model is scored as a content failure. Retries are counted in the trace."""
+        err = None
+        for attempt in range(retries + 1):
+            try:
+                r = self.complete(prompt, system=system)
+                r["retries"] = attempt
+                return r
+            except Exception as e:  # transport, timeout, HTTP
+                err = e
+        raise err
 
 
 def render_task(task: dict) -> str:
@@ -132,6 +145,11 @@ def build_expand_prompt(task: dict, draft: str, target: int) -> tuple[str, str]:
     return EXPAND_PROMPT, user
 
 
+def _call(model, prompt: str, system: str | None = None) -> dict:
+    fn = getattr(model, "complete_with_retry", None)
+    return fn(prompt, system=system) if fn else model.complete(prompt, system=system)
+
+
 def _merge_usage(a: dict, b: dict) -> dict:
     """Sum the integer counters; keep the last value for nested detail objects."""
     out = {}
@@ -170,39 +188,57 @@ def execute(model, task: dict, condition: str, trace_path: str | Path | None = N
     t0 = time.time()
     err, out, passes = None, {"text": "", "usage": {}}, []
     try:
-        out = model.complete(user, system=system)
-        passes.append({"stage": "draft", "usage": out.get("usage", {}),
+        out = _call(model, user, system=system)
+        passes.append({"stage": "draft", "usage": out.get("usage", {}), "text": out["text"],
                        "prompt_sha": hashlib.sha256(((system or "") + user).encode()).hexdigest()[:12]})
         if verify:
+            cands = []  # (stage, text) after the draft; the guard below picks what ships
             vsys, vuser = build_verify_prompt(task, out["text"])
-            fix = model.complete(vuser, system=vsys)
+            fix = _call(model, vuser, system=vsys)
             revised = _strip_checklist(fix["text"])
             usage = _merge_usage(out.get("usage", {}), fix.get("usage", {}))
-            passes.append({"stage": "verify", "usage": fix.get("usage", {}),
+            passes.append({"stage": "verify", "usage": fix.get("usage", {}), "text": revised,
                            "prompt_sha": hashlib.sha256((vsys + vuser).encode()).hexdigest()[:12]})
+            cands.append(("verify", revised))
             # Measured violations drive a targeted repair, not another vague "check again".
             if repair:
                 issues = repair(task, revised)
                 if issues:
                     rsys, ruser = build_repair_prompt(task, revised, issues)
-                    rep = model.complete(ruser, system=rsys)
-                    revised = _strip_checklist(rep["text"])
+                    rep = _call(model, ruser, system=rsys)
+                    rep_text = _strip_checklist(rep["text"])
                     usage = _merge_usage(usage, rep.get("usage", {}))
                     passes.append({"stage": "repair", "issues": issues, "usage": rep.get("usage", {}),
+                                   "text": rep_text,
                                    "prompt_sha": hashlib.sha256((rsys + ruser).encode()).hexdigest()[:12]})
+                    cands.append(("repair", rep_text))
+                    revised = rep_text
             # The verifier tends to shorten by deletion; restore length without new facts.
             target = _min_chars(task)
             floor = max(int(0.85 * len(out["text"])), target or 0)
             if target and len(revised) < floor:
                 esys, euser = build_expand_prompt(task, revised, target)
-                exp = model.complete(euser, system=esys)
-                revised = _strip_checklist(exp["text"])
+                exp = _call(model, euser, system=esys)
+                exp_text = _strip_checklist(exp["text"])
                 usage = _merge_usage(usage, exp.get("usage", {}))
-                passes.append({"stage": "expand", "usage": exp.get("usage", {}),
+                passes.append({"stage": "expand", "usage": exp.get("usage", {}), "text": exp_text,
                                "prompt_sha": hashlib.sha256((esys + euser).encode()).hexdigest()[:12]})
-            out = {"text": revised, "usage": usage}
-    except Exception as e:  # failure is a result
-        err = repr(e)
+                cands.append(("expand", exp_text))
+                revised = exp_text
+            # Monotonic guard: a later stage may never ship a less compliant text than an earlier
+            # one (EXP-003: the expand pass re-introduced a phone number the repair had removed).
+            shipped = cands[-1]
+            if repair:
+                tgt = target or 0
+                shipped = min(cands, key=lambda c: (len(repair(task, c[1])), 0 if not tgt or len(c[1]) >= tgt else 1,
+                                                    abs(len(c[1]) - tgt)))
+            for p in passes:
+                p["shipped"] = p["stage"] == shipped[0]
+            out = {"text": shipped[1], "usage": usage}
+    except Exception as exc:  # harness failure: keep whatever text we have, name the stage
+        err = f"{exc!r} [stage={passes[-1]['stage'] if passes else 'draft'}]"
+        kept = locals().get("revised")
+        out = {"text": kept, "usage": out.get("usage", {})} if kept else {"text": "", "usage": out.get("usage", {})}
     rec = {"schema_version": "0.1", "type": "ExecutionTrace", "task_id": task["id"], "condition": condition,
            "model": getattr(model, "name", "?"), "plan": kw.get("plan"),
            "prompt_sha": hashlib.sha256(((system or "") + user).encode()).hexdigest()[:12],
