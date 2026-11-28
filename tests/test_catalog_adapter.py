@@ -65,6 +65,17 @@ class CatalogAdapterTests(unittest.TestCase):
         self.assertEqual(candidate["security_status"], "review_required")
         self.assertEqual(candidate["compatibility"], "unknown")
 
+    def test_fit_score_supports_chinese_task_and_manifest_text(self):
+        record = manifest(
+            name="报告摘要工具",
+            description="总结报告内容并提取关键发现。",
+            summary="总结报告",
+            tags=["报告摘要", "总结"],
+            use_cases=["总结报告"],
+        )
+        candidate = manifest_to_candidate(record, {"objective": "总结报告"})
+        self.assertEqual(candidate["fit_score"], 1.0)
+
     def test_rejects_mutable_or_incomplete_source_provenance(self):
         bad = manifest()
         bad["source"]["commit_sha"] = "main"
