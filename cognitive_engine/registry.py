@@ -70,10 +70,13 @@ class Registry:
         files = sorted(path.rglob("*.json")) if path.is_dir() else [path]
         reg = cls()
         for f in files:
-            if f.name == "core-proposal.json":  # proposal artifact, not a registry
+            if f.name in ("core-proposal.json", "STATS.json"):  # artifacts, not registries
                 continue
             data = json.loads(f.read_text(encoding="utf-8"))
-            for p in data if isinstance(data, list) else data.get("primitives", [data]):
+            prims = data if isinstance(data, list) else data.get("primitives")
+            if prims is None:  # a stats/artifact file, not a primitive collection
+                continue
+            for p in prims:
                 try:
                     reg.add(p)
                 except ValueError:

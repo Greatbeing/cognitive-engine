@@ -89,7 +89,13 @@ python cog_curate.py core 20                # emit a curated core-set proposal
 
 Current registry: **23 tested** atoms (each with a promotion record: who/when/why), 155 draft, 4 retired (single-clause or unsafe-without-sourcing), plus 4 general verification primitives. Tested families: 不收的收尾、典型画像、冷笔白描、反转揭底、命名、回环呼应、小处起笔、换层级、数据压舱、正经夸张、比喻、自嘲、金句断语、预设驳论.
 
-**The router only routes to the tested pool** — promotion has real consequences. See
+**The router only routes to the tested pool** — promotion has real consequences.
+
+**What `tested` means here:** passed curation review (an explicit, >=2-step, triggerable,
+testable operation). It does **not** mean an experiment has validated it. Each tested atom
+carries `reviewed.kind`: `review-only` (no run yet — currently all 22) or
+`review-only-with-source-evidence`. Real evidence comes only from an atom appearing in an
+evaluated plan; see `eval/NEGATIVE-RESULTS.md` for why we do not claim more than that. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the five acceptance criteria and the PR flow.
 
 ## What has been established (and what has not)

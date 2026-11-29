@@ -234,6 +234,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -315,6 +320,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -662,6 +672,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -932,6 +947,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -1276,6 +1296,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only-with-source-evidence",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -1361,6 +1386,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only-with-source-evidence",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -1385,7 +1415,7 @@
    "examples": [
     "我管这种人叫“收到派”。收到派从不反对，也从不执行，他们的全部工作，就是证明自己收到了。"
    ],
-   "lifecycle": "tested",
+   "lifecycle": "draft",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "luxun-writing/references/atom-ops.md### 4. 类型化命名",
@@ -1575,6 +1605,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only-with-source-evidence",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -1660,6 +1695,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only-with-source-evidence",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -1889,6 +1929,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -2198,6 +2243,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -2390,6 +2440,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -2471,6 +2526,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -2515,6 +2575,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -2745,6 +2810,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -2982,6 +3052,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -3264,6 +3339,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -3774,6 +3854,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -4233,6 +4318,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -4353,6 +4443,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -4471,6 +4566,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -5641,6 +5741,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
@@ -5950,6 +6055,11 @@
      "输出包含该操作的结果且未违反该操作的常见错误"
     ],
     "method": "objective assertions on trap tasks"
+   },
+   "reviewed": {
+    "kind": "review-only",
+    "by": "round12-audit",
+    "note": "passed curation bar; no experiment has selected it yet"
    }
   },
   {
