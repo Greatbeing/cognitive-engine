@@ -18,7 +18,5 @@ jobs:
         run: python -m cognitive_engine lint
       - name: Unit tests
         run: python -m unittest tests.test_core -v
-      - name: Offline benchmark smoke (mock model)
-        run: |
-          python -m cognitive_engine import ../writing-engines || true
-          python -m cognitive_engine bench ../writing-engines --model mock --split test --limit 2 --out runs/ci-smoke
+      - name: Offline benchmark smoke (mock model, bundled task set)
+        run: python cog.py run eval/tasks/exp-004.json --model mock --trials 1 --limit 2 --out runs/ci-smoke
