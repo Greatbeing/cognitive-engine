@@ -4,6 +4,8 @@
 > skills, multi-pass pipelines) actually beat strong baselines — with confidence intervals,
 > paired tasks, and honest negative results.
 
+**Start here: [eval/NEGATIVE-RESULTS.md](eval/NEGATIVE-RESULTS.md) — five controlled experiments, 700+ model calls, and the finding that structured prompt atoms showed no measurable gain over a strong prompt. What did replicate: an independent verify-and-repair loop catching privacy leaks that every single-pass condition leaked.**
+
 **Status:** research tool, v0.1. Four controlled experiments run (370 model calls).
 The headline claim of a "general cognitive engine" is **not yet supported**; what is
 supported and usable today is the evaluation harness. See `eval/DIAGNOSIS.md` and
