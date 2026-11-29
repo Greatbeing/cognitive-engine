@@ -130,6 +130,29 @@ class T(unittest.TestCase):
         self.assertNotIn("13812345678", rec["output"])
         self.assertIn("text", rec["passes"][1])  # intermediate drafts are kept for audit
 
+    def test_pipeline_failures_are_excluded_from_lift(self):
+        from cognitive_engine.evaluation import classify_failure, summarize
+        self.assertEqual(classify_failure("<HTTPError 402: 'Payment Required'>"), "quota")
+        self.assertEqual(classify_failure("TimeoutError('timed out') [stage=verify]"), "timeout")
+        self.assertIsNone(classify_failure(None))
+        rows = []
+        for i, cond in enumerate(["composition", "strong_long"]):
+            for t in ["a", "b"]:
+                for trial in range(2):
+                    rows.append({"task": t, "condition": cond, "effective": cond, "trial": trial,
+                                 "tokens": 100, "pass_rate": 1.0 if cond == "composition" else 0.5,
+                                 "success": cond == "composition", "failed": [], "failure_class": None})
+        # quota failures must not drag the comparison down
+        rows.append({"task": "a", "condition": "composition", "effective": "composition", "trial": 2,
+                     "tokens": 0, "pass_rate": 0.0, "success": False, "failed": [],
+                     "failure_class": "quota"})
+        rows.append({"task": "b", "condition": "strong_long", "effective": "strong_long", "trial": 2,
+                     "tokens": 0, "pass_rate": 0.0, "success": False, "failed": [],
+                     "failure_class": "quota"})
+        rep = summarize(rows)
+        self.assertEqual(rep["lift"]["strong_long"]["composition"]["verdict"], "lift")
+        self.assertIn("quota", rep["pipeline_failures"]["composition"])
+
     def test_no_leak_in_compiled_user_prompt(self):
         r = self.reg()
         t = normalize({"objective": "公众号 城市"})

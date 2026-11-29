@@ -6,7 +6,7 @@ import json
 import math
 import random
 import re
-from collections import defaultdict
+from collections import defaultdict, Counter
 from pathlib import Path
 
 from .registry import Registry
@@ -140,12 +140,38 @@ def check(assertion: dict, text: str) -> bool | None:
     return None  # manual / unsupported -> excluded from score
 
 
-def score_output(task: dict, text: str) -> dict:
+# ------------------------------------------------------------ failure classification
+def classify_failure(error: str | None) -> str | None:
+    """Pipeline failures are not model failures. EXP-004: 38x HTTP 402 made three tasks
+    score 0 for every condition and read as 'all strategies are bad' when the gateway had
+    simply run out of quota. Reports must separate these."""
+    if not error:
+        return None
+    e = error.lower()
+    if "402" in e or "payment" in e or "quota" in e or "insufficient" in e:
+        return "quota"
+    if "timeout" in e or "timed out" in e:
+        return "timeout"
+    if "401" in e or "403" in e or "unauthorized" in e or "forbidden" in e:
+        return "auth"
+    if "429" in e or "rate" in e:
+        return "rate_limit"
+    if "500" in e or "502" in e or "503" in e or "bad gateway" in e:
+        return "server"
+    if "connection" in e or "network" in e or "urlopen" in e or "urlerror" in e:
+        return "network"
+    return "harness_other"
+
+
+def score_output(task: dict, text: str, error: str | None = None) -> dict:
+    if error:
+        return {"pass_rate": None, "success": False, "failed": [], "failure_class": classify_failure(error)}
     res = [(a, check(a, text)) for a in task.get("assertions", [])]
     auto = [r for _, r in res if r is not None]
     return {"pass_rate": round(sum(auto) / len(auto), 3) if auto else None,
             "success": bool(auto) and all(auto),
-            "failed": [a["type"] for a, r in res if r is False]}
+            "failed": [a["type"] for a, r in res if r is False],
+            "failure_class": None}
 
 
 # ------------------------------------------------------------ stats
@@ -186,7 +212,7 @@ def run_benchmark(tasks, registry: Registry, model, out_dir: str | Path, conditi
                 rec = execute(model, task, cond_eff, trace, verify=(cond_eff == "composition"),
                               repair=(objective_violations if cond_eff == "composition" else None),
                               registry=registry, plan=plan)
-                s = score_output(task, rec["output"]) if not rec["error"] else {"pass_rate": 0.0, "success": False, "failed": ["error"]}
+                s = score_output(task, rec["output"], rec["error"])
                 rows.append({"task": task["id"], "condition": cond, "effective": cond_eff, "trial": trial,
                              "tokens": usage_tokens(rec["usage"]), **s})
     (out / "scores.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -212,6 +238,10 @@ def summarize(rows, references=REFERENCES) -> dict:
                       "cost_per_success_tokens": round(tok / k) if k else None,
                       "fallbacks": sum(r["effective"] != r["condition"] for r in rs)}
     refs = [r for r in references if r in conds]
+    # Pipeline failures (quota, auth, network) are infrastructure, not model behavior:
+    # they are excluded from pass-rate math and reported separately. Content failures
+    # stay in. EXP-004's 38x HTTP 402 would otherwise have read as 'everything is bad'.
+    PIPELINE = {"quota", "auth", "rate_limit", "server", "network"}
     lifts = {}
     for ref in refs:
         per = {}
@@ -219,15 +249,22 @@ def summarize(rows, references=REFERENCES) -> dict:
             if c == ref: continue
             diffs = []
             for t in tasks:
-                a, b = by.get((c, t)), by.get((ref, t))
+                a_all, b_all = by.get((c, t)), by.get((ref, t))
+                a = [x for x in (a_all or []) if x.get("failure_class") not in PIPELINE]
+                b = [x for x in (b_all or []) if x.get("failure_class") not in PIPELINE]
                 if a and b:
                     diffs.append(sum(x["pass_rate"] or 0 for x in a) / len(a) - sum(x["pass_rate"] or 0 for x in b) / len(b))
             m, lo, hi = bootstrap_mean_ci(diffs)
             per[c] = {"lift": m, "ci95": [lo, hi], "paired_tasks": len(diffs),
                       "verdict": "lift" if lo > 0 else ("harm" if hi < 0 else "inconclusive")}
         lifts[ref] = per
+    pipe = {}
+    for c in conds:
+        rs = [r for r in rows if r["condition"] == c and r.get("failure_class") in PIPELINE]
+        if rs:
+            pipe[c] = dict(Counter(r["failure_class"] for r in rs))
     return {"conditions": summary, "lift": lifts, "references": refs,
-            "reference": refs[0] if refs else None}
+            "reference": refs[0] if refs else None, "pipeline_failures": pipe}
 
 
 def render_report(rep: dict) -> str:
@@ -241,6 +278,10 @@ def render_report(rep: dict) -> str:
               "| condition | lift | CI | tasks | verdict |", "|---|---|---|---|---|"]
         for c, l in per.items():
             L.append(f"| {c} | {l['lift']} | {l['ci95']} | {l['paired_tasks']} | {l['verdict']} |")
+    if rep.get("pipeline_failures"):
+        L += ["", "## Pipeline failures (infrastructure, excluded from lift math)", ""]
+        for c, counts in rep["pipeline_failures"].items():
+            L.append(f"- `{c}`: " + ", ".join(f"{k} x{v}" for k, v in sorted(counts.items())))
     L += ["", "Pre-registered falsification rule: if `composition` is not `lift` vs `strong_long` "
           "(the length- and coverage-matched baseline), explicit composition has no demonstrated "
           "independent value at this scale. Beating only `strong` is not enough."]
