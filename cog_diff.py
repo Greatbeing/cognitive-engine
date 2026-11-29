@@ -10,7 +10,12 @@ sys.path.insert(0, str(ROOT))
 
 
 def load(run: Path) -> dict:
-    rows = json.loads((run / "scores.json").read_text(encoding="utf-8"))
+    p = run / "scores.json"
+    if not p.exists():  # exp003-style runs keep rows in rows.jsonl
+        p = run / "rows.jsonl"
+        rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+    else:
+        rows = json.loads(p.read_text(encoding="utf-8"))
     by = {}
     for r in rows:
         key = (r["task"], r["condition"])
