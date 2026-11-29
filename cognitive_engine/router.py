@@ -83,8 +83,14 @@ class EvidenceStore:
 
 
 def route(task: dict | str, registry: Registry, evidence: EvidenceStore | None = None,
-          *, mode: str = "composition", log_path: str | Path | None = None) -> dict:
-    """mode: composition | single. Returns a RoutingDecision."""
+          *, mode: str = "composition", log_path: str | Path | None = None,
+          min_lifecycle: str | None = "tested") -> dict:
+    """mode: composition | single. Returns a RoutingDecision.
+
+    min_lifecycle: only route to atoms at/above this lifecycle stage ("tested" by default).
+    The router routes to EARNED atoms, not to the raw import — that is the whole point of
+    the curation workflow (cog_curate.py). Pass None to search everything (exploration).
+    """
     evidence = evidence or EvidenceStore()
     t = normalize(task)
     feats = classify(t)
@@ -104,9 +110,11 @@ def route(task: dict | str, registry: Registry, evidence: EvidenceStore | None =
     budget = t["budget"].get("max_steps", 6)
     plan, used = [], set()
     for fam in families:
-        cands = [p for p in registry.search(family=fam) if p["lifecycle"] != "deprecated"]
+        cands = [p for p in registry.search(family=fam, min_lifecycle=min_lifecycle)
+                 if p["lifecycle"] != "deprecated"]
         if not cands:
-            decision["rejected"].append({"family": fam, "reason": "no eligible primitive"})
+            decision["rejected"].append({"family": fam, "reason": "no eligible primitive at "
+                                         f"lifecycle>={min_lifecycle}"})
             continue
 
         def score(p):
@@ -138,9 +146,11 @@ def route(task: dict | str, registry: Registry, evidence: EvidenceStore | None =
                 plan.append({"step": len(plan) + 1, "primitive": pid, "family": p["family"], "name": p["name"],
                              "role": "verify"})
     decision.update(status="selected", selected=f"{mode}:{feats['task_class']}", plan=plan,
-                    engine_hint=hint,
+                    engine_hint=hint, min_lifecycle=min_lifecycle,
                     rationale=[f"class={feats['task_class']} (conf {feats['confidence']})",
-                               f"families={families}", "rank=(evidence lift, engine affinity, completeness, brevity)"])
+                               f"families={families}",
+                               f"pool=lifecycle>={min_lifecycle}",
+                               "rank=(evidence lift, engine affinity, completeness, brevity)"])
     return _log(decision, log_path)
 
 

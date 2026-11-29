@@ -38,19 +38,19 @@ class T(unittest.TestCase):
             r.add(prim("t.p0", "x"))
 
     def test_route_and_abstain(self):
-        d = route("写一篇公众号文章：年轻人周末流行逛菜市场", self.reg())
+        d = route("写一篇公众号文章：年轻人周末流行逛菜市场", self.reg(), min_lifecycle=None)
         self.assertEqual(d["status"], "selected")
         self.assertEqual(d["features"]["task_class"], "city_observation")
         self.assertEqual(d["plan"][0]["family"], "反转揭底")
         self.assertEqual(route("你好", self.reg())["status"], "abstain")
         self.assertEqual(route("写一篇时评：给出投资建议", self.reg())["status"], "escalate")
-        self.assertEqual(len(route("写一篇时评", self.reg(), mode="single")["plan"]), 1)
+        self.assertEqual(len(route("写一篇时评", self.reg(), mode="single", min_lifecycle=None)["plan"]), 1)
 
     def test_evidence_changes_rank(self):
         r = self.reg(); r.add(prim("t.alt", "反转揭底"))
         ev = EvidenceStore()
         for _ in range(5): ev.record("city_observation", "t.alt", True)
-        self.assertEqual(route("公众号 城市 现象", r, ev)["plan"][0]["primitive"], "t.alt")
+        self.assertEqual(route("公众号 城市 现象", r, ev, min_lifecycle=None)["plan"][0]["primitive"], "t.alt")
 
     def test_checks_and_stats(self):
         self.assertTrue(check({"type": "no_regex", "value": "赋能"}, "正常"))
@@ -177,7 +177,7 @@ class T(unittest.TestCase):
         self.assertEqual(reg.lint(), {})
         r = self.reg()
         for p in reg.primitives.values(): r.add(p)
-        d = route({"objective": "公众号 城市 现象", "inputs": {"material": [{"name": "x"}]}}, r)
+        d = route({"objective": "公众号 城市 现象", "inputs": {"material": [{"name": "x"}]}}, r, min_lifecycle=None)
         self.assertEqual([s["primitive"] for s in d["plan"][-2:]], ["ce.general.evidence_grounding", "ce.general.redline_audit"])
         defs = json.loads((ROOT / "schema" / "contracts.schema.json").read_text(encoding="utf-8"))["$defs"]
         errs = []; _check(d, defs["RoutingDecision"], "$", errs); self.assertEqual(errs, [])
