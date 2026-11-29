@@ -169,11 +169,17 @@
     "类型之间重叠（枚举要互斥）；只有类型没有案例（每种必须带真实例子）；拆解变成罗列（最后要点透共同病灶）。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "retired",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "zhexuan-writing/references/atom-ops.md### 5. 拆机制（Deconstruct to Enumerable）",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "retired",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "single-step enumeration; overlaps ce.general.claim_decomposition which is the general op"
+    }
    },
    "trigger_conditions": [
     "要批评某个模糊对象时（\"低级红高级黑\"\"舆论乱象\"\"直播收割\"）。"
@@ -207,11 +213,17 @@
     "新定义没有比旧定义更真实（读者一眼看穿是洗白）；\"不是A\"说得清楚\"而是B\"含糊（重建必须比解构更用力）。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "zhexuan-writing/references/atom-ops.md### 6. 升维 / 重新定义（Elevate & Redefine）",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "reframe operation; testable via 不是A而是B structure"
+    }
    },
    "trigger_conditions": [
     "概念本身被污染时（\"长大\"被定义成任务清单；\"铁饭碗\"被定义成编制）。"
@@ -319,11 +331,17 @@
     "排比只有形式没有增量（三句说同一件事）；表态逃避（三句都是和稀泥——每句必须是有立场的增量）。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "retired",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "zhexuan-writing/references/atom-ops.md### 9. 三句表态 / 排比收尾（Trilogy Stance）",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "retired",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "single-step; output is a forwarding-friendly slogan - style furniture, not an operation"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -617,11 +635,17 @@
     "反转没有铺垫，像天上掉下来；或连翻三次，读者不再相信。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "jinyong-writing/references/atom-ops.md### 5. 反转揭底",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "single-reversal rule is a budget constraint; testable (count reversals <=1)"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -1349,11 +1373,17 @@
    "examples": [
     "我管这种人叫“收到派”。收到派从不反对，也从不执行，他们的全部工作，就是证明自己收到了。"
    ],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "luxun-writing/references/atom-ops.md### 4. 类型化命名",
-    "evidence": "“叭儿狗”“看客”“二丑”。"
+    "evidence": "“叭儿狗”“看客”“二丑”。",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "naming operation; testable (named type appears and is reused)"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -1427,11 +1457,17 @@
    "examples": [
     "翻旧书，清朝的奏折末尾常有“知道了”三个朱字。三百年过去，皇帝的“知道了”变成了科员的“收到”，写的人换了，意思倒差不多。"
    ],
-   "lifecycle": "draft",
+   "lifecycle": "retired",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "luxun-writing/references/atom-ops.md### 6. 历史照今",
-    "evidence": "《灯下漫笔》从“一治一乱”的史书说到眼前。"
+    "evidence": "《灯下漫笔》从“一治一乱”的史书说到眼前。",
+    "promotion": {
+     "to": "retired",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "single-step; requires historical material the model may hallucinate - unsafe without sourcing"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -1585,11 +1621,17 @@
    "examples": [
     "我不知道这样下去会怎样。我只知道，下一次群里再有通知，我的拇指大概还是会先动。"
    ],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "luxun-writing/references/atom-ops.md### 10. 不收的收尾",
-    "evidence": "《狂人日记》结尾“救救孩子……”。"
+    "evidence": "《狂人日记》结尾“救救孩子……”。",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "testable negative assertion (no uplift, no solution sentence at end); classic cold ending"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -1808,11 +1850,17 @@
     "影射真实同事；把作风扩大成某类人群。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "mao-writing/references/atom-ops.md### 6. 反面典型",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "typified negative exemplar; failure mode (naming real people) is a safety constraint too"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -1956,11 +2004,17 @@
     "空喊“让我们携手共进”；号召大而无当。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "retired",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "mao-writing/references/atom-ops.md### 10. 亲切号召",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "retired",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "single-step closing call; style furniture rather than cognitive operation"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -2105,11 +2159,17 @@
     "编造数据、来源不明、口径不一；数据堆砌而无判断。**没有可靠来源，一律写【待核】。**"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "guanfang-writing/references/atom-ops.md### 4. 数据并举",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "data-with-judgment pairing; testable (numbers co-occur with claim sentences)"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -2291,11 +2351,17 @@
     "只立靶子不回答；回应流于“相信一定能解决”；把问题推给个人道德。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "guanfang-writing/references/atom-ops.md### 9. 辩证回应",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "dialectic response; testable (concession sentence present before answer)"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -2628,11 +2694,17 @@
     "回扣的梗前面没埋稳，或间隔太短像重复。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "standup-writing/references/atom-ops.md### 8. callback",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "callback op; testable (recurring token from earlier section)"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -3135,11 +3207,17 @@
    "examples": [
     "假如签到越多，学习效果越好，那么最好的学习方法就是一天签十次到。再往下推，签到的人最好不必来，因为来了要占座位，影响别人签到。"
    ],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "wangxiaobo-writing/references/atom-ops.md### 1. 一本正经推演",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "two-step reductio procedure; failure mode documented; testable via absurdity not surfacing in tone"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -4206,11 +4284,17 @@
     "变成作者讲脱口秀；嘲笑残疾、贫穷本身。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "yuhua-writing/references/atom-ops.md### 9. 自嘲式幽默",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "3-step self-deprecation procedure with explicit anti-pattern (author must not look down)"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -4318,11 +4402,17 @@
     "喻体是“花”“月”“梦”“星辰”等现成意象；或一段里连用三个比喻。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "zhangailing-writing/references/atom-ops.md### 2. 刁钻比喻",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round7-curation",
+     "reason": "cross-domain metaphor op; testable via concrete-object ratio"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [

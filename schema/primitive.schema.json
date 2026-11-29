@@ -27,7 +27,7 @@
     "resource_profile": {"type": "object"},
     "safety_constraints": {"type": "array", "items": {"type": "string"}},
     "transfer": {"type": "array", "items": {"type": "string"}, "description": "Hypothesised target domains. A hypothesis until an EXP shows transfer_gain."},
-    "lifecycle": {"enum": ["proposed", "draft", "tested", "validated", "stable", "deprecated"]},
+    "lifecycle": {"enum": ["proposed", "draft", "tested", "validated", "stable", "deprecated", "retired"]},
     "provenance": {"type": "object", "required": ["source"], "properties": {"source": {"type": "string"}, "source_ref": {"type": "string"}, "evidence": {"type": "string"}, "author": {"type": "string"}}},
     "completeness": {"type": "number", "minimum": 0, "maximum": 1}
   },

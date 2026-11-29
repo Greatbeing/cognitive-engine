@@ -69,10 +69,28 @@ experiments so far ended there or worse, and those records are in `eval/`.
 ```
 schema/            primitive + contract JSON schemas (TaskSpec, RoutingDecision, ExecutionTrace)
 registry/          182 domain atoms imported from writing-engines + 4 general verification primitives
+                   └─ core-proposal.json: curated 14-atom tested core + 4 retired (see cog_curate.py)
 cognitive_engine/  registry, router, runtime (two-pass verify loop), evaluation engine
-eval/              experiment records (EXP-001, EXP-002+errata, EXP-003, DIAGNOSIS, REVIEW), trap tasks
-tests/             13 unit tests
+eval/              experiment records (EXP-001..004, DIAGNOSIS, REVIEW, NEGATIVE-RESULTS), trap tasks
+tests/             14 unit tests
 ```
+
+## Curating atoms
+
+The spec's rule is that atoms **earn** promotion through evidence — they are never
+batch-stamped. `cog_curate.py` is the human-in-the-loop workflow:
+
+```bash
+python cog_curate.py review --top 25        # ranked by cross-family generality x quality
+python cog_curate.py promote we.luxun.a1 --reason "multi-engine family, testable output"
+python cog_curate.py retire  we.xxx.a1  --reason "single-clause, not actionable"
+python cog_curate.py core 20                # emit a curated core-set proposal
+```
+
+Current registry: **14 tested** atoms (each with a promotion record: who/when/why),
+164 draft, 4 retired (single-clause or unsafe-without-sourcing). Retirement is part of
+curation: atoms that overlap a general primitive or require material the model would
+hallucinate are explicitly removed rather than left to rot in draft.
 
 ## What has been established (and what has not)
 
