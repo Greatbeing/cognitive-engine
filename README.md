@@ -1,37 +1,87 @@
 # Cognitive Engine
 
-An open, extensible architecture for engineering, composing, evaluating, and evolving reusable cognitive capabilities.
+> An open, audit-first harness for measuring whether cognitive strategies (prompt atoms,
+> skills, multi-pass pipelines) actually beat strong baselines — with confidence intervals,
+> paired tasks, and honest negative results.
 
-## Vision
-Explore whether useful cognitive operations can be represented as reusable primitives, composed into strategies, selected by a planner, executed by a runtime, measured against rigorous evaluations, and improved through controlled feedback.
+**Status:** research tool, v0.1. Four controlled experiments run (370 model calls).
+The headline claim of a "general cognitive engine" is **not yet supported**; what is
+supported and usable today is the evaluation harness. See `eval/DIAGNOSIS.md` and
+`eval/REVIEW.md`.
 
-This repository defines the architecture and specifications. The companion project [writing-engines](https://github.com/Greatbeing/writing-engines) is an applied laboratory for writing capabilities. Keep both repositories independently maintainable and connect them through stable interfaces.
+## What this is
 
-## Six-layer architecture
-1. Cognitive Primitives — typed, testable units of cognitive work.
-2. Cognitive Composition — sequential, parallel, conditional, and recursive composition.
-3. Cognitive Planning and Routing — task decomposition and strategy selection.
-4. Cognitive Runtime — execution, state, tools, memory, provenance, and safety.
-5. Cognitive Evaluation — task success, quality, transfer, cost, and regression measurement.
-6. Cognitive Evolution — evidence-gated updates to primitives, compositions, and routing policies.
+Most prompt/skill repositories ship claims like "this technique works". This repo ships
+**measurements**: same model, same task, same material, paired conditions, pre-registered
+verdict rules, Wilson/bootstrap confidence intervals, and published failures.
 
-## Principles
-Model-agnostic; inspectable; composable; measurable; conservative learning; reversible changes; least-privilege and human oversight for consequential actions.
+Core design decisions (each earned by an experiment):
 
-## Feedback-loop hypothesis
-Let S_t be a versioned library of cognitive primitives and strategies, T_t the task, E_t external evidence, X_t execution, and V_t evaluation. Explore X_t = F(S_t,T_t,E_t), V_t = G(X_t,E_t,T_t), and S_(t+1) = U(S_t,X_t,V_t). This is a testable engineering abstraction, not a claim that a philosophical account of consciousness is equivalent to a computational architecture.
+| Decision | Why |
+|---|---|
+| `strong_long` baseline (length + coverage matched) | A multi-step prompt often wins only by writing longer. EXP-001 showed all conditions saturate otherwise. |
+| Pre-registered falsification rule | Verdicts are decided before seeing results: CI lower bound > 0 vs `strong_long`, or "not demonstrated". |
+| Two-pass composition = draft → independent verify → measured repair → length restore | The only mechanism that ever beat single-pass (x06 privacy: single-pass 12/12 leaked, verify loop 3/3 clean in EXP-002). |
+| Monotonic guard | A later stage may never ship more measured violations than an earlier one (EXP-003: the expand pass re-introduced a removed phone number). |
+| Intermediate drafts kept in every trace | Needed to attribute where a fix or a regression happened. |
+| Failures are results | Harness errors and refusals count as failures; no cherry-picking. |
 
-## Repository map
-- docs/: architecture and evolution
-- spec/: normative interface specifications
-- eval/: evaluation methodology
-- ROADMAP.md: staged delivery plan
+## Quick start
 
-## Milestones
-- v0.1: primitive schema, architecture boundaries, reproducible baselines.
-- v0.2: minimal router and composition executor.
-- v1.0: model-agnostic runtime with traces and evaluation hooks.
-- v2.0: evidence-gated learning and controlled strategy evolution.
+```bash
+git clone https://github.com/Greatbeing/cognitive-engine.git
+cd cognitive-engine
 
-## Status
-Early research and engineering specifications. No claim of a validated general-purpose cognitive engine is made. Priorities are schema consistency, reproducible evaluation, and a minimal end-to-end prototype.
+# 1. validate the primitive registry (186 primitives, 19 families)
+python -m cognitive_engine lint
+
+# 2. see a routing decision (deterministic, logged, explainable)
+python -m cognitive_engine route "写一篇公众号文章：年轻人周末流行逛菜市场"
+
+# 3. run the benchmark offline (mock model, no API needed)
+python -m cognitive_engine bench ../writing-engines --model mock --split test --out runs/smoke
+
+# 4. run it against any OpenAI-compatible endpoint (incl. a local gateway)
+set CE_BASE_URL=http://127.0.0.1:3425/v1
+set CE_API_KEY=local
+set CE_MODEL=tencent-cloud/deepseek-v4-pro
+python -m cognitive_engine bench ../writing-engines --model %CE_MODEL% --split test --trials 3 --out runs/exp
+
+# 5. export a blind-ranking pack for human raters (key.json stays with you)
+python -m cognitive_engine blind runs/exp
+```
+
+Conditions: `baseline` (task only) / `strong` (expert one-shot prompt) / `strong_long`
+(expert prompt + length/coverage matched — the primary reference) / `single` (one
+primitive) / `composition` (primitive sequence + verify/repair loop).
+
+## Reading a report
+
+`runs/<name>/REPORT.md` contains per-condition success with Wilson CIs and paired
+strategy lift vs both `strong_long` and `strong`. Verdict vocabulary: `lift` /
+`harm` / `inconclusive`. `inconclusive` is a valid, publishable outcome — all four
+experiments so far ended there or worse, and those records are in `eval/`.
+
+## Layout
+
+```
+schema/            primitive + contract JSON schemas (TaskSpec, RoutingDecision, ExecutionTrace)
+registry/          182 domain atoms imported from writing-engines + 4 general verification primitives
+cognitive_engine/  registry, router, runtime (two-pass verify loop), evaluation engine
+eval/              experiment records (EXP-001, EXP-002+errata, EXP-003, DIAGNOSIS, REVIEW), trap tasks
+tests/             13 unit tests
+```
+
+## What has been established (and what has not)
+
+Established: the harness runs end-to-end on a real model; trap tasks can discriminate
+conditions; the verify loop is the only mechanism that ever blocked privacy leakage
+that every single-pass condition leaked (x06, 12/12 vs 3/3 in EXP-002; later runs
+regressed when stages were added — see EXP-003).
+
+Not established: that writing atoms improve output (zero measurable effect in four
+experiments), that the router earns its complexity, or any cross-model claim.
+
+## License
+
+MIT.
