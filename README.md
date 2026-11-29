@@ -87,10 +87,7 @@ python cog_curate.py retire  we.xxx.a1  --reason "single-clause, not actionable"
 python cog_curate.py core 20                # emit a curated core-set proposal
 ```
 
-Current registry: **14 tested** atoms (each with a promotion record: who/when/why),
-164 draft, 4 retired (single-clause or unsafe-without-sourcing). Retirement is part of
-curation: atoms that overlap a general primitive or require material the model would
-hallucinate are explicitly removed rather than left to rot in draft.
+Current registry: **23 tested** atoms (each with a promotion record: who/when/why), 155 draft, 4 retired (single-clause or unsafe-without-sourcing), plus 4 general verification primitives. Tested families: 不收的收尾、典型画像、冷笔白描、反转揭底、命名、回环呼应、小处起笔、换层级、数据压舱、正经夸张、比喻、自嘲、金句断语、预设驳论.
 
 **The router only routes to the tested pool** — promotion has real consequences. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the five acceptance criteria and the PR flow.
