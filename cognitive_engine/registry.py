@@ -65,14 +65,20 @@ class Registry:
     primitives: dict[str, dict] = field(default_factory=dict)
 
     @classmethod
-    def load(cls, path: str | Path) -> "Registry":
+    def load(cls, path: str | Path, *, skip_duplicates: bool = False) -> "Registry":
         path = Path(path)
         files = sorted(path.rglob("*.json")) if path.is_dir() else [path]
         reg = cls()
         for f in files:
+            if f.name == "core-proposal.json":  # proposal artifact, not a registry
+                continue
             data = json.loads(f.read_text(encoding="utf-8"))
             for p in data if isinstance(data, list) else data.get("primitives", [data]):
-                reg.add(p)
+                try:
+                    reg.add(p)
+                except ValueError:
+                    if not skip_duplicates:
+                        raise
         return reg
 
     def add(self, prim: dict) -> None:

@@ -1219,11 +1219,17 @@
    "examples": [
     "最近单位群里流行一句话：“收到。”不管通知说的是什么，下面齐刷刷一排“收到”，像一排站岗的兵。"
    ],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "luxun-writing/references/atom-ops.md### 1. 小处切入",
-    "evidence": "《论“他妈的！”》从一句国骂写起，《说胡须》从胡须的翘法写起。"
+    "evidence": "《论“他妈的！”》从一句国骂写起，《说胡须》从胡须的翘法写起。",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round6-curation",
+     "reason": "multi-engine family, 2-step procedure, provenance evidence, failure mode documented"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -1298,11 +1304,17 @@
    "examples": [
     "说到底，“收到”不是回复，是表态：我在，我没掉队，出了事别算我。"
    ],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "luxun-writing/references/atom-ops.md### 3. 揭底一句",
-    "evidence": "《灯下漫笔》把历史分为“想做奴隶而不得的时代”和“暂时做稳了奴隶的时代”。"
+    "evidence": "《灯下漫笔》把历史分为“想做奴隶而不得的时代”和“暂时做稳了奴隶的时代”。",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round6-curation",
+     "reason": "cross-engine family, verbatim-quote testable, documented misuse"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -5470,11 +5482,17 @@
     "“他狼吞虎咽，吃得津津有味。”——两个成语，零个动作。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "acheng-writing/references/atom-ops.md### 2. 吃相",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round6-curation",
+     "reason": "largest multi-engine family, 3-step procedure"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [

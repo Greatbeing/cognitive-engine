@@ -1,0 +1,128 @@
+[
+ {
+  "family": "冷笔白描",
+  "id": "we.acheng.a2",
+  "name": "吃相",
+  "steps": 3,
+  "has_failure_modes": true
+ },
+ {
+  "family": "小处起笔",
+  "id": "we.luxun.a1",
+  "name": "小处切入",
+  "steps": 2,
+  "has_failure_modes": true
+ },
+ {
+  "family": "金句断语",
+  "id": "we.luxun.a3",
+  "name": "揭底一句",
+  "steps": 2,
+  "has_failure_modes": true
+ },
+ {
+  "family": "正经夸张",
+  "id": "we.wangxiaobo.a1",
+  "name": "一本正经推演",
+  "steps": 2,
+  "has_failure_modes": true
+ },
+ {
+  "family": "自嘲",
+  "id": "we.yuhua.a9",
+  "name": "自嘲式幽默",
+  "steps": 3,
+  "has_failure_modes": true
+ },
+ {
+  "family": "不收的收尾",
+  "id": "we.luxun.a10",
+  "name": "不收的收尾",
+  "steps": 2,
+  "has_failure_modes": true
+ },
+ {
+  "family": "典型画像",
+  "id": "we.mao.a6",
+  "name": "反面典型",
+  "steps": 2,
+  "has_failure_modes": true
+ },
+ {
+  "family": "换层级",
+  "id": "we.zhexuan.a6",
+  "name": "升维 / 重新定义（Elevate & Redefine）",
+  "steps": 2,
+  "has_failure_modes": true
+ },
+ {
+  "family": "反转揭底",
+  "id": "we.jinyong.a5",
+  "name": "反转揭底",
+  "steps": 2,
+  "has_failure_modes": true
+ },
+ {
+  "family": "比喻",
+  "id": "we.zhangailing.a2",
+  "name": "刁钻比喻",
+  "steps": 2,
+  "has_failure_modes": true
+ },
+ {
+  "family": "预设驳论",
+  "id": "we.guanfang.a9",
+  "name": "辩证回应",
+  "steps": 2,
+  "has_failure_modes": true
+ },
+ {
+  "family": "排比/三段",
+  "id": "we.zhexuan.a9",
+  "name": "三句表态 / 排比收尾（Trilogy Stance）",
+  "steps": 1,
+  "has_failure_modes": true
+ },
+ {
+  "family": "命名",
+  "id": "we.luxun.a4",
+  "name": "类型化命名",
+  "steps": 1,
+  "has_failure_modes": true
+ },
+ {
+  "family": "数据压舱",
+  "id": "we.guanfang.a4",
+  "name": "数据并举",
+  "steps": 2,
+  "has_failure_modes": true
+ },
+ {
+  "family": "回环呼应",
+  "id": "we.standup.a8",
+  "name": "callback",
+  "steps": 2,
+  "has_failure_modes": true
+ },
+ {
+  "family": "古今对照",
+  "id": "we.luxun.a6",
+  "name": "历史照今",
+  "steps": 1,
+  "has_failure_modes": true
+ },
+ {
+  "family": "分类拆解",
+  "id": "we.zhexuan.a5",
+  "name": "拆机制（Deconstruct to Enumerable）",
+  "steps": 1,
+  "has_failure_modes": true
+ },
+ {
+  "family": "号召落点",
+  "id": "we.mao.a10",
+  "name": "亲切号召",
+  "steps": 1,
+  "has_failure_modes": true
+ }
+]
