@@ -294,11 +294,17 @@
     "靶心泛化（\"资本\"\"体制\"\"社会\"——立即越界）；保护层缺席（只有开炮没有收拢——变成情绪宣泄）。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "zhexuan-writing/references/atom-ops.md### 8. 具体-抽象双层结构（Concrete-Abstract Sandwich）",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round10-curation",
+     "reason": "second atom of a multi-engine family with distinct procedure and failure mode"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -905,11 +911,17 @@
     "写成流水账——步骤全有，却没有一个让人记住的细节（椭圆的那九张）。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "lijuan-writing/references/atom-ops.md### 2. 琐事铺满",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round10-curation",
+     "reason": "second atom of a multi-engine family with distinct procedure and failure mode"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -1542,11 +1554,17 @@
    "examples": [
     "写到这里我有点心虚。上周那个通知，我也回了“收到”，到现在也没打开附件。"
    ],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "luxun-writing/references/atom-ops.md### 8. 自剖",
-    "evidence": "《一件小事》：车夫的背影“须仰视才见”，“而且他对于我，渐渐的又几乎变成一种威压，甚而至于要榨出皮袍下面藏着的‘小’来”。"
+    "evidence": "《一件小事》：车夫的背影“须仰视才见”，“而且他对于我，渐渐的又几乎变成一种威压，甚而至于要榨出皮袍下面藏着的‘小’来”。",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round10-curation",
+     "reason": "second atom of a multi-engine family with distinct procedure and failure mode"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -2432,11 +2450,17 @@
     "切口太大（“现在的年轻人压力都很大”），观众无从共鸣。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "standup-writing/references/atom-ops.md### 1. 观察切口",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round10-curation",
+     "reason": "second atom of a multi-engine family with distinct procedure and failure mode"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -2470,11 +2494,17 @@
     "包袱前就泄底，或者包袱后再补一句解释。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "standup-writing/references/atom-ops.md### 2. 铺垫-包袱",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round10-curation",
+     "reason": "second atom of a multi-engine family with distinct procedure and failure mode"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -2931,11 +2961,17 @@
    "examples": [
     "老周喝了一口啤酒说：“咱俩干到四十岁，还在这楼里改PPT，这江倒是流了几千年。”我说：“你看这江水，一直在走，可也一直在这儿。”"
    ],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "sushi-writing/references/atom-ops.md### 4. 主客问答",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round10-curation",
+     "reason": "second atom of a multi-engine family with distinct procedure and failure mode"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -3717,11 +3753,17 @@
     "一个人写一大段外貌（“她五十多岁，中等身材，皮肤黝黑……”）。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "wangzengqi-writing/references/atom-ops.md### 4. 几笔传神",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round10-curation",
+     "reason": "second atom of a multi-engine family with distinct procedure and failure mode"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -4170,11 +4212,17 @@
     "数字堆砌没有生活逻辑；数字前后矛盾。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "yuhua-writing/references/atom-ops.md### 6. 数字与账目",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round10-curation",
+     "reason": "second atom of a multi-engine family with distinct procedure and failure mode"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
@@ -5881,11 +5929,17 @@
     "最后一段“那碗面的味道，我这辈子都忘不了”。"
    ],
    "examples": [],
-   "lifecycle": "draft",
+   "lifecycle": "tested",
    "provenance": {
     "source": "writing-engines",
     "source_ref": "acheng-writing/references/atom-ops.md### 10. 冷收",
-    "evidence": ""
+    "evidence": "",
+    "promotion": {
+     "to": "tested",
+     "when": "2026-11-29",
+     "by": "round10-curation",
+     "reason": "second atom of a multi-engine family with distinct procedure and failure mode"
+    }
    },
    "completeness": 0.3,
    "trigger_conditions": [
