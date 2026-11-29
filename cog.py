@@ -31,6 +31,7 @@ def cmd_run(a):
     if a.limit:
         tasks = tasks[:a.limit]
     reg = Registry.load(ROOT / "registry")
+    pool = getattr(a, "pool", None) or None  # tested | all | None(=router default)
     model = MockModel() if a.model == "mock" else OpenAICompatModel(a.model)
     rows = []
     scores_path = out / "scores.json"
@@ -40,15 +41,15 @@ def cmd_run(a):
         for cond in a.conditions.split(","):
             plan = None
             if cond in ("single", "composition"):
-                d = route(task, reg, mode=cond, log_path=out / "routing.jsonl")
+                d = route(task, reg, mode=cond, log_path=out / "routing.jsonl",
+                          min_lifecycle=("tested" if pool == "tested" else None) if pool else None)
                 plan = d["plan"] if d["status"] == "selected" else None
             for trial in range(a.trials):
                 rec = execute(model, task, cond, out / "traces.jsonl",
                               verify=(cond == "composition"),
                               repair=(objective_violations if cond == "composition" else None),
                               registry=reg, plan=plan)
-                s = (score_output(task, rec["output"]) if not rec["error"]
-                     else {"pass_rate": 0.0, "success": False, "failed": ["error"]})
+                s = score_output(task, rec["output"], rec["error"])
                 rows.append({"task": task["id"], "condition": cond, "effective": cond,
                              "trial": trial, "tokens": usage_tokens(rec["usage"]), **s})
         print(task["id"], "done", flush=True)
@@ -83,6 +84,7 @@ def main():
     r.add_argument("--trials", type=int, default=1)
     r.add_argument("--split")
     r.add_argument("--limit", type=int)
+    r.add_argument("--pool", choices=["tested", "all"], help="routing pool; default = router default (tested)")
     r.set_defaults(fn=cmd_run)
     c = sub.add_parser("compare")
     c.add_argument("runs", nargs="+")
