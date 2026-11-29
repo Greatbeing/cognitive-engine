@@ -30,7 +30,13 @@
    "trigger_conditions": [
     "话题自带情绪（愤怒/焦虑/委屈/恐慌）。凡情绪在场，必须先接。"
    ],
-   "completeness": 0.2
+   "completeness": 0.3,
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -61,7 +67,13 @@
    "trigger_conditions": [
     "当原问题本身就是陷阱（\"我是不是长不大\"→\"标准是否合理\"；\"年轻人是不是躺平\"→\"稳定的定义是否过时\"）。"
    ],
-   "completeness": 0.2
+   "completeness": 0.3,
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -92,7 +104,13 @@
    "trigger_conditions": [
     "读者质疑最烈的地方（\"为什么不放开？\"\"AI 到底抢了多少工作？\"）。"
    ],
-   "completeness": 0.2
+   "completeness": 0.3,
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -123,7 +141,13 @@
    "trigger_conditions": [
     "任何需要读者\"感受\"而非\"理解\"的地方。"
    ],
-   "completeness": 0.2
+   "completeness": 0.3,
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -154,7 +178,13 @@
    "trigger_conditions": [
     "要批评某个模糊对象时（\"低级红高级黑\"\"舆论乱象\"\"直播收割\"）。"
    ],
-   "completeness": 0.2
+   "completeness": 0.3,
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -186,7 +216,13 @@
    "trigger_conditions": [
     "概念本身被污染时（\"长大\"被定义成任务清单；\"铁饭碗\"被定义成编制）。"
    ],
-   "completeness": 0.2
+   "completeness": 0.3,
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -217,7 +253,13 @@
    "trigger_conditions": [
     "论点需要\"规律感\"时（不是\"我认为\"，是\"历史反复证明\"）。"
    ],
-   "completeness": 0.2
+   "completeness": 0.3,
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -246,7 +288,16 @@
     "source_ref": "zhexuan-writing/references/atom-ops.md### 8. 具体-抽象双层结构（Concrete-Abstract Sandwich）",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：开炮的位置永远选在最具体、最可操作层；保护层永远是抽象原则。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -274,7 +325,16 @@
     "source_ref": "zhexuan-writing/references/atom-ops.md### 9. 三句表态 / 排比收尾（Trilogy Stance）",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾给一个结构化、可带走、可转发的立场——三句排比或一组对仗。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -302,7 +362,16 @@
     "source_ref": "zhexuan-writing/references/atom-ops.md### 10. 金句压缩（Compress to Aphorism）",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把论点压缩成可脱离语境的符号——一句话被单独转发也成立。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -330,7 +399,16 @@
     "source_ref": "zhexuan-writing/references/atom-ops.md### 11. 情绪套利（Sentiment Arbitrage）——选题算法",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：选题 = 正在积累的集体情绪 × 无人权威发声的时刻。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -358,7 +436,16 @@
     "source_ref": "zhexuan-writing/references/atom-ops.md### 12. 平视共谋（Peer Positioning）",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：读者是\"我们一起想\"的共谋者，不是被教育对象。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -386,7 +473,16 @@
     "source_ref": "jinyong-writing/references/atom-ops.md### 1. 出场立人",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：人物第一次出现，用“一个动作 + 一处异处 + 一句话”三件套立住，此后读者一见这个特征就认出他。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -415,7 +511,16 @@
     "source_ref": "jinyong-writing/references/atom-ops.md### 2. 动作分镜",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把打斗拆成镜头：谁在哪、离多远、出什么手、为什么这样出、结果是什么。快处连写，慢处停一拍写念头或旁观者。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -443,7 +548,16 @@
     "source_ref": "jinyong-writing/references/atom-ops.md### 3. 招式命名",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：给招式起有意象、有来历的名字，名字要和兵器、出身或性格相扣，且只在关键时刻点名。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -471,7 +585,16 @@
     "source_ref": "jinyong-writing/references/atom-ops.md### 4. 悬念埋扣",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：早早抛出一个读者想知道、人物却不说的东西——一只匣子、一句没说完的话、一个旧约，然后压着不揭。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -500,7 +623,16 @@
     "source_ref": "jinyong-writing/references/atom-ops.md### 5. 反转揭底",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：在冲突顶点翻出身份、旧事或真相，让所有人的立场重新排一遍。一篇只翻一次大的。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -516,7 +648,9 @@
     "family:独有"
    ],
    "procedure": [
-    "一场戏里几方人各有立场和算盘，每人几笔就分出差别：鲁莽的先动手，精明的先说话，有心事的不动"
+    "一场戏里几方人各有立场和算盘，每人几笔就分出差别：鲁莽的先动手",
+    "精明的先说话",
+    "有心事的不动"
    ],
    "failure_modes": [
     "配角全是“众人大惊”；人多却没有一个有面目。"
@@ -528,7 +662,16 @@
     "source_ref": "jinyong-writing/references/atom-ops.md### 6. 群像江湖",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：一场戏里几方人各有立场和算盘，每人几笔就分出差别：鲁莽的先动手，精明的先说话，有心事的不动。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -556,7 +699,16 @@
     "source_ref": "jinyong-writing/references/atom-ops.md### 7. 情义两难",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：让人物在私情与道义、旧恩与新仇之间只能选一边，选了就要付代价，作者不替他解围。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -585,7 +737,16 @@
     "source_ref": "jinyong-writing/references/atom-ops.md### 8. 历史嵌入",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：给故事一个真实的年号、战事或制度做背景，个人恩怨压在大势下。只取背景，不给真实人物编言行。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -613,7 +774,16 @@
     "source_ref": "jinyong-writing/references/atom-ops.md### 9. 回目对仗",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：章节标题用对仗句，上下句各点一处情节，字数相等、词性相对，读之有画面。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -642,7 +812,16 @@
     "source_ref": "jinyong-writing/references/atom-ops.md### 10. 对白显性",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：每个人说话方式不同，遮住名字也听得出是谁。粗人短句，读书人带文气，市井人带俗话。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -670,7 +849,16 @@
     "source_ref": "lijuan-writing/references/atom-ops.md### 1. 天真视角",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：叙述者以“不懂的人”自居，像第一次见到那样看一件事，问傻问题，得出孩子气的结论。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -699,7 +887,16 @@
     "source_ref": "lijuan-writing/references/atom-ops.md### 2. 琐事铺满",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把一件小事的步骤、数量、手感一样一样写足，不跳过，不概括。小事写满了，就有了分量。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -727,7 +924,16 @@
     "source_ref": "lijuan-writing/references/atom-ops.md### 3. 风物白描",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：写天、地、风、雪、草木，只用名词和动词，颜色和形状写准，不用“壮美”“辽阔”这类大词。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -756,7 +962,16 @@
     "source_ref": "lijuan-writing/references/atom-ops.md### 4. 自嘲",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把自己写得笨、怂、出糗，替读者先笑一声。自嘲让叙述者站在读者身边，而不是高处。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -785,7 +1000,16 @@
     "source_ref": "lijuan-writing/references/atom-ops.md### 5. 家人喜剧",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用白描写母亲、外婆等家人的言行，不评价，让她们的话和动作自己好笑；好笑里藏着心疼。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -813,7 +1037,16 @@
     "source_ref": "lijuan-writing/references/atom-ops.md### 6. 一本正经的夸张",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用实诚的数字、认真的语气，说一件明显夸大的事，或打一个离谱但贴身的比喻。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -841,7 +1074,16 @@
     "source_ref": "lijuan-writing/references/atom-ops.md### 7. 拟人与对话万物",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：跟狗、植物、天气说话，替它们想事，把它们当作有脾气的邻居。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -869,7 +1111,16 @@
     "source_ref": "lijuan-writing/references/atom-ops.md### 8. 镜头拉远",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：写着写着，突然把视角拉到更大的尺度——整片天、整座城、整个冬天——人和他的那点事一下子变得很小，但仍然认真。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -897,7 +1148,16 @@
     "source_ref": "lijuan-writing/references/atom-ops.md### 9. 一句轻叹",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：情绪到了，只压成一句平常话，说完马上转回琐事，不展开。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -925,7 +1185,16 @@
     "source_ref": "lijuan-writing/references/atom-ops.md### 10. 停在动作上",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾不总结、不升华，停在一个动作、一句话、一个画面上，让余味自己留下。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -956,7 +1225,16 @@
     "source_ref": "luxun-writing/references/atom-ops.md### 1. 小处切入",
     "evidence": "《论“他妈的！”》从一句国骂写起，《说胡须》从胡须的翘法写起。"
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：从一个极小的东西起笔：一根胡须、一句骂人话、一张钞票。越小越好，小到读者没想过它值得写。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -986,7 +1264,16 @@
     "source_ref": "luxun-writing/references/atom-ops.md### 2. 正话反说",
     "evidence": "《拿来主义》里把“送去”说得堂堂皇皇，“还算显得一点进步了”。"
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用夸奖、赞同的语气写批评，顺着对方的逻辑一路说下去，直到荒谬自己露出来。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1017,7 +1304,16 @@
     "source_ref": "luxun-writing/references/atom-ops.md### 3. 揭底一句",
     "evidence": "《灯下漫笔》把历史分为“想做奴隶而不得的时代”和“暂时做稳了奴隶的时代”。"
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把绕了半天的现象，压成一句冷冰冰的本质判断。全文一到两句，放在论证的节点上。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1047,7 +1343,16 @@
     "source_ref": "luxun-writing/references/atom-ops.md### 4. 类型化命名",
     "evidence": "“叭儿狗”“看客”“二丑”。"
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：给一种人或一种心态起个名字，名字一出，读者马上想起身边的人。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1077,7 +1382,16 @@
     "source_ref": "luxun-writing/references/atom-ops.md### 5. 引其言而驳",
     "evidence": "《“费厄泼赖”应该缓行》先承认“费厄泼赖”的好意，再说明对“落水狗”为什么不能讲。"
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：先把对方的说法原原本本、甚至说得比他本人还周全地摆出来，再一条条拆。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1107,7 +1421,16 @@
     "source_ref": "luxun-writing/references/atom-ops.md### 6. 历史照今",
     "evidence": "《灯下漫笔》从“一治一乱”的史书说到眼前。"
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：拿一段古书、一件旧事照一照今天，发现换了衣服，骨头没变。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1137,7 +1460,16 @@
     "source_ref": "luxun-writing/references/atom-ops.md### 7. 典型画像",
     "evidence": "《示众》里围着看的各色看客。"
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：几笔白描一个“这样的人”，有动作有口头禅，不点名，但人人能对号。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1168,7 +1500,16 @@
     "source_ref": "luxun-writing/references/atom-ops.md### 8. 自剖",
     "evidence": "《一件小事》：车夫的背影“须仰视才见”，“而且他对于我，渐渐的又几乎变成一种威压，甚而至于要榨出皮袍下面藏着的‘小’来”。"
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把刀也对着自己，承认自己就在被批评的人群里。这让批评不居高临下。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1198,7 +1539,16 @@
     "source_ref": "luxun-writing/references/atom-ops.md### 9. 冷笔白描",
     "evidence": "《秋夜》开篇写两株枣树的平淡句式；《记念刘和珍君》叙事段的克制。"
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：在最该煽情的地方不煽情，只写动作、时间、数字，让读者自己发冷。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1229,7 +1579,16 @@
     "source_ref": "luxun-writing/references/atom-ops.md### 10. 不收的收尾",
     "evidence": "《狂人日记》结尾“救救孩子……”。"
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾不升华、不给方案，留一句冷话或一个没有答案的问题。冷，但看得出在乎。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1257,7 +1616,16 @@
     "source_ref": "mao-writing/references/atom-ops.md### 1. 开门见山",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：第一句提出问题或亮出论点，读者一眼知道这篇要解决什么。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1285,7 +1653,16 @@
     "source_ref": "mao-writing/references/atom-ops.md### 2. 分类剖析",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：按一个标准把对象分成几类，逐类说明各自的情况和态度。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1313,7 +1690,16 @@
     "source_ref": "mao-writing/references/atom-ops.md### 3. 分条列举",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把问题或办法编成“第一、第二、第三”，每条一个小标题式的短句再展开。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1341,7 +1727,16 @@
     "source_ref": "mao-writing/references/atom-ops.md### 4. 俗语比喻",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用民间俗语、日常生活的比喻，把抽象道理说成看得见的事。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1369,7 +1764,16 @@
     "source_ref": "mao-writing/references/atom-ops.md### 5. 两点论",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：一分为二地看问题，先承认另一面，再指出哪一面是主要的。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1398,7 +1802,16 @@
     "source_ref": "mao-writing/references/atom-ops.md### 6. 反面典型",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：白描一种错误作风，可以起个好记的名字；只写做法，不点真名。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1426,7 +1839,16 @@
     "source_ref": "mao-writing/references/atom-ops.md### 7. 正面榜样",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用一个具体的人或一件具体的事立标杆，说明“应该这样做”。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1454,7 +1876,16 @@
     "source_ref": "mao-writing/references/atom-ops.md### 8. 预设驳论",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：先把可能的反对意见说出来，承认其合理处，再回答。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1482,7 +1913,16 @@
     "source_ref": "mao-writing/references/atom-ops.md### 9. 短句排比",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：几个结构相同的短句连用，一句推一句，节奏快，力量足。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1510,7 +1950,16 @@
     "source_ref": "mao-writing/references/atom-ops.md### 10. 亲切号召",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾提出具体、可做的要求，语气平实，像商量而不像命令。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1538,7 +1987,16 @@
     "source_ref": "guanfang-writing/references/atom-ops.md### 1. 高位定调",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：首段即给出全局性判断，把一个议题放进国家、时代或人民的大坐标里，先立后论。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1566,7 +2024,16 @@
     "source_ref": "guanfang-writing/references/atom-ops.md### 2. 时空坐标",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用时间节点、发展阶段、周年纪念标定“此刻”的方位，让读者知道这篇话为什么现在说。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1594,7 +2061,16 @@
     "source_ref": "guanfang-writing/references/atom-ops.md### 3. 历史纵深",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：从古代典籍、党史、新中国史、改革开放史中取一段来路，证明今天的选择有根有据。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1623,7 +2099,16 @@
     "source_ref": "guanfang-writing/references/atom-ops.md### 4. 数据并举",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：一组有出处的数据与判断并列，数据为判断“压秤”；常以“从……到……”呈现变化。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1651,7 +2136,16 @@
     "source_ref": "guanfang-writing/references/atom-ops.md### 5. 以小见大",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用一个具体的人、一个村、一座厂、一间实验室，把宏大命题落到地面上，赋予温度。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1679,7 +2173,16 @@
     "source_ref": "guanfang-writing/references/atom-ops.md### 6. 四字格凝练",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用四字短语压缩论点，二到四个成组，形成庄重的节拍。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1707,7 +2210,16 @@
     "source_ref": "guanfang-writing/references/atom-ops.md### 7. 对仗收束",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用上下对称、意义互补的句子收束一段或一层，便于记忆。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1735,7 +2247,16 @@
     "source_ref": "guanfang-writing/references/atom-ops.md### 8. 排比递进",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：三到五个同构句或同构段落，语义由近及远、由小到大、由个体到国家逐级抬升。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1764,7 +2285,16 @@
     "source_ref": "guanfang-writing/references/atom-ops.md### 9. 辩证回应",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：正面承认困难、质疑或两难，再给出更高一层的回答。这让文章有分量，不是一味唱赞歌。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1792,7 +2322,16 @@
     "source_ref": "guanfang-writing/references/atom-ops.md### 10. 号召落点",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾回到“我们”和“行动”，由前文的历史与事实推出信心与方向。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1821,7 +2360,16 @@
     "source_ref": "standup-writing/references/atom-ops.md### 1. 观察切口",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：从一个人人经历过、但没人说破的日常细节起笔。越具体越好，具体到观众心里“对对对”。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1850,7 +2398,16 @@
     "source_ref": "standup-writing/references/atom-ops.md### 2. 铺垫-包袱",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：前一句建立一个合理预期，后一句用最短的词把预期掀翻。铺垫要让人信，包袱要让人没想到但马上懂。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1878,7 +2435,16 @@
     "source_ref": "standup-writing/references/atom-ops.md### 3. 反转",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：不是掀翻一句话，而是把整段的逻辑翻面——受害者变成加害者，原因变成结果。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1906,7 +2472,16 @@
     "source_ref": "standup-writing/references/atom-ops.md### 4. 三段式",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：前两个例子建立规律，第三个例子按规律的形状出现，内容却破坏它。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1934,7 +2509,16 @@
     "source_ref": "standup-writing/references/atom-ops.md### 5. 自嘲",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把自己放在被笑的位置，先降低身段，观众才愿意跟你一起笑别的东西。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1962,7 +2546,16 @@
     "source_ref": "standup-writing/references/atom-ops.md### 6. 夸张推演",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：接受一个小前提，然后一本正经地往下推，推到荒诞的终点。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -1991,7 +2584,16 @@
     "source_ref": "standup-writing/references/atom-ops.md### 7. act-out",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：不描述，直接演——演一个角色、一个物件、自己的内心戏。稿子里用（）提示。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2020,7 +2622,16 @@
     "source_ref": "standup-writing/references/atom-ops.md### 8. callback",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：后文回扣前文的一个词、一个梗，在新语境里再响一次。观众会因为“我记得”而笑得更大。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2048,7 +2659,16 @@
     "source_ref": "standup-writing/references/atom-ops.md### 9. 类比错位",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用一个完全不相干的领域来比喻，比得越精确、越认真，就越好笑。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2076,7 +2696,16 @@
     "source_ref": "standup-writing/references/atom-ops.md### 10. 短句落点",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：包袱句压到十字以内，最后一个字落在有分量的名词或动词上，说完就停。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2106,7 +2735,16 @@
     "source_ref": "sushi-writing/references/atom-ops.md### 1. 即事起兴",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用一句交代时间、地点、事由，马上进入，不铺垫。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2136,7 +2774,16 @@
     "source_ref": "sushi-writing/references/atom-ops.md### 2. 闲人自认",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：坦然承认自己闲、没用、不合时宜，把它变成能看见好东西的资格。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2166,7 +2813,16 @@
     "source_ref": "sushi-writing/references/atom-ops.md### 3. 窘中写乐",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：先老实写处境的不堪，再在其中找出一点能乐的地方，不回避也不卖惨。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2197,7 +2853,16 @@
     "source_ref": "sushi-writing/references/atom-ops.md### 4. 主客问答",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：安排一个“客”（朋友、同事、另一个自己）说出常人的悲观，作者再从容回答。悲观要说得有道理。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2228,7 +2893,16 @@
     "source_ref": "sushi-writing/references/atom-ops.md### 5. 变与不变",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：换一个尺度看同一件事。拉长或缩短时间，放大或缩小空间，原来的焦虑自己就松了。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2258,7 +2932,16 @@
     "source_ref": "sushi-writing/references/atom-ops.md### 6. 转念一歇",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：写身体上的累、走不动、卡住，然后突然一个念头想通，当下就放下。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2288,7 +2971,16 @@
     "source_ref": "sushi-writing/references/atom-ops.md### 7. 物各有主",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：承认好东西大多不归自己，转而珍惜那些不要钱、谁都能享用的东西。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2318,7 +3010,16 @@
     "source_ref": "sushi-writing/references/atom-ops.md### 8. 自嘲收束",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾不升华，用一句打趣自己的家常话落地，让前面的通透显得不端着。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2349,7 +3050,16 @@
     "source_ref": "sushi-writing/references/atom-ops.md### 9. 翻一层（少量用）",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：对一个人人都这么说的看法，轻轻翻过来，给一个更深一层的理解。语气平和，不抬杠。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2379,7 +3089,16 @@
     "source_ref": "sushi-writing/references/atom-ops.md### 10. 亲证存疑",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：对道听途说不急着信，也不急着驳，自己去看一眼，看完再下结论，并笑一笑过去的轻信。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2410,7 +3129,16 @@
     "source_ref": "wangxiaobo-writing/references/atom-ops.md### 1. 一本正经推演",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把一个荒唐的前提当真，像做数学题一样一步步推下去，每一步都合理，合起来却荒谬。作者全程不笑。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2440,7 +3168,16 @@
     "source_ref": "wangxiaobo-writing/references/atom-ops.md### 2. 亲历小事起笔",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：从“我”经历过的一件具体小事开头，语气平淡，像在跟朋友聊天。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2470,7 +3207,16 @@
     "source_ref": "wangxiaobo-writing/references/atom-ops.md### 3. 科学类比",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用物理、数学、统计、实验方法、逻辑学的常识，给社会现象打比方，以理服人又好笑。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2500,7 +3246,16 @@
     "source_ref": "wangxiaobo-writing/references/atom-ops.md### 4. 动物寓言",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：借动物的处境照见人，认真地写动物的“选择”和“尊严”，说得比写人还郑重。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2516,7 +3271,8 @@
     "family:独有"
    ],
    "procedure": [
-    "把“有趣”“思维的乐趣”当成一个正经的价值标准：一件事让人不能思考、无聊，这本身就是反对它的理由"
+    "把“有趣”“思维的乐趣”当成一个正经的价值标准：一件事让人不能思考、无聊",
+    "这本身就是反对它的理由"
    ],
    "failure_modes": [
     "把“有趣”写成鸡汤（“生活要有趣”），丢了它的批判锋芒。"
@@ -2530,7 +3286,16 @@
     "source_ref": "wangxiaobo-writing/references/atom-ops.md### 5. 有趣尺度",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把“有趣”“思维的乐趣”当成一个正经的价值标准：一件事让人不能思考、无聊，这本身就是反对它的理由。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2561,7 +3326,16 @@
     "source_ref": "wangxiaobo-writing/references/atom-ops.md### 6. 自嘲垫底",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：叙述者先把自己放低：笨、懒、胆小、也随大流。道理从一个普通人嘴里说出来，才不居高临下。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2591,7 +3365,16 @@
     "source_ref": "wangxiaobo-writing/references/atom-ops.md### 7. 沉默者立场",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：说明自己不属于任何一种响亮的话语，不站队，只是把看到的说出来。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2621,7 +3404,16 @@
     "source_ref": "wangxiaobo-writing/references/atom-ops.md### 8. 戏仿腔调",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把口号、官腔、大词原样搬出来，放到具体琐碎的场景里认真使用，大词自己就显出空来。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2651,7 +3443,16 @@
     "source_ref": "wangxiaobo-writing/references/atom-ops.md### 9. 平静说荒唐",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：荒唐的事用平稳、甚至温和的语气讲出来，不加惊叹、不加评语，让读者自己发笑。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2681,7 +3482,16 @@
     "source_ref": "wangxiaobo-writing/references/atom-ops.md### 10. 俏皮收尾",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾不升华、不号召，用一个顺着推理来的轻巧结论或一句自嘲收住。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2709,7 +3519,16 @@
     "source_ref": "wangzengqi-writing/references/atom-ops.md### 1. 闲闲起笔",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：开头不点题，从一个地方、一样东西、一句闲话随便说起，读者不知道要写什么，却愿意听下去。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2738,7 +3557,16 @@
     "source_ref": "wangzengqi-writing/references/atom-ops.md### 2. 名物说解",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：像个懂行的老熟人，说这东西叫什么、各地怎么叫、怎么做、怎么吃、哪里的好。知识是家常的，不是百科。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2767,7 +3595,16 @@
     "source_ref": "wangzengqi-writing/references/atom-ops.md### 3. 手艺细写",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把一门手艺的工具、步骤、火候、行话一样样写准。写手艺就是写人，写得越准，人越可敬，不必夸。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2796,7 +3633,16 @@
     "source_ref": "wangzengqi-writing/references/atom-ops.md### 4. 几笔传神",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：一个人只给一两个动作、一句话、一个习惯，人就站住了。不写外貌全貌，不写心理活动。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2825,7 +3671,16 @@
     "source_ref": "wangzengqi-writing/references/atom-ops.md### 5. 宕开一笔",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：说着说着岔开，去说另一个地方、另一年、另一样东西，说一阵，再不着痕迹地回来。岔开的部分给正题添一层底色。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2854,7 +3709,16 @@
     "source_ref": "wangzengqi-writing/references/atom-ops.md### 6. 风俗铺陈",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：先把一地的节令、习俗、行规、人家的分类铺开，像介绍一个地方；人和事随后从里面长出来。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2883,7 +3747,16 @@
     "source_ref": "wangzengqi-writing/references/atom-ops.md### 7. 草木有名",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：草木要叫出名字，写形、色、气味、开在哪、有什么用；有情也不拿它抒情。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2912,7 +3785,16 @@
     "source_ref": "wangzengqi-writing/references/atom-ops.md### 8. 短句口语",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：句子短，读得出声。多用“的”字短语、口头语和逗号断开的短读，长句后面跟一个很短的句子。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2941,7 +3823,16 @@
     "source_ref": "wangzengqi-writing/references/atom-ops.md### 9. 文白相间",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：在口语里偶尔夹一个文言短语或旧称，像撒一撮盐，让句子有一点筋骨。全文不超过三处。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2969,7 +3860,16 @@
     "source_ref": "wangzengqi-writing/references/atom-ops.md### 10. 轻轻一放",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾不总结、不升华、不留悬念，停在一件小事、一句闲话、一个画面上，像说完了随手放下筷子。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -2998,7 +3898,16 @@
     "source_ref": "yuhua-writing/references/atom-ops.md### 1. 零度叙述",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用报账、拉家常的平静口气讲最重的事。叙述者不评价、不叹气、不替人物哭。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3026,7 +3935,16 @@
     "source_ref": "yuhua-writing/references/atom-ops.md### 2. 重复结构",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：同一行为、同一套仪式在故事的几个关键节点反复出现，每次只变一点（钱数、人、天气），读者从变化里看见一生。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3055,7 +3973,16 @@
     "source_ref": "yuhua-writing/references/atom-ops.md### 3. 死亡轻写",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：死用一两句话带过，不写临终独白，下一句马上接一个日常动作。轻，才压得住重。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3083,7 +4010,16 @@
     "source_ref": "yuhua-writing/references/atom-ops.md### 4. 荒诞消解",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：在最沉重的地方放进一个荒唐、好笑、不合时宜的细节，把重量卸掉一半，让读者在笑和难受之间卡住。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3112,7 +4048,16 @@
     "source_ref": "yuhua-writing/references/atom-ops.md### 5. 口语对话推进",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：短句、土话、一来一回，情节在对话里往前走；对话标签只用“说”。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3141,7 +4086,16 @@
     "source_ref": "yuhua-writing/references/atom-ops.md### 6. 数字与账目",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用钱数、碗数、次数、斤两、年头代替形容词。数字越具体，苦越不用说。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3170,7 +4124,16 @@
     "source_ref": "yuhua-writing/references/atom-ops.md### 7. 转述套层",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：设一个外来的“我”，听当事人讲自己的一生。隔一层，叙述更冷，也让当事人的平静显得可信。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3198,7 +4161,16 @@
     "source_ref": "yuhua-writing/references/atom-ops.md### 8. 物件贯穿",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：一件小物从头跟到尾，每次出现都多背一点情感，最后不用解释就能让人难受。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3228,7 +4200,16 @@
     "source_ref": "yuhua-writing/references/atom-ops.md### 9. 自嘲式幽默",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：人物或叙述者拿自己开涮，苦里带笑。笑是人物扛事的办法，不是作者俯视人物。可少量吸收余华公开访谈中自嘲的语气，但不编造其言论。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3256,7 +4237,16 @@
     "source_ref": "yuhua-writing/references/atom-ops.md### 10. 平静收尾",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾回到一个日常画面、一句家常话或一个动作，不升华、不总结、不点题。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3284,7 +4274,16 @@
     "source_ref": "zhangailing-writing/references/atom-ops.md### 1. 格言起笔",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：第一句是一句断语，像一条警句，有点刻薄，有点武断，后文用细节慢慢证它。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3313,7 +4312,16 @@
     "source_ref": "zhangailing-writing/references/atom-ops.md### 2. 刁钻比喻",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把抽象的感受比成一件具体、日常、看起来不相干的物件。刁在跨界，贴在细节。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3341,7 +4349,16 @@
     "source_ref": "zhangailing-writing/references/atom-ops.md### 3. 以物写心",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：人物心事不说破，落在对一件物件的处置上：放在哪、扔不扔、给谁用。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3370,7 +4387,16 @@
     "source_ref": "zhangailing-writing/references/atom-ops.md### 4. 色彩点睛",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：一两处精确到近乎挑剔的颜色，替情绪定调。不是“红”，是“酱红”“鸭蛋青”“隔夜茶的黄”。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3399,7 +4425,16 @@
     "source_ref": "zhangailing-writing/references/atom-ops.md### 5. 冷眼算盘",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把人情里的计算平静地写出来：谁先让、谁吃亏、谁在等对方开口。口吻不骂，像记账。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3427,7 +4462,16 @@
     "source_ref": "zhangailing-writing/references/atom-ops.md### 6. 俗物入文",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：柴米油盐、菜价电费、电梯与外卖，写得有滋有味，不嫌俗，甚至偏爱俗。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3456,7 +4500,16 @@
     "source_ref": "zhangailing-writing/references/atom-ops.md### 7. 苍凉底色",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：在热闹或琐碎的场景里放一笔时间、搬走、失去，让读者忽然发凉。只放一笔。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3484,7 +4537,16 @@
     "source_ref": "zhangailing-writing/references/atom-ops.md### 8. 声光切景",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用一个声音或一束光做转场，同时标出时间流逝或心境变化。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3500,7 +4562,8 @@
     "family:反转揭底"
    ],
    "procedure": [
-    "看穿一个人的小算计之后，回身一句，替他说情：算计底下是怕，是穷，是不得已"
+    "看穿一个人的小算计之后，回身一句，替他说情：算计底下是怕",
+    "是不得已"
    ],
    "failure_modes": [
     "体谅写成和解大团圆，或者直接抒情“我们都不容易”。"
@@ -3512,7 +4575,16 @@
     "source_ref": "zhangailing-writing/references/atom-ops.md### 9. 反转体谅",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：看穿一个人的小算计之后，回身一句，替他说情：算计底下是怕，是穷，是不得已。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3540,7 +4612,16 @@
     "source_ref": "zhangailing-writing/references/atom-ops.md### 10. 格言收束",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾一句断语，冷，轻，像随手一放，不升华、不号召。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3570,7 +4651,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##1 共识假装",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把个人判断包装成共识，再拆穿它"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3598,7 +4688,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##2 动词化网梗",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：用一个梗词给现象定调"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3626,7 +4725,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##3 三连具体物",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：三个具体名词并列，替代一个抽象词"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3654,7 +4762,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##4 市场／职场语言挪用",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：用市场、军事、职场术语写日常"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3682,7 +4799,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##5 场景微电影",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：30 字内有人物、台词、转折"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3710,7 +4836,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##6 群像人格化",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：把群体压成典型人物＋称呼体系"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3738,7 +4873,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##7 人物样本公式",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：标签＋名字＋身份＋一句访谈"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3766,7 +4910,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##8 质疑→反驳",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：先替读者说出嫌弃，再给清醒回答"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3796,7 +4949,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##9 递进梗",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：1／2／3 递进制造笑点"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3824,7 +4986,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##10 回环结构",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：结尾呼应开头的关键词"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3854,7 +5025,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##11 造词命名",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：给旧现象起新名字，命名即观点"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3882,7 +5062,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##12 松弛哲学收尾",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：不喊口号，落回具体生活场景"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3912,7 +5101,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##13 网络梗考古",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：选题＝网上流行说法，考古源头→验证人群→解构心态"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3942,7 +5140,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##14 理论家族",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：一个梗扩展成家族，扩篇幅＋加笑点"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3970,7 +5177,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##15 金句前置独立行",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：论点写成可传播金句，独立成行加粗"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -3998,7 +5214,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##16 短促口语断言",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：4–8 字斩钉截铁，句号结尾"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4026,7 +5251,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##17 荒诞解读",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：日常物件＋专业术语＝笑点"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4054,7 +5288,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##18 科技梗引用",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：半真半假的流行科普，一句带过"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4082,7 +5325,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##19 观念对比对仗",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：以前…如今…／旧词 vs 新词"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4110,7 +5362,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##20 低姿态金句",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：把道理压到最低处收尾"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4138,7 +5399,16 @@
     "source_ref": "sanlian-writing/references/atoms.md##21 双关梗",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：一词两义，制造标题级笑点"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4167,7 +5437,16 @@
     "source_ref": "acheng-writing/references/atom-ops.md### 1. 物事起笔",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：第一句就是一件事、一个场面或一个地方，不交代年代、背景、人物来历。背景在后文的动作里慢慢露出来。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4197,7 +5476,16 @@
     "source_ref": "acheng-writing/references/atom-ops.md### 2. 吃相",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把吃写成一套郑重的、连续的动作：怎么端、怎么等、怎么入口、怎么嚼、怎么收拾残渣。不写香不香，只写怎么吃。饿过的人吃饭，每个动作都有分量。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4226,7 +5514,16 @@
     "source_ref": "acheng-writing/references/atom-ops.md### 3. 动作代心理",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：不写人物想什么、感到什么，只写身体做了什么。紧张是手攥着，难过是不说话去擦锅，高兴是多给一个蛋却不提。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4255,7 +5552,16 @@
     "source_ref": "acheng-writing/references/atom-ops.md### 4. 一句立人",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：一个人出场，只给一句话或一个习惯，人就站住了。后文不再解释这个人是什么性格。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4284,7 +5590,16 @@
     "source_ref": "acheng-writing/references/atom-ops.md### 5. 白话对白",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：对话极短，一句一两个词，一来一回，常不加“他说”“我问”；不靠对话交代情节，靠它露出人和人之间的分寸。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4313,7 +5628,16 @@
     "source_ref": "acheng-writing/references/atom-ops.md### 6. 老话说道",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：让一个普通人——看门的、捡破烂的、手艺人——用家常土话说一句朴素道理。叙述者不接话、不赞同、不解释，下一句就写一个动作。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4342,7 +5666,16 @@
     "source_ref": "acheng-writing/references/atom-ops.md### 7. 文言骨",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用字是白话，句子节奏却短促、收得紧，常落在四字或类文言的收束上，像骨头撑着肉。点在段尾，不铺满全篇。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4371,7 +5704,16 @@
     "source_ref": "acheng-writing/references/atom-ops.md### 8. 重事轻写",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：全篇最重的一件事——死、散、失去——用最少的字带过，甚至只写事后的一个痕迹。读者自己去填。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4399,7 +5741,16 @@
     "source_ref": "acheng-writing/references/atom-ops.md### 9. 俗中见道",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把最俗的事（吃饱、挣钱、活下去）和一件“道”的事（棋、字、手艺、一棵树）并排放在一篇里，让两者互相照，不说哪个高。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4428,7 +5779,16 @@
     "source_ref": "acheng-writing/references/atom-ops.md### 10. 冷收",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾停在一个平常动作或一句平常话上，不总结、不升华、不叹息。像人转身走了。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4456,7 +5816,16 @@
     "source_ref": "versailles-writing/references/atom-ops.md### 1. 不经意带出",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：要炫的名词不当主角，放进从句、括号或时间状语里，主句讲一件无关小事。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4484,7 +5853,16 @@
     "source_ref": "versailles-writing/references/atom-ops.md### 2. 抱怨式炫耀",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：抱怨的对象是一样好东西本身的“缺点”：太大、太多、太快、太贵重。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4512,7 +5890,16 @@
     "source_ref": "versailles-writing/references/atom-ops.md### 3. 自谦实捧",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：先说自己不行，但“不行”的参照标准高得离谱，读者一算就明白。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4541,7 +5928,16 @@
     "source_ref": "versailles-writing/references/atom-ops.md### 4. 他人代夸",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：夸奖不出自本人，而出自别人之口；本人只负责转述，还带点无奈。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4569,7 +5965,16 @@
     "source_ref": "versailles-writing/references/atom-ops.md### 5. 名物轻放",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：品牌、学校、地名只说简称、昵称或颜色，像说一个很熟的朋友。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4597,7 +6002,16 @@
     "source_ref": "versailles-writing/references/atom-ops.md### 6. 数字轻描",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：大数字配降调词：“才”“也就”“随便”“不到”。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4625,7 +6039,16 @@
     "source_ref": "versailles-writing/references/atom-ops.md### 7. 困扰包装",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：把优越条件写成一个正经的、需要解决的烦恼，语气认真。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4653,7 +6076,16 @@
     "source_ref": "versailles-writing/references/atom-ops.md### 8. 反问求助",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：结尾向读者提问求建议，问题本身就是炫耀。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4681,7 +6113,16 @@
     "source_ref": "versailles-writing/references/atom-ops.md### 9. 降维对比",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：用普通人的标准自比，假装自己“不懂行情”，显得不食人间烟火。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4709,7 +6150,16 @@
     "source_ref": "versailles-writing/references/atom-ops.md### 10. 淡收",
     "evidence": ""
    },
-   "completeness": 0.1
+   "completeness": 0.3,
+   "trigger_conditions": [
+    "任务需要：收在一个疲惫、无奈的表情或一声叹气上，不点破、不总结。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4735,7 +6185,16 @@
     "source_ref": "feature-writing/references/atom-ops.md### 1. 开场帧",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：用一帧具体画面或时刻开场，读者直接进现场。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4761,7 +6220,16 @@
     "source_ref": "feature-writing/references/atom-ops.md### 2. 题记装置",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：正文前放一句文学引语定调，再转入人物。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4787,7 +6255,16 @@
     "source_ref": "feature-writing/references/atom-ops.md### 3. 引语载荷",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：情绪和信息交给受访者的直接引语，关键引语极短、口语、带身体细节。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4813,7 +6290,16 @@
     "source_ref": "feature-writing/references/atom-ops.md### 4. 细节处境化",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：物品、天气、职业动作都写进人物的处境，而且每个细节有出处。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4839,7 +6325,16 @@
     "source_ref": "feature-writing/references/atom-ops.md### 5. 履历压缩",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：用简历的节奏，把几十年人生压进一段。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4865,7 +6360,16 @@
     "source_ref": "feature-writing/references/atom-ops.md### 6. 反差断言",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：开头断言这个人身上有一个「不常见／不应该」，制造张力。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4891,7 +6395,16 @@
     "source_ref": "feature-writing/references/atom-ops.md### 7. 群像切片",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：写事件群像时，一人一场景一段生平，用个体拼出事件的重量。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4917,7 +6430,16 @@
     "source_ref": "feature-writing/references/atom-ops.md### 8. 克制抒情",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：痛苦与感动全靠事实压强，不用一个抒情大词。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4943,7 +6465,16 @@
     "source_ref": "feature-writing/references/atom-ops.md### 9. 章节标题",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：用名词或比喻短语做小标题，克制、有诗意、不剧透。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4969,7 +6500,16 @@
     "source_ref": "feature-writing/references/atom-ops.md### 10. 参考资料",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：调查类特稿文末列文献清单，正文用细节转述研究，不用术语。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -4995,7 +6535,16 @@
     "source_ref": "gongwen-writing/references/atom-ops.md### 1. 需求澄清",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：动笔前用 2–3 个问题补齐发文机关、主送、事项、时间、密级缓急。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -5021,7 +6570,16 @@
     "source_ref": "gongwen-writing/references/atom-ops.md### 2. 文种判定",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：按行文关系选文种，并向用户说明理由。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -5047,7 +6605,16 @@
     "source_ref": "gongwen-writing/references/atom-ops.md### 3. 素材盘点",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：完整读取用户材料，提炼事实、数据和可用表述，先产出素材摘要再动笔。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -5073,7 +6640,16 @@
     "source_ref": "gongwen-writing/references/atom-ops.md### 4. 情境化语气",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：对上恭敬、对下明确、平行协商。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -5099,7 +6675,16 @@
     "source_ref": "gongwen-writing/references/atom-ops.md### 5. 篇幅控制",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：紧急事项简明扼要，重大事项详尽周全。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -5125,7 +6710,16 @@
     "source_ref": "gongwen-writing/references/atom-ops.md### 6. 规范结构",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：标题、主送、正文、落款、版记齐全，层次序数规范。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -5151,7 +6745,16 @@
     "source_ref": "gongwen-writing/references/atom-ops.md### 7. 默念自查",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：草稿写完先默念一遍，拗口处改、啰嗦处删，再对照常见错误清单。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -5177,7 +6780,16 @@
     "source_ref": "gongwen-writing/references/atom-ops.md### 8. 交付多嘴一句",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：交稿时说明语气取向和可调方向，不扔下稿子就走。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   },
   {
    "schema_version": "0.1",
@@ -5203,7 +6815,16 @@
     "source_ref": "gongwen-writing/references/atom-ops.md### 9. 风格沉淀",
     "evidence": ""
    },
-   "completeness": 0.0
+   "completeness": 0.2,
+   "trigger_conditions": [
+    "任务需要：经用户同意后，把观察到的偏好写入风格档案，下次自动应用。"
+   ],
+   "evaluation": {
+    "criteria": [
+     "输出包含该操作的结果且未违反该操作的常见错误"
+    ],
+    "method": "objective assertions on trap tasks"
+   }
   }
  ]
 }
