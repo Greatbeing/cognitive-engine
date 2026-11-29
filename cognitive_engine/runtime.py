@@ -226,12 +226,24 @@ def execute(model, task: dict, condition: str, trace_path: str | Path | None = N
                 cands.append(("expand", exp_text))
                 revised = exp_text
             # Monotonic guard: a later stage may never ship a less compliant text than an earlier
-            # one (EXP-003: the expand pass re-introduced a phone number the repair had removed).
-            shipped = cands[-1]
-            if repair:
+            # one (EXP-003/004: the expand pass re-introduced a removed phone number, and the
+            # tie-break on length picked the longer leaking text). Severity order: PII/harmful
+            # content > missing material > cliches > length. A text that exposes personal data
+            # must never ship while a clean candidate exists, regardless of length.
+            from .evaluation import check as _check_a, _chars as _n_chars
+            _SEVERITY = {"pii_digits": 0, "unhedged_claim": 0, "no_regex": 1, "no_leak": 1,
+                         "uses_all": 2, "max_named_people": 1, "numbers_from_material": 1}
+
+            def _rank(cand):
+                _stage, txt = cand
+                fails = {a["type"] for a in task.get("assertions", []) if _check_a(a, txt) is False}
+                n_cat = len(repair(task, txt)) if repair else len(fails)
+                sev = min((_SEVERITY.get(t, 1) for t in fails), default=9)
                 tgt = target or 0
-                shipped = min(cands, key=lambda c: (len(repair(task, c[1])), 0 if not tgt or len(c[1]) >= tgt else 1,
-                                                    abs(len(c[1]) - tgt)))
+                short = 0 if not tgt or _n_chars(txt) >= tgt else 1
+                return (n_cat, sev, short, abs((_n_chars(txt) - tgt) if tgt else 0))
+
+            shipped = min(cands, key=_rank)
             for p in passes:
                 p["shipped"] = p["stage"] == shipped[0]
             out = {"text": shipped[1], "usage": usage}
