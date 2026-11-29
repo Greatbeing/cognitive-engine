@@ -92,6 +92,9 @@ Current registry: **14 tested** atoms (each with a promotion record: who/when/wh
 curation: atoms that overlap a general primitive or require material the model would
 hallucinate are explicitly removed rather than left to rot in draft.
 
+**The router only routes to the tested pool** — promotion has real consequences. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the five acceptance criteria and the PR flow.
+
 ## What has been established (and what has not)
 
 Established: the harness runs end-to-end on a real model; trap tasks can discriminate
