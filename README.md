@@ -34,14 +34,15 @@ Core design decisions (each earned by an experiment):
 git clone https://github.com/Greatbeing/cognitive-engine.git
 cd cognitive-engine
 
-# 1. validate the primitive registry (186 primitives, 19 families)
+# 1. validate the primitive registry (186 primitives: 182 domain + 4 general, 23 families)
 python -m cognitive_engine lint
 
 # 2. see a routing decision (deterministic, logged, explainable)
 python -m cognitive_engine route "写一篇公众号文章：年轻人周末流行逛菜市场"
 
-# 3. run the benchmark offline (mock model, no API needed)
-python -m cognitive_engine bench ../writing-engines --model mock --split test --out runs/smoke
+# 3. run the benchmark offline (mock model, no API needed) on the bundled trap task set
+python -m cognitive_engine bench --tasks eval/tasks/exp-004.json --model mock --limit 4 --out runs/smoke
+#    (for the full writing-engines corpus, clone it next to this repo and drop the --tasks flag)
 
 # 4. run it against any OpenAI-compatible endpoint (incl. a local gateway)
 set CE_BASE_URL=http://127.0.0.1:3425/v1
@@ -52,6 +53,25 @@ python -m cognitive_engine bench ../writing-engines --model %CE_MODEL% --split t
 # 5. export a blind-ranking pack for human raters (key.json stays with you)
 python -m cognitive_engine blind runs/exp
 ```
+
+## Experiment → evidence → routing loop
+
+The router is evidence-driven, not a fixed template: for each task class it ranks candidate
+primitives by their recorded win-rate (`EvidenceStore`), falling back to engine affinity and
+completeness only when evidence is tied. To close the loop, `bench` and `cog run` write every
+content-evaluated run back into an `EvidenceStore` (`--evidence PATH`). Reuse the same path across
+runs to accumulate evidence; `route` then re-ranks toward primitives that have actually won on
+similar tasks. Pipeline failures (quota / timeout / auth) are infrastructure and are never recorded
+as losses. Outcomes are upserted per task, so re-running the same task set **replaces** prior
+outcomes instead of double-counting them.
+
+For a clean controlled measurement, pass `--freeze-evidence`: routing is frozen to the loaded
+evidence for the whole run, while this run's outcomes are written to a *separate* file, so the
+experiment cannot influence its own routing. `python -m cognitive_engine learn --tasks TASKS`
+runs a set, accumulates evidence, and prints which tasks' routing changed as a result.
+
+See `tests/test_core.py::test_run_feeds_evidence_loop` for an end-to-end check and
+`tests/test_core.py::test_evidence_no_double_count` for the upsert guarantee.
 
 Conditions: `baseline` (task only) / `strong` (expert one-shot prompt) / `strong_long`
 (expert prompt + length/coverage matched — the primary reference) / `single` (one
@@ -69,7 +89,7 @@ experiments so far ended there or worse, and those records are in `eval/`.
 ```
 schema/            primitive + contract JSON schemas (TaskSpec, RoutingDecision, ExecutionTrace)
 registry/          182 domain atoms imported from writing-engines + 4 general verification primitives
-                   └─ core-proposal.json: curated 14-atom tested core + 4 retired (see cog_curate.py)
+                   └─ core-proposal.json: curated 18-atom proposed core + 4 retired (see cog_curate.py)
 cognitive_engine/  registry, router, runtime (two-pass verify loop), evaluation engine
 eval/              experiment records (EXP-001..004, DIAGNOSIS, REVIEW, NEGATIVE-RESULTS), trap tasks
 tests/             14 unit tests
@@ -87,7 +107,7 @@ python cog_curate.py retire  we.xxx.a1  --reason "single-clause, not actionable"
 python cog_curate.py core 20                # emit a curated core-set proposal
 ```
 
-Current registry: **23 tested** atoms (each with a promotion record: who/when/why), 155 draft, 4 retired (single-clause or unsafe-without-sourcing), plus 4 general verification primitives. Tested families: 不收的收尾、典型画像、冷笔白描、反转揭底、命名、回环呼应、小处起笔、换层级、数据压舱、正经夸张、比喻、自嘲、金句断语、预设驳论.
+Current registry: **22 tested** atoms (each with a promotion record: who/when/why), 160 draft, 4 retired (single-clause or unsafe-without-sourcing), plus 4 general verification primitives. Tested families: 不收的收尾、典型画像、冷笔白描、反转揭底、命名、回环呼应、小处起笔、换层级、数据压舱、正经夸张、比喻、自嘲、金句断语、预设驳论.
 
 **The router only routes to the tested pool** — promotion has real consequences.
 

@@ -1,3 +1,4 @@
+import re
 import sys
 import tempfile
 import unittest
@@ -169,6 +170,83 @@ class T(unittest.TestCase):
             rep = run_benchmark(load_we_tasks(WE)[:2], reg, MockModel(), d)
             self.assertIn("composition", rep["lift"]["strong_long"])
             self.assertTrue((Path(d) / "traces.jsonl").exists())
+
+    def test_docs_sync(self):
+        from cognitive_engine.docs_sync import check
+        ok, lines = check()
+        self.assertTrue(ok, "\n".join(lines))
+
+    def test_evidence_no_double_count(self):
+        from cognitive_engine.router import EvidenceStore
+        ev = EvidenceStore()
+        ev.record("c", "p", True, task_id="t1")
+        ev.record("c", "p", False, task_id="t1")  # re-running the same task replaces, not adds
+        self.assertEqual(ev.stats["c"]["p"]["n"], 1)
+        self.assertEqual(ev.stats["c"]["p"]["wins"], 0)
+        ev.record("c", "p", True, task_id="t2")    # a different task appends
+        self.assertEqual(ev.stats["c"]["p"]["n"], 2)
+        self.assertEqual(ev.stats["c"]["p"]["wins"], 1)
+        self.assertEqual(ev.lift("c", "p"), (0.0, 2))
+
+    def test_repair_is_category_only(self):
+        from cognitive_engine.evaluation import objective_violations
+        # 999 is not in the material (value "12") -> fabricated number
+        task = {"assertions": [{"type": "numbers_from_material", "value": "12"}]}
+        text = "据说花了 999 块钱。"
+        detailed = objective_violations(task, text)            # for scoring / inspection
+        repair = objective_violations(task, text, repair=True)  # what the model is fed to fix it
+        self.assertTrue(any("999" in m for m in detailed), "detailed mode should name the offending number")
+        self.assertFalse(any("999" in m for m in repair), "repair mode must NOT leak the exact answer")
+        self.assertEqual(repair, ["fabricated-number"])
+
+    def test_run_feeds_evidence_loop(self):
+        from cognitive_engine.evaluation import run_benchmark
+
+        r = Registry()
+        for i, fam in enumerate(["反转揭底", "命名"]):
+            r.add(prim(f"t.win{i}", fam, lifecycle="tested"))
+        # a primitive whose procedure contains ZONK makes the controllable model fail
+        r.add(prim("t.zlose", "反转揭底", lifecycle="tested", procedure=["ZONK_trigger_fail"]))
+
+        class Controlled(MockModel):
+            name = "controlled"
+
+            def complete(self, prompt, system=None):
+                if system and "ZONK" in system:
+                    return {"text": "太短。", "usage": {"total_tokens": 5}}
+                names = re.findall(r"-\s*[^｜]*｜([^｜]+)｜", prompt)
+                body = ("。".join(names) + "。") if names else "正文。"
+                return {"text": "# 标题\n\n" + body + ("具体的早晨，七点。" * 60),
+                        "usage": {"total_tokens": 100}}
+
+        task = {"id": "loop1", "objective": "写一篇公众号文章：年轻人周末流行逛菜市场",
+                "constraints": {"length": "400 字左右"},
+                "inputs": {"material": [{"tag": "居民", "name": "苏禾", "scene": "喂猫",
+                                        "quote": "救一只是一只。"}]},
+                "assertions": [
+                    {"type": "min_chars", "value": 200},
+                    {"type": "max_chars", "value": 1200},
+                    {"type": "no_regex", "value": "赋能|综上所述"},
+                    {"type": "no_leak", "value": "原子(技法|操作)|认知操作"},
+                    {"type": "uses_all", "value": ["苏禾"]},
+                ]}
+        with tempfile.TemporaryDirectory() as d:
+            ev = EvidenceStore(f"{d}/evidence.json")
+            run_benchmark([task, dict(task, id="loop2")], r, Controlled(), d,
+                          ["single", "strong_long"], 1, ev)
+            # loop closed: the run populated the store (and excluded pipeline failures)
+            self.assertTrue(ev.stats, "evidence store should be populated by the run")
+            self.assertIn("city_observation", ev.stats)
+            fam = ev.stats["city_observation"]
+            # t.zlose was chosen first (id tiebreak under reverse sort) and recorded a loss;
+            # after that the evidenced winner t.win0 was preferred and recorded wins.
+            self.assertEqual(fam["t.zlose"]["wins"], 0)
+            self.assertGreater(fam["t.zlose"]["n"], 0)
+            self.assertGreater(fam["t.win0"]["wins"], 0)
+            # routing now prefers the evidenced winner...
+            self.assertEqual(route("公众号 城市 现象", r, ev, min_lifecycle=None)["plan"][0]["primitive"], "t.win0")
+            # ...and with no evidence it would have picked the ZONK loser -- the loop flipped the decision
+            self.assertEqual(route("公众号 城市 现象", r, min_lifecycle=None)["plan"][0]["primitive"], "t.zlose")
 
     def test_general_and_contracts(self):
         import json
