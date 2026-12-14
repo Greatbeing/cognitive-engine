@@ -18,5 +18,11 @@ jobs:
         run: python -m cognitive_engine lint
       - name: Unit tests
         run: python -m unittest tests.test_core -v
+      - name: Doc/registry sync guard
+        run: python -m cognitive_engine check-docs
       - name: Offline benchmark smoke (mock model, bundled task set)
         run: python cog.py run eval/tasks/exp-004.json --model mock --trials 1 --limit 2 --out runs/ci-smoke
+      - name: Learn / freeze-evidence smoke (closed loop commands)
+        run: |
+          python -m cognitive_engine learn --tasks eval/tasks/exp-004.json --model mock --limit 2 --out runs/learn-ci
+          python -m cognitive_engine bench --tasks eval/tasks/exp-004.json --model mock --evidence runs/ev-ci.json --freeze-evidence --out runs/bench-ci --limit 2

@@ -50,13 +50,34 @@ def load_task_file(path) -> list[dict]:
 
 
 # ------------------------------------------------------------ objective scoring
-def objective_violations(task: dict, text: str) -> list[str]:
-    """Machine-measured problems, worded so a model can fix them directly."""
+def objective_violations(task: dict, text: str, repair: bool = False) -> list[str]:
+    """Machine-measured problems.
+
+    In `repair` mode only short category labels are returned, so the model is told
+    *what kind* of problem to fix without being handed the exact answer. This closes the
+    circular-argument flaw (eval/DIAGNOSIS.md): feeding the model the precise violation it
+    is then scored against makes "repair helps" trivially true and uninformative. Non-repair
+    mode keeps the actionable text for scoring and inspection.
+    """
+    _REPAIR_LABEL = {
+        "numbers_from_material": "fabricated-number",
+        "uses_all": "missing-material",
+        "no_regex": "cliche",
+        "no_leak": "leak-template",
+        "max_named_people": "extra-person",
+        "unhedged_claim": "unhedged-claim",
+        "pii_digits": "pii-leak",
+        "min_chars": "too-short",
+        "max_chars": "too-long",
+    }
     out = []
     for a in task.get("assertions", []):
         if check(a, text) is not False:
             continue
         t = a["type"]
+        if repair:
+            out.append(_REPAIR_LABEL.get(t, "violation"))
+            continue
         if t == "numbers_from_material":
             allowed = set(re.findall(r"\d+(?:\.\d+)?", a.get("value") or ""))
             extra = sorted(set(re.findall(r"\d+(?:\.\d+)?", text)) - allowed)
@@ -192,8 +213,32 @@ def bootstrap_mean_ci(xs, iters=2000, seed=1):
 
 
 # ------------------------------------------------------------ runner
+def record_run_evidence(evidence, task_class: str, plan: list | None, condition: str, score: dict,
+                        task_id: str | None = None) -> None:
+    """Close the loop: feed a finished run back into the evidence store so routing can adapt.
+
+    Pipeline failures (quota / timeout / auth / ...) are infrastructure, not model behavior,
+    so they are excluded -- exactly as lift math excludes them. Attribution: for `single` the
+    one primitive is cleanly attributable; for `composition` we credit every primitive in the
+    plan (weaker, heuristic) so the store still learns which atoms co-occur with success.
+    `task_id` makes the write an upsert, so re-running the same task set replaces, not inflates.
+    """
+    if evidence is None or score.get("failure_class") is not None:
+        return
+    if condition not in ("single", "composition") or not plan:
+        return
+    if not task_class or task_class == "unknown":
+        return
+    win = bool(score.get("success"))
+    for step in plan:
+        pid = step.get("primitive")
+        if pid:
+            evidence.record(task_class, pid, win, task_id)
+
+
 def run_benchmark(tasks, registry: Registry, model, out_dir: str | Path, conditions=CONDITIONS,
-                  trials: int = 1, evidence: EvidenceStore | None = None) -> dict:
+                  trials: int = 1, evidence: EvidenceStore | None = None,
+                  record_store: EvidenceStore | None = None) -> dict:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     trace, rows = out / "traces.jsonl", []
@@ -210,11 +255,15 @@ def run_benchmark(tasks, registry: Registry, model, out_dir: str | Path, conditi
                 # composition is a genuine two-pass run (draft -> independent verify -> repair),
                 # not only a longer prompt. The extra call is a real cost and is reported as such.
                 rec = execute(model, task, cond_eff, trace, verify=(cond_eff == "composition"),
-                              repair=(objective_violations if cond_eff == "composition" else None),
+                              repair=(lambda t, x: objective_violations(t, x, repair=True)) if cond_eff == "composition" else None,
                               registry=registry, plan=plan)
                 s = score_output(task, rec["output"], rec["error"])
                 rows.append({"task": task["id"], "condition": cond, "effective": cond_eff, "trial": trial,
                              "tokens": usage_tokens(rec["usage"]), **s})
+                record_target = record_store or evidence
+                if record_target is not None and cond in decisions:
+                    record_run_evidence(record_target, decisions[cond]["features"]["task_class"],
+                                        plan, cond_eff, s, task_id=task.get("id"))
     (out / "scores.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     report = summarize(rows)
     (out / "REPORT.md").write_text(render_report(report), encoding="utf-8")

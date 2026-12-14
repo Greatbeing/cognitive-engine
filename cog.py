@@ -18,9 +18,10 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from cognitive_engine.evaluation import (  # noqa: E402
-    load_task_file, score_output, summarize, render_report, usage_tokens, objective_violations)
+    load_task_file, score_output, summarize, render_report, usage_tokens, objective_violations,
+    record_run_evidence)
 from cognitive_engine.registry import Registry  # noqa: E402
-from cognitive_engine.router import route  # noqa: E402
+from cognitive_engine.router import route, EvidenceStore  # noqa: E402
 from cognitive_engine.runtime import OpenAICompatModel, MockModel, execute  # noqa: E402
 
 
@@ -33,6 +34,8 @@ def cmd_run(a):
     reg = Registry.load(ROOT / "registry")
     pool = getattr(a, "pool", None) or None  # tested | all | None(=router default)
     model = MockModel() if a.model == "mock" else OpenAICompatModel(a.model)
+    ev = EvidenceStore(a.evidence) if a.evidence else EvidenceStore(str(out / "evidence.json"))
+    record_store = EvidenceStore(str(out / "evidence.json")) if a.freeze_evidence else ev
     rows = []
     scores_path = out / "scores.json"
     if scores_path.exists():
@@ -40,18 +43,23 @@ def cmd_run(a):
     for task in tasks:
         for cond in a.conditions.split(","):
             plan = None
+            tc = None
             if cond in ("single", "composition"):
                 d = route(task, reg, mode=cond, log_path=out / "routing.jsonl",
-                          min_lifecycle=("tested" if pool == "tested" else None) if pool else None)
+                          min_lifecycle=("tested" if pool == "tested" else None) if pool else None,
+                          evidence=ev)
                 plan = d["plan"] if d["status"] == "selected" else None
+                tc = d["features"]["task_class"] if d["status"] == "selected" else None
             for trial in range(a.trials):
                 rec = execute(model, task, cond, out / "traces.jsonl",
                               verify=(cond == "composition"),
-                              repair=(objective_violations if cond == "composition" else None),
+                              repair=(lambda t, x: objective_violations(t, x, repair=True)) if cond == "composition" else None,
                               registry=reg, plan=plan)
                 s = score_output(task, rec["output"], rec["error"])
                 rows.append({"task": task["id"], "condition": cond, "effective": cond,
                              "trial": trial, "tokens": usage_tokens(rec["usage"]), **s})
+                if record_store is not None and tc:
+                    record_run_evidence(record_store, tc, plan, cond, s, task_id=task.get("id"))
         print(task["id"], "done", flush=True)
     scores_path.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     rep = summarize(rows)
@@ -85,6 +93,8 @@ def main():
     r.add_argument("--split")
     r.add_argument("--limit", type=int)
     r.add_argument("--pool", choices=["tested", "all"], help="routing pool; default = router default (tested)")
+    r.add_argument("--evidence", default=None, help="path to an EvidenceStore JSON: load prior wins and record this run's outcomes")
+    r.add_argument("--freeze-evidence", action="store_true", help="route using loaded --evidence only; write this run's outcomes to a separate file")
     r.set_defaults(fn=cmd_run)
     c = sub.add_parser("compare")
     c.add_argument("runs", nargs="+")
