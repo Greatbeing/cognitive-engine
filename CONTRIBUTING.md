@@ -7,15 +7,15 @@
 
 | 类型 | 去哪 | 要求 |
 |---|---|---|
-| **认知原子**（推荐起点） | `registry/` | 见下方原子准入标准 |
+| **回收资产**（推荐起点） | `assets/` | 见下方资产准入标准（IAS 格式） |
 | 陷阱测试任务 | `eval/tasks/` | 素材合成的、带机器可查判据的题目 |
-| 断言类型 | `cognitive_engine/evaluation.py` | 新的 check 类型 + 单测 |
+| 断言类型 | `compute_recycling/validate/evaluation.py` | 新的 check 类型 + 单测 |
 | 评测记录 / 复现报告 | `eval/` | 用本仓库工具跑出来的，含负结果 |
 | 文档与 bug 修复 | 直接 PR | 常规流程 |
 
-## 原子准入：五条硬标准
+## 资产准入：五条硬标准
 
-按 `spec/COGNITIVE_PRIMITIVES_SPEC.md`，一个原语是**操作**，不是句子模板。提交前自查：
+按 IAS 标准（`docs/IAS.md`），一个资产是**可执行能力**，不是句子模板。提交前自查：
 
 1. **是动作，不是形容词。**“批判性思维”不是原子；“提出竞争性解释→找区分性证据→比较解释力→更新判断”是。
 2. **步骤 ≥ 2 且可执行。** 一句话定义不合格。
@@ -27,15 +27,15 @@
 
 ```bash
 # 1. fork & clone, 然后：
-python cog_curate.py review --top 25        # 先看现有原子和排序标准
-# 2. 把你的原子加进 registry/your-atoms.json（用 schema/primitive.schema.json，lifecycle=draft）
-python -m cognitive_engine lint             # schema 校验必须过
-python -m unittest tests.test_core          # 14 个测试不许坏
-# 3. PR 提交。维护者用 cog_curate.py 逐个审查，晋升或退役都会记录理由。
+cr curate review --top 25                  # 先看现有资产和排序标准
+# 2. 把你的资产加进 assets/your-assets.json（用 schema/ias.schema.json，lifecycle=candidate 或 draft，provenance 含 license）
+cr validate                                # IAS 校验必须过
+python -m unittest tests.test_core          # 18 个测试不许坏
+# 3. PR 提交。维护者用 cr curate 逐个审查，晋升或退役都会记录理由。
 ```
 
 **生命周期是挣来的，不是申请来的。** `draft` → `tested` 需要满足：≥2 步可执行过程、
-明确触发条件、有失败模式、输出有对应断言。晋升决定会写进原子的 provenance（谁、何时、为什么）。
+明确触发条件、有失败模式、输出有对应断言。晋升决定会写进资产的 provenance（谁、何时、为什么）。
 **退役也是正常结果**——重复覆盖已有通用原语的、依赖模型会幻觉的素材的，会被明确退役并记录。
 被退役不是否定你的领域知识，是它在这个框架里还没有可执行的形态。
 

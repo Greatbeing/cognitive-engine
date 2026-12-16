@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compute-recycling"
+version = "0.2.0"
+description = "Compute Recycling · 算力回收 — recycle past computation into verified, inheritable assets"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+cr = "compute_recycling.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["compute_recycling*"]

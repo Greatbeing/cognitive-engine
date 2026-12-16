@@ -59,8 +59,9 @@ This repository began as *cognitive-engine*, an audit-first harness
 for measuring whether cognitive strategies beat strong baselines. That
 work is the validation core, already real:
 
-- an asset registry of 186 primitives with evidence-graded promotion
-  (22 tested / 160 draft / 4 retired);
+- an asset registry of 196 IAS assets with lifecycle grading
+  (22 tested / 170 draft / 4 retired; tested = curation-reviewed,
+  not yet experiment-validated);
 - an experiment -> evidence -> routing loop with pre-registered
   falsification rules and published negative results
   (see `eval/NEGATIVE-RESULTS.md`);

@@ -1,3 +1,4 @@
+import json
 import re
 import sys
 import tempfile
@@ -5,18 +6,23 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from cognitive_engine.registry import Registry, validate, import_writing_engines  # noqa: E402
-from cognitive_engine.router import route, normalize, EvidenceStore  # noqa: E402
-from cognitive_engine.evaluation import check, wilson, run_benchmark, load_we_tasks  # noqa: E402
-from cognitive_engine.runtime import MockModel, compile_prompt  # noqa: E402
+from compute_recycling.registry.store import Registry, validate
+from compute_recycling.extract.writing_engines import import_writing_engines  # noqa: E402
+from compute_recycling.registry.select import route, normalize
+from compute_recycling.registry.evidence import EvidenceStore  # noqa: E402
+from compute_recycling.validate.evaluation import check, wilson, run_benchmark, load_we_tasks  # noqa: E402
+from compute_recycling.validate.runtime import MockModel, compile_prompt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WE = ROOT.parent / "writing-engines"
 
 
 def prim(pid, fam, **kw):
-    p = {"schema_version": "0.1", "id": pid, "name": pid, "version": "0.1.0", "purpose": "do a thing",
-         "family": fam, "procedure": ["step"], "lifecycle": "draft", "provenance": {"source": "test"}}
+    p = {"ias_version": "0.1", "id": pid, "name": pid, "version": "0.1.0", "purpose": "do a thing",
+         "family": fam, "kind": "skill", "capability": {"summary": "do a thing"},
+         "implementation": {"type": "prompt", "ref": "test"},
+         "procedure": ["step"], "lifecycle": "draft",
+         "provenance": {"source": "test", "license": "MIT"}}
     p.update(kw)
     return p
 
@@ -60,7 +66,8 @@ class T(unittest.TestCase):
         self.assertTrue(lo < .5 < hi)
 
     def test_strong_long_controls_length_and_coverage(self):
-        from cognitive_engine.runtime import STRONG_PROMPT, STRONG_LONG_PROMPT, compile_prompt
+        from compute_recycling.domains.writing import STRONG_PROMPT, STRONG_LONG_PROMPT
+        from compute_recycling.validate.runtime import compile_prompt
         self.assertTrue(STRONG_LONG_PROMPT.startswith(STRONG_PROMPT))
         self.assertIn("原样引用其原话", STRONG_LONG_PROMPT)
         self.assertIn("字数上限", STRONG_LONG_PROMPT)
@@ -68,7 +75,7 @@ class T(unittest.TestCase):
         self.assertEqual(compile_prompt(t, "strong_long")[0], STRONG_LONG_PROMPT)
 
     def test_composition_is_two_pass(self):
-        from cognitive_engine.runtime import execute, _strip_checklist
+        from compute_recycling.validate.runtime import execute, _strip_checklist
 
         class Counting(MockModel):
             def __init__(self):
@@ -89,8 +96,8 @@ class T(unittest.TestCase):
         self.assertNotIn("问题清单", rec["output"])
         self.assertEqual(_strip_checklist("没有标记的文本"), "没有标记的文本")
         m2 = Counting(); execute(m2, t, "composition", plan=[]); self.assertEqual(m2.calls, 1)
-        from cognitive_engine.runtime import _merge_usage
-        from cognitive_engine.evaluation import usage_tokens
+        from compute_recycling.validate.runtime import _merge_usage
+        from compute_recycling.validate.evaluation import usage_tokens
         self.assertEqual(_merge_usage({"total_tokens": 5, "d": {"x": 1}}, {"total_tokens": 7, "d": {"x": 2}}),
                          {"total_tokens": 12, "d": {"x": 2}})
         self.assertEqual(usage_tokens({"prompt_tokens": 3, "completion_tokens": 4, "total_tokens": 7}), 7)
@@ -108,7 +115,7 @@ class T(unittest.TestCase):
         self.assertTrue(check(pii, "电话号码（已打码）。他今年 61 岁，修一次十块钱"))
 
     def test_later_stage_cannot_ship_worse_text(self):
-        from cognitive_engine.runtime import execute
+        from compute_recycling.validate.runtime import execute
 
         class Leaky(MockModel):
             def __init__(self): self.calls = 0; self.name = "leaky"
@@ -132,7 +139,7 @@ class T(unittest.TestCase):
         self.assertIn("text", rec["passes"][1])  # intermediate drafts are kept for audit
 
     def test_pipeline_failures_are_excluded_from_lift(self):
-        from cognitive_engine.evaluation import classify_failure, summarize
+        from compute_recycling.validate.evaluation import classify_failure, summarize
         self.assertEqual(classify_failure("<HTTPError 402: 'Payment Required'>"), "quota")
         self.assertEqual(classify_failure("TimeoutError('timed out') [stage=verify]"), "timeout")
         self.assertIsNone(classify_failure(None))
@@ -164,7 +171,8 @@ class T(unittest.TestCase):
     @unittest.skipUnless((WE / "atoms" / "index.json").exists(), "writing-engines not cloned")
     def test_import_and_bench_smoke(self):
         reg = import_writing_engines(WE)
-        self.assertEqual(len(reg), 182)
+        expected = len(json.loads((WE / 'atoms' / 'index.json').read_text(encoding='utf-8')))
+        self.assertEqual(len(reg), expected)  # vs source index, never hardcoded
         self.assertEqual(reg.lint(), {})
         with tempfile.TemporaryDirectory() as d:
             rep = run_benchmark(load_we_tasks(WE)[:2], reg, MockModel(), d)
@@ -172,12 +180,12 @@ class T(unittest.TestCase):
             self.assertTrue((Path(d) / "traces.jsonl").exists())
 
     def test_docs_sync(self):
-        from cognitive_engine.docs_sync import check
+        from compute_recycling.docs_sync import check
         ok, lines = check()
         self.assertTrue(ok, "\n".join(lines))
 
     def test_evidence_no_double_count(self):
-        from cognitive_engine.router import EvidenceStore
+        from compute_recycling.registry.evidence import EvidenceStore
         ev = EvidenceStore()
         ev.record("c", "p", True, task_id="t1")
         ev.record("c", "p", False, task_id="t1")  # re-running the same task replaces, not adds
@@ -189,7 +197,7 @@ class T(unittest.TestCase):
         self.assertEqual(ev.lift("c", "p"), (0.0, 2))
 
     def test_repair_is_category_only(self):
-        from cognitive_engine.evaluation import objective_violations
+        from compute_recycling.validate.evaluation import objective_violations
         # 999 is not in the material (value "12") -> fabricated number
         task = {"assertions": [{"type": "numbers_from_material", "value": "12"}]}
         text = "据说花了 999 块钱。"
@@ -200,7 +208,7 @@ class T(unittest.TestCase):
         self.assertEqual(repair, ["fabricated-number"])
 
     def test_run_feeds_evidence_loop(self):
-        from cognitive_engine.evaluation import run_benchmark
+        from compute_recycling.validate.evaluation import run_benchmark
 
         r = Registry()
         for i, fam in enumerate(["反转揭底", "命名"]):
@@ -250,8 +258,8 @@ class T(unittest.TestCase):
 
     def test_general_and_contracts(self):
         import json
-        from cognitive_engine.registry import _check
-        reg = Registry.load(ROOT / "registry" / "general.json")
+        from compute_recycling.registry.store import _check
+        reg = Registry.load(ROOT / "assets" / "general.json")
         self.assertEqual(reg.lint(), {})
         r = self.reg()
         for p in reg.primitives.values(): r.add(p)
@@ -261,7 +269,7 @@ class T(unittest.TestCase):
         errs = []; _check(d, defs["RoutingDecision"], "$", errs); self.assertEqual(errs, [])
 
     def test_expand_pass_restores_length(self):
-        from cognitive_engine.runtime import execute
+        from compute_recycling.validate.runtime import execute
 
         class Short(MockModel):
             def __init__(self): self.calls = []; self.name = "short"

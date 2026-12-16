@@ -1,5 +1,5 @@
 """Cross-model drift study (ROUND-6): run the same frozen task set on a second model and
-compare condition behavior with cog_diff.py. This is the first real dataset for the drift
+compare condition behavior with `cr diff`. This is the first real dataset for the drift
 monitor - the product step from eval/REVIEW.md.
 
 Model selection: deepseek-v4-pro (EXP-004 model) vs qwen3.8-flash (different vendor,
@@ -17,11 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from cognitive_engine.evaluation import (  # noqa: E402
+from compute_recycling.validate.evaluation import (  # noqa: E402
     load_task_file, score_output, summarize, render_report, usage_tokens, objective_violations)
-from cognitive_engine.registry import Registry  # noqa: E402
-from cognitive_engine.router import route  # noqa: E402
-from cognitive_engine.runtime import OpenAICompatModel, execute  # noqa: E402
+from compute_recycling.registry.store import Registry  # noqa: E402
+from compute_recycling.registry.select import route  # noqa: E402
+from compute_recycling.validate.runtime import OpenAICompatModel, execute  # noqa: E402
 
 CONDITIONS = ["baseline", "strong", "strong_long", "single", "composition"]
 
@@ -75,7 +75,7 @@ def main():
     print("=== model B:", args.model_b, "===", flush=True)
     rep_b = run_model(args.model_b, args.trials, args.workers, b_dir)
 
-    diff = subprocess.run([sys.executable, str(ROOT / "cog_diff.py"), str(a_dir), str(b_dir)],
+    diff = subprocess.run([sys.executable, "-m", "compute_recycling", "diff", str(a_dir), str(b_dir)],
                           capture_output=True, text=True, encoding="utf-8")
     (ROOT / "runs" / "drift-report.txt").write_text(diff.stdout, encoding="utf-8")
     print(diff.stdout)

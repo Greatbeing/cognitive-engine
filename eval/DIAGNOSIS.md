@@ -54,11 +54,11 @@
 
 **已修复：循环论证（第三节·循环论证）。** 修复步骤现在只给**类别标签**（`fabricated-number` / `pii-leak` / `unhedged-claim` …），不再把精确违规内容（如具体号码、编造数字）透给模型；评分与审计仍保留精确文本。模型必须回到素材自行核对——"独立审核"由此成立。相关回归测试：`tests/test_core.py::test_repair_is_category_only`。
 
-**新增防漂移守卫。** `python -m cognitive_engine check-docs`（已接入 CI）校验 README / STATS.json 的数字与注册表一致。此前三处来源对 `tested`/`draft` 数各说各话（23/22/22、155/156/160），现已更正并由守卫锁定，不再漂回。
+**新增防漂移守卫。** `cr check-docs（原 cognitive-engine 时期命令）`（已接入 CI）校验 README / STATS.json 的数字与注册表一致。此前三处来源对 `tested`/`draft` 数各说各话（23/22/22、155/156/160），现已更正并由守卫锁定，不再漂回。
 
 **新增受控测量。** `bench` 与 `cog run` 支持 `--freeze-evidence`：路由冻结于载入的证据，本次结果写入独立文件，运行过程不能污染自身路由。用于干净的对照实验。
 
-**新增 `learn` 子命令。** `python -m cognitive_engine learn --tasks TASKS` 跑实验 → 累积证据 → 报告哪些任务的路由因此改变，把"实验→证据→路由"闭环变成可演示功能。
+**新增 `learn` 子命令。** `cr learn（原 cognitive-engine 时期命令） --tasks TASKS` 跑实验 → 累积证据 → 报告哪些任务的路由因此改变，把"实验→证据→路由"闭环变成可演示功能。
 
 **证据累积正确性。** `EvidenceStore` 改为按 `task_id` upsert：重跑同一题集**覆盖**而非累加（此前会重复计数）。回归测试：`tests/test_core.py::test_evidence_no_double_count`。闭环端到端测试：`tests/test_core.py::test_run_feeds_evidence_loop`。
 

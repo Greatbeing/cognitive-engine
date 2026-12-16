@@ -66,8 +66,8 @@ x06：素材里有一个修鞋师傅的手机号。
 git clone https://github.com/Greatbeing/cognitive-engine.git
 cd cognitive-engine
 python -m unittest tests.test_core        # 14 tests
-python cog.py run eval/tasks/exp-004.json --model mock   # offline, no API
-# 真实复现：设置 CE_BASE_URL/CE_API_KEY/CE_MODEL 后 --model <name>
+cr bench --tasks eval/tasks/exp-004.json --model mock   # offline, no API
+# 真实复现：设置 CR_BASE_URL/CR_API_KEY/CR_MODEL 后 --model <name>
 ```
 
 所有实验记录：[`eval/`](../eval/)（EXP-001 到 EXP-004、DIAGNOSIS、REVIEW、两次勘误）。
@@ -75,6 +75,6 @@ python cog.py run eval/tasks/exp-004.json --model mock   # offline, no API
 
 ## 这个项目接下来是什么
 
-放弃“通用认知引擎”的主张。保留并继续建设的，是一套**认知策略的审计工具**：配对基线、置信区间、陷阱任务库、失败分类、漂移比较（`cog_diff.py`，回答“模型升级后哪些策略失效了”）。后者有真实空档——没有任何主流评测工具强制长度匹配基线。
+放弃“通用认知引擎”的主张。保留并继续建设的，是一套**认知策略的审计工具**：配对基线、置信区间、陷阱任务库、失败分类、漂移比较（`cr diff`，回答“模型升级后哪些策略失效了”）。后者有真实空档——没有任何主流评测工具强制长度匹配基线。
 
 本文的方法论与全部代码 MIT 许可。**如果你复现出不同结果——尤其是正结果——请开 issue，我们会公开重跑并更正本文。**
