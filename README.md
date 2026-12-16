@@ -1,15 +1,20 @@
-# Cognitive Engine
+# Compute Recycling · 算力回收
 
-> An open, audit-first harness for measuring whether cognitive strategies (prompt atoms,
-> skills, multi-pass pipelines) actually beat strong baselines — with confidence intervals,
-> paired tasks, and honest negative results.
+> **Compute should not be single-use fuel. Past computation should
+> become inheritable assets.**
+>
+> Models evolve so fast that last month's code already looks like
+> waste — but it was paid for in compute. Compute Recycling recovers the effective
+> capabilities inside historical projects, validates them
+> independently, and makes them inheritable by the next model, agent
+> or project, instead of recomputing from zero.
+>
+> Start with [COMPUTE-RECYCLING.md](COMPUTE-RECYCLING.md) for the problem (code waste), the
+> recycling-rate metric, and the principles. This repo's validation
+> core — registry, evidence loop, published negative results — is
+> documented below.
 
-**Start here: [eval/NEGATIVE-RESULTS.md](eval/NEGATIVE-RESULTS.md) — five controlled experiments, 700+ model calls, and the finding that structured prompt atoms showed no measurable gain over a strong prompt. What did replicate: an independent verify-and-repair loop catching privacy leaks that every single-pass condition leaked.**
-
-**Status:** research tool, v0.1. Four controlled experiments run (370 model calls).
-The headline claim of a "general cognitive engine" is **not yet supported**; what is
-supported and usable today is the evaluation harness. See `eval/DIAGNOSIS.md` and
-`eval/REVIEW.md`.
+---
 
 ## What this is
 
