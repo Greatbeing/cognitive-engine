@@ -39,7 +39,7 @@
 
 ## 数据是真的
 
-站内数字、资产与不变量来自 2026-12-17 在本机对 [compute-recycling-mvp](https://github.com/Greatbeing/compute-recycling-mvp) 的真实构建结果：
+站内数字、资产与不变量来自 2026-12-17 本机一次真实构建的参考运行结果（构建时使用本地的参考实现，独立仓库已清理，快照已随本仓库提交）：
 
 - 14 个 git 仓库 → 33 候选 → **31 件今日验证通过**（2 件失败，保留为 retired）
 - **370** 个测试、**897** 条断言原文；**7,355** 行可继承代码；全量验证 **0 token**、约 31 秒
@@ -59,8 +59,9 @@
 # 从随仓库提交的快照重建 index.html（零依赖，仅 Python 标准库）
 python site/build.py
 
-# 数据更新后：从参考实现的数据目录刷新快照，再重建
-python site/build.py --from-mvp ../compute-recycling-mvp
+# 可选：如果你本地有一份参考实现的数据目录（含 data/registry.json 与 data/measurements.json），
+# 可用 --from-mvp 刷新快照；日常构建只需要下面的默认命令
+# python site/build.py --from-mvp ../compute-recycling-mvp
 
 # 本地预览
 python -m http.server 8790 --bind 127.0.0.1 --directory site
