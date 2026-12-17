@@ -17,7 +17,7 @@ jobs:
       - name: Registry lint
         run: python -m compute_recycling lint
       - name: Unit tests
-        run: python -m unittest tests.test_core -v
+        run: python -m unittest discover -s tests -v
       - name: Doc/registry sync guard
         run: python -m compute_recycling check-docs
       - name: Offline benchmark smoke (mock model, bundled task set)

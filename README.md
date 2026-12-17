@@ -16,8 +16,8 @@ problem (code waste), the recycling-rate metric, and the principles.
 
 | Engine | What it does | Status |
 |---|---|---|
-| ① Extractor `extract/` | historical project → candidate IAS assets | writing-engines adapter works; generic repo scan is stage 2 |
-| ② Validator `validate/` | independent evidence, not claims | real: paired baselines, CIs, verify-repair loop, published negative results |
+| ① Extractor `extract/` | historical project → candidate IAS assets | writing-engines adapter + **code adapter** (`repo_scan`: AST discovery of modules with their own executable oracle) |
+| ② Validator `validate/` | independent evidence, not claims | real: paired baselines, CIs, verify-repair loop, published negative results; **code sandbox** (`sandbox.py`: clean-room oracle runs, self-healing fixtures, honest status) |
 | ③ Registry `registry/` | graded assets, evidence, reuse decisions | real: 196 assets, lifecycle grading, evidence-driven selection |
 | ④ Recycling meter `measure/` | A/B/C comparison, full lifecycle cost | accounting structure shipped; first real run is stage 2 |
 
@@ -53,6 +53,8 @@ pip install -e .            # provides the `cr` CLI (stdlib only)
 
 cr validate                 # IAS-validate the asset registry (196 assets)
 cr list --lifecycle tested  # graded assets
+# stage 2 code assets: scan a repository -> sandbox-verify -> IAS records + bundles
+cr code-build path/to/repo --owner yourname --out runs/code-assets
 cr route "写一篇公众号文章：年轻人周末流行逛菜市场"
 cr bench --tasks eval/tasks/exp-004.json --model mock --limit 4 --out runs/smoke
 cr check-docs               # doc/registry drift guard
@@ -70,8 +72,8 @@ No install needed: `python -m compute_recycling <cmd>` works too.
 
 ```
 compute_recycling/
-  extract/     ① writing_engines adapter, repo_scan (stage 2), base contract
-  validate/    ② evaluation (assertions/CI/blind), runtime (verify-repair), sandbox (stage 2)
+  extract/     ① writing_engines adapter, repo_scan + code_pipeline (code assets), base contract
+  validate/    ② evaluation (assertions/CI/blind), runtime (verify-repair), sandbox (code assets)
   registry/    ③ store (IAS load/lint), evidence, select (reuse decision)
   measure/     ④ recycling_rate (A/B/C), report
   domains/     writing domain pack (task classes, prompts)
@@ -80,8 +82,8 @@ schema/        ias.schema.json, contracts.schema.json
 assets/        writing-engines.json (192, source-versioned), general.json (4)
 eval/          experiment records EXP-001..004, NEGATIVE-RESULTS, trap tasks
 experiments/   drift.py; archive/ one-off scripts
-docs/          IAS.md, RECYCLING-RATE.md, archive/ (cognitive-engine era)
-tests/         22 unit tests
+docs/          IAS.md, RECYCLING-RATE.md, CODE-ASSETS.md, archive/ (cognitive-engine era)
+tests/         28 unit tests
 ```
 
 ## Docs
@@ -89,6 +91,7 @@ tests/         22 unit tests
 - [COMPUTE-RECYCLING.md](COMPUTE-RECYCLING.md) — problem, loop, principles
 - [docs/IAS.md](docs/IAS.md) — asset standard v0.1
 - [docs/RECYCLING-RATE.md](docs/RECYCLING-RATE.md) — the metric
+- [docs/CODE-ASSETS.md](docs/CODE-ASSETS.md) — stage 2 code assets: scan → sandbox verify → IAS records
 - [ROADMAP.md](ROADMAP.md) — staged plan with acceptance criteria
 - [CONTRIBUTING.md](CONTRIBUTING.md) — asset acceptance criteria
 
