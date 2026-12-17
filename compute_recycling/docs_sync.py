@@ -15,6 +15,7 @@ CLI:
 """
 from __future__ import annotations
 
+import ast
 import json
 import re
 from pathlib import Path
@@ -22,6 +23,16 @@ from pathlib import Path
 from .registry.store import Registry
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def _count_tests(path: Path) -> int:
+    """Count test functions in a test file via AST (strings/comments are not tests)."""
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except Exception:
+        return len(re.findall(r"def test_", path.read_text(encoding="utf-8")))
+    return sum(1 for n in ast.walk(tree)
+               if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test_"))
 
 
 def _count_file(path: Path) -> int:
@@ -104,8 +115,7 @@ def check(registry_dir=ROOT / "assets") -> tuple[bool, list[str]]:
 
     m = re.search(r"tests/\s+(\d+) unit tests", readme)
     if m:
-        actual = len(re.findall(r"def test_", (ROOT / "tests" / "test_core.py")
-                                 .read_text(encoding="utf-8")))
+        actual = sum(_count_tests(p) for p in sorted((ROOT / "tests").glob("test_*.py")))
         expect("README test count", int(m.group(1)), actual)
 
     manifesto = (ROOT / "COMPUTE-RECYCLING.md").read_text(encoding="utf-8")

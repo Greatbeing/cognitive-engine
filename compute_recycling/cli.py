@@ -1,6 +1,6 @@
 """cr — the single Compute Recycling CLI.
 
-    cr list|validate|extract|curate|route|bench|learn|blind|diff|measure|check-docs
+    cr list|validate|extract|code-build|curate|route|bench|learn|blind|diff|measure|check-docs
 
 Replaces the former cog.py / cog_curate.py / cog_diff.py entry points.
 """
@@ -47,7 +47,11 @@ def main(argv=None):
     va = sub.add_parser("validate", help="IAS-validate registry assets"); va.add_argument("--registry", default=DEFAULT_REG)
     ex = sub.add_parser("extract", help="extract candidate assets from a source")
     ex.add_argument("source"); ex.add_argument("--adapter", default="writing-engines",
-                    choices=["writing-engines", "inventory"]); ex.add_argument("--out")
+                    choices=["writing-engines", "inventory", "code"]); ex.add_argument("--out")
+    ex.add_argument("--owner", default="local", help="namespace for code asset ids (adapter=code)")
+    cb = sub.add_parser("code-build", help="scan a repository, verify code assets in a sandbox, write IAS records + bundles")
+    cb.add_argument("repo"); cb.add_argument("--out", default="runs/code-assets")
+    cb.add_argument("--owner", default="local"); cb.add_argument("--timeout", type=int, default=60)
     cu = sub.add_parser("curate", help="human-in-the-loop curation")
     cu.add_argument("action", choices=["review", "promote", "retire", "core"])
     cu.add_argument("atom", nargs="?"); cu.add_argument("--top", type=int, default=25)
@@ -75,9 +79,24 @@ def main(argv=None):
         if args.adapter == "inventory":
             from .extract.repo_scan import inventory
             print(json.dumps(inventory(args.source), ensure_ascii=False, indent=1)); return 0
+        if args.adapter == "code":
+            from .extract.repo_scan import scan_repo
+            assets = scan_repo(args.source, owner=args.owner)
+            if args.out:
+                Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+                Path(args.out).write_text(json.dumps({"ias_version": "0.1", "assets": assets}, ensure_ascii=False, indent=1), encoding="utf-8")
+                print(f"extracted {len(assets)} code candidate(s) -> {args.out}")
+            else:
+                print(json.dumps({"ias_version": "0.1", "assets": assets}, ensure_ascii=False, indent=1))
+            return 0
         reg = import_writing_engines(args.source)
         if args.out: reg.dump(args.out)
         print(f"extracted {len(reg)} candidate assets, {len(reg.lint())} invalid")
+        return 0
+    if args.cmd == "code-build":
+        from .extract.code_pipeline import build_code_assets
+        res = build_code_assets(args.repo, args.out, owner=args.owner, timeout=args.timeout, log=print)
+        print(json.dumps(res["stats"], ensure_ascii=False, indent=1))
         return 0
     if args.cmd == "curate":
         return cmd_curate(args)

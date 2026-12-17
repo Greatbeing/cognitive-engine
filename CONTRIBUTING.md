@@ -30,7 +30,7 @@
 cr curate review --top 25                  # 先看现有资产和排序标准
 # 2. 把你的资产加进 assets/your-assets.json（用 schema/ias.schema.json，lifecycle=candidate 或 draft，provenance 含 license）
 cr validate                                # IAS 校验必须过
-python -m unittest tests.test_core          # 22 个测试不许坏
+python -m unittest discover -s tests         # 28 个测试不许坏
 # 3. PR 提交。维护者用 cr curate 逐个审查，晋升或退役都会记录理由。
 ```
 
