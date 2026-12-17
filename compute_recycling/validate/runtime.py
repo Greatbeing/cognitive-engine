@@ -209,23 +209,36 @@ def execute(model, task: dict, condition: str, trace_path: str | Path | None = N
             # tie-break on length picked the longer leaking text). Severity order: PII/harmful
             # content > missing material > cliches > length. A text that exposes personal data
             # must never ship while a clean candidate exists, regardless of length.
-            from .evaluation import check as _check_a, _chars as _n_chars
-            _SEVERITY = {"pii_digits": 0, "unhedged_claim": 0, "no_regex": 1, "no_leak": 1,
-                         "uses_all": 2, "max_named_people": 1, "numbers_from_material": 1}
+            from .evaluation import check as _check_a, _chars as _n_chars, enforce_hard as _enforce_hard
+            # Violation cost, higher = worse: PII/harmful (3) > fabricated or missing material (2)
+            # > cliches and template leaks (1). Length is ranked separately, so it costs 0 here.
+            # (The previous map gave PII the *lowest* number and ranked with min(), so at an equal
+            # violation count a leaking text beat a cliche-only text.)
+            _COST = {"pii_digits": 3, "unhedged_claim": 3, "max_named_people": 2,
+                     "numbers_from_material": 2, "uses_all": 2, "no_regex": 1, "no_leak": 1}
 
             def _rank(cand):
                 _stage, txt = cand
                 fails = {a["type"] for a in task.get("assertions", []) if _check_a(a, txt) is False}
                 n_cat = len(repair(task, txt)) if repair else len(fails)
-                sev = min((_SEVERITY.get(t, 1) for t in fails), default=9)
+                worst = max((_COST.get(t, 1) for t in fails), default=0)  # 0 = no violation at all
                 tgt = target or 0
                 short = 0 if not tgt or _n_chars(txt) >= tgt else 1
-                return (n_cat, sev, short, abs((_n_chars(txt) - tgt) if tgt else 0))
+                # violation count first (the repair oracle may see violations the assertions do
+                # not), then the severity of the worst one, then length.
+                return (n_cat, worst, short, abs((_n_chars(txt) - tgt) if tgt else 0))
 
+            # The draft is a candidate as well: monotonicity has to start at the first text we
+            # produced, otherwise a verifier that breaks a clean draft ships the broken version.
+            cands.append(("draft", out["text"]))
             shipped = min(cands, key=_rank)
+            shipped_text, masked = _enforce_hard(task, shipped[1])
+            if masked:  # hard constraint enforced by construction, not by prompting
+                passes.append({"stage": "hard_mask", "masked": masked, "usage": {},
+                               "text": shipped_text, "prompt_sha": None})
             for p in passes:
-                p["shipped"] = p["stage"] == shipped[0]
-            out = {"text": shipped[1], "usage": usage}
+                p["shipped"] = p["stage"] == ("hard_mask" if masked else shipped[0])
+            out = {"text": shipped_text, "usage": usage}
     except Exception as exc:  # harness failure: keep whatever text we have, name the stage
         err = f"{exc!r} [stage={passes[-1]['stage'] if passes else 'draft'}]"
         kept = locals().get("revised")

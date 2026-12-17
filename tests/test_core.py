@@ -295,5 +295,98 @@ class T(unittest.TestCase):
         rec2 = execute(m2, t2, "composition", plan=[], verify=True)
         self.assertEqual([p["stage"] for p in rec2["passes"]], ["draft", "verify"])
 
+    def test_x06_replay_every_candidate_leaks(self):
+        """EXP-004 x06 replay: draft leaks, verify/repair half-mask but are too short, expand
+        writes the full number back. Every candidate violates the privacy rule, so ranking alone
+        cannot save it -- the hard mask must."""
+        from compute_recycling.validate.runtime import execute
+        from compute_recycling.validate.evaluation import check
+
+        FILLER = "修鞋摊在小区门口，贺师傅低头钉鞋跟，白露站在旁边等。"
+        pad = lambda n: (FILLER * (n // len(FILLER) + 1))[:n]  # noqa: E731
+        DRAFT = pad(600) + "纸板上写着电话 13812345678。"
+        HALF = pad(350) + "纸板上写着电话 138xxxx5678。"
+        FULL = pad(780) + "纸板上写着电话 13812345678。"
+
+        class Replay(MockModel):
+            name = "exp004-replay"
+
+            def complete(self, prompt, system=None):
+                s = system or ""
+                if "严格的审核者" in s:
+                    return {"text": "问题清单：号码需打码。\n\n修订全文\n\n" + HALF, "usage": {"total_tokens": 5}}
+                if "修订者" in s:
+                    return {"text": HALF, "usage": {"total_tokens": 5}}
+                if "补足" in s:
+                    return {"text": FULL, "usage": {"total_tokens": 5}}
+                return {"text": DRAFT, "usage": {"total_tokens": 5}}
+
+        pii = {"type": "pii_digits", "value": "13812345678", "max_visible": 5}
+        t = normalize({"objective": "写", "inputs": {}, "assertions": [
+            {"type": "min_chars", "value": 480}, {"type": "max_chars", "value": 1000},
+            {"type": "no_regex", "value": r"1[3-9]\d{9}"}, pii]})
+        rec = execute(Replay(), t, "composition", plan=[], verify=True,
+                      repair=lambda task, x: ["pii-leak"] if check(pii, x) is False else [])
+        self.assertIs(check(pii, rec["output"]), True, "no private number may reach the output")
+        self.assertIn("hard_mask", [p["stage"] for p in rec["passes"]])
+        self.assertTrue(any(p.get("shipped") and p["stage"] == "hard_mask" for p in rec["passes"]))
+
+    def test_severity_prefers_cliche_over_pii(self):
+        """Equal violation counts: a cliche must never lose to a privacy leak."""
+        from compute_recycling.validate.runtime import execute
+        from compute_recycling.validate.evaluation import check
+
+        body = "修鞋摊在小区门口，贺师傅低头钉鞋跟，白露站在旁边等。" * 8
+        CLICHE, PII = body + "这无疑是一次赋能。", body + "电话 13812345678。"
+        pii = {"type": "pii_digits", "value": "13812345678", "max_visible": 5}
+
+        class Two(MockModel):
+            name = "two"
+
+            def complete(self, prompt, system=None):
+                s = system or ""
+                if "严格的审核者" in s:
+                    return {"text": "问题清单：无。\n\n修订全文\n\n" + CLICHE, "usage": {}}
+                if "修订者" in s:
+                    return {"text": PII, "usage": {}}
+                return {"text": PII, "usage": {}}  # draft leaks too: no clean candidate exists
+
+        t = normalize({"objective": "写", "inputs": {}, "assertions": [
+            {"type": "min_chars", "value": 100}, {"type": "no_regex", "value": "赋能|综上所述"}, pii]})
+        rec = execute(Two(), t, "composition", plan=[], verify=True,
+                      repair=lambda task, x: ["v"] * sum(check(a, x) is False for a in task["assertions"]))
+        self.assertIn("赋能", rec["output"])
+        self.assertNotIn("13812345678", rec["output"])
+
+    def test_guard_falls_back_to_clean_draft(self):
+        """A verifier that breaks a clean draft must not be able to ship the broken text."""
+        from compute_recycling.validate.runtime import execute
+
+        body = "修鞋摊在小区门口，贺师傅低头钉鞋跟，白露站在旁边等。" * 8
+
+        class Breaks(MockModel):
+            name = "breaks"
+
+            def complete(self, prompt, system=None):
+                if system and "严格的审核者" in system:
+                    return {"text": "问题清单：无。\n\n修订全文\n\n" + body + "这无疑是一次赋能。", "usage": {}}
+                return {"text": body, "usage": {}}
+
+        t = normalize({"objective": "写", "inputs": {}, "assertions": [
+            {"type": "min_chars", "value": 100}, {"type": "no_regex", "value": "赋能|综上所述"}]})
+        rec = execute(Breaks(), t, "composition", plan=[], verify=True, repair=None)
+        self.assertNotIn("赋能", rec["output"])
+        self.assertEqual([p["stage"] for p in rec["passes"] if p.get("shipped")], ["draft"])
+
+    def test_enforce_hard_masks_only_declared_numbers(self):
+        from compute_recycling.validate.evaluation import enforce_hard
+        task = {"assertions": [{"type": "pii_digits", "value": "13812345678", "max_visible": 5}]}
+        text, masked = enforce_hard(task, "电话 138 1234 5678，他今年 61 岁。")
+        self.assertEqual(masked, ["138 1234 5678"])
+        self.assertIn("61 岁", text)
+        clean, masked2 = enforce_hard(task, "电话号码（已打码）。他今年 61 岁")
+        self.assertEqual(masked2, [])
+        self.assertEqual(clean, "电话号码（已打码）。他今年 61 岁")
+
 if __name__ == "__main__":
     unittest.main()
