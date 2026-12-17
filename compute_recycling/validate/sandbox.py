@@ -75,6 +75,19 @@ def _run_test(sandbox: Path, test_rel: str, timeout: int) -> dict:
             "output": out}
 
 
+def run_oracle(bundle: str | Path, test_rel: str, timeout: int = 60) -> dict:
+    """Run an oracle test in a bundle directory without any lifecycle side effects.
+
+    Used by the recycling meter (``measure/code_rebuild.py``) to score generated
+    implementations with the asset's original tests, and available to callers
+    that want to check a bundle's oracle themselves.
+    """
+    res = _run_test(Path(bundle), test_rel, timeout)
+    return {"status": res["status"], "exit_code": res["exit_code"], "duration_s": res["duration_s"],
+            "tests_run": res["tests_run"], "failed_tests": res["failed_tests"],
+            "output_tail": res["output"][-1500:]}
+
+
 def _copy_one(src: Path, dest: Path) -> bool:
     if not src.exists():
         return False

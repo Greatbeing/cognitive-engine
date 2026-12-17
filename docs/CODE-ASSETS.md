@@ -17,6 +17,9 @@ cr extract path/to/repo --adapter code --owner yourname
 # scan + extract + sandbox-verify + write IAS records and self-contained bundles
 cr code-build path/to/repo --owner yourname --out runs/code-assets
 
+# optional: measure what one successful reuse saves against rebuilding with a real model
+cr code-bench runs/code-assets --model your-model --trials 2 --rounds 3 --out runs/code-bench
+
 # what was written
 #   runs/code-assets/code-assets.json      {"ias_version":"0.1","assets":[...]}
 #   runs/code-assets/bundles/<asset-id>/   module + local deps + oracle test + healed fixtures
@@ -110,3 +113,54 @@ committed.
   integrity checks.
 - An example `code-assets.json` is a local run output, not a new release of the shipped
   `assets/` registry.
+
+## Measuring: recycle vs rebuild (A1 / A2 / C)
+
+`compute_recycling.measure.code_rebuild` adds the code-asset recycling meter on top of a
+`code-build` output directory:
+
+```bash
+cr code-bench runs/code-assets --model <consumer-model> \
+    --base-url <openai-compatible base> --api-key <key> \
+    --trials 2 --rounds 3 --assets <id,name,...> --out runs/code-bench [--resume]
+```
+
+For every `tested` asset that has a stored bundle, three conditions are run:
+
+| condition | what the consumer sees / does | oracle |
+|---|---|---|
+| **C · recycled reuse** | nothing is generated; run the stored bundle's oracle | original tests |
+| **A1 · rebuild from interface** | model receives module description, public entrypoints and dependencies; must output the module source | original tests |
+| **A2 · rebuild from interface + oracle** | same prompt plus the original test suite source | original tests |
+
+Rules:
+
+- **C costs 0 tokens**; its cost is only verification time (`verify_s`).
+- A1/A2 allow at most `rounds` attempts. After a failing attempt the test output is fed
+  back (repair loop); every attempt's tokens and latency are summed, including failures.
+- **Success** = the asset's original test file exits 0. The oracle is the asset's own
+  original test; the consumer model never grades itself.
+- Transport / gateway errors are recorded in `attempts[].error` and counted separately as
+  `infra_errors` — they are not content failures.
+- `expected_tokens_per_success = tokens_total / successes` and
+  `expected_seconds_per_success = total(generate + verify) / successes` (failed attempts
+  included). With no successes the value is `null`, not zero.
+- `summary.delta_vs_A2` reports tokens and seconds saved per successful reuse relative to
+  A2 (C uses 0 tokens). **The fixed extraction cost F is not measured here, so no
+  break-even N\* is claimed**; see `docs/RECYCLING-RATE.md` for the full-cost principle.
+- This module only measures. It does not promote, retire or modify assets. Results are
+  written to `<out>/bench-results.json` and `<out>/REPORT.md`; `<out>/work/` holds the
+  per-trial sandboxes.
+
+The consumer client is `CodeBenchModel`, a small OpenAI-compatible `chat/completions`
+caller (`temperature` 0.2, `max_tokens` 6000 by default; override with
+`--temperature` / `--max-tokens`). For offline checks, tests inject fake models directly
+into `run_rebuild_trial` / `run_code_bench`.
+
+### Evidence boundary
+
+The reference implementation's published run on 4 historical modules (one frontier model
+and one code-specialised model) is that repository's own measurement, not a claim made by
+this code. Run `cr code-bench` against your own `cr code-build` output to obtain numbers
+for your assets and your consumer model; report the model, rounds, trials and failures
+together with the result.
