@@ -1,0 +1,1848 @@
+{
+ "model": "mistral/codestral-2508",
+ "trials": 3,
+ "rounds": 3,
+ "results": [
+  {
+   "condition": "A1",
+   "trial": 0,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 4907,
+   "gen_s": 53.6,
+   "verify_s": 0.33,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_consensus",
+      "ERROR:test_old_memo",
+      "ERROR:test_short_chain_deducts",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok"
+     ],
+     "tokens": 985,
+     "gen_s": 4.4
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_consensus",
+      "ERROR:test_old_memo",
+      "ERROR:test_short_chain_deducts",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok"
+     ],
+     "tokens": 2946,
+     "gen_s": 9.3
+    },
+    {
+     "round": 3,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_consensus",
+      "ERROR:test_old_memo",
+      "ERROR:test_short_chain_deducts",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok"
+     ],
+     "tokens": 4907,
+     "gen_s": 53.6
+    }
+   ],
+   "generated_loc": 56,
+   "asset": "geointel/analysis_score.py"
+  },
+  {
+   "condition": "A1",
+   "trial": 1,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 2314,
+   "gen_s": 6.0,
+   "verify_s": 0.31,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_consensus",
+      "ERROR:test_old_memo",
+      "ERROR:test_short_chain_deducts",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok"
+     ],
+     "tokens": 737,
+     "gen_s": 2.7
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "FAIL:test_consensus",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_old_memo",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 2314,
+     "gen_s": 6.0
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 58,
+   "asset": "geointel/analysis_score.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_consensus",
+      "ERROR:test_old_memo",
+      "ERROR:test_short_chain_deducts",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok"
+     ],
+     "tokens": 853,
+     "gen_s": 3.2
+    },
+    {
+     "round": 2,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A1",
+   "trial": 2,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 2419,
+   "gen_s": 10.6,
+   "verify_s": 0.26,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_consensus",
+      "ERROR:test_old_memo",
+      "ERROR:test_short_chain_deducts",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok"
+     ],
+     "tokens": 808,
+     "gen_s": 7.1
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "FAIL:test_consensus",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_old_memo",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 2419,
+     "gen_s": 10.6
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 43,
+   "asset": "geointel/analysis_score.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_consensus",
+      "ERROR:test_old_memo",
+      "ERROR:test_short_chain_deducts",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok"
+     ],
+     "tokens": 833,
+     "gen_s": 14.7
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "FAIL:test_consensus",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_old_memo",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 2549,
+     "gen_s": 18.3
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A2",
+   "trial": 0,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 3530,
+   "gen_s": 17.7,
+   "verify_s": 0.24,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_old_memo",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 1754,
+     "gen_s": 14.3
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_old_memo",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 3530,
+     "gen_s": 17.7
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 45,
+   "asset": "geointel/analysis_score.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 1723,
+     "gen_s": 14.3
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 3347,
+     "gen_s": 17.3
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A2",
+   "trial": 1,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 4064,
+   "gen_s": 25.0,
+   "verify_s": 0.32,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_old_memo",
+      "FAIL:test_consensus",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 1892,
+     "gen_s": 20.0
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_old_memo",
+      "FAIL:test_consensus",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 4064,
+     "gen_s": 25.0
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 63,
+   "asset": "geointel/analysis_score.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_old_memo",
+      "FAIL:test_consensus",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 1866,
+     "gen_s": 14.9
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_old_memo",
+      "FAIL:test_consensus",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 4021,
+     "gen_s": 18.7
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A2",
+   "trial": 2,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 3549,
+   "gen_s": 17.0,
+   "verify_s": 0.23,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 1801,
+     "gen_s": 12.4
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 3549,
+     "gen_s": 17.0
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 54,
+   "asset": "geointel/analysis_score.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_consensus",
+      "ERROR:test_full",
+      "ERROR:test_long_chain_with_unmarked_tail_ok",
+      "ERROR:test_old_memo",
+      "ERROR:test_short_chain_deducts"
+     ],
+     "tokens": 1808,
+     "gen_s": 14.5
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "FAIL:test_consensus",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_old_memo",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 3773,
+     "gen_s": 18.3
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A1",
+   "trial": 0,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 3516,
+   "gen_s": 17.2,
+   "verify_s": 0.29,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_empty_entries_still_valid",
+      "ERROR:test_feed_updated_is_latest_entry",
+      "ERROR:test_missing_time_becomes_rfc3339",
+      "ERROR:test_titles_are_xml_escaped",
+      "ERROR:test_valid_atom_and_entries",
+      "FAIL:test_robots_points_to_sitemap",
+      "FAIL:test_plain_url_list_also_works",
+      "FAIL:test_sitemap_has_all_urls"
+     ],
+     "tokens": 1240,
+     "gen_s": 12.9
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_empty_entries_still_valid",
+      "ERROR:test_feed_updated_is_latest_entry",
+      "ERROR:test_missing_time_becomes_rfc3339",
+      "ERROR:test_titles_are_xml_escaped",
+      "ERROR:test_valid_atom_and_entries",
+      "FAIL:test_plain_url_list_also_works",
+      "FAIL:test_sitemap_has_all_urls"
+     ],
+     "tokens": 3516,
+     "gen_s": 17.2
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 54,
+   "asset": "geointel/feeds.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_empty_entries_still_valid",
+      "ERROR:test_feed_updated_is_latest_entry",
+      "ERROR:test_missing_time_becomes_rfc3339",
+      "ERROR:test_titles_are_xml_escaped",
+      "ERROR:test_valid_atom_and_entries",
+      "FAIL:test_robots_points_to_sitemap",
+      "FAIL:test_plain_url_list_also_works",
+      "FAIL:test_sitemap_has_all_urls"
+     ],
+     "tokens": 1244,
+     "gen_s": 16.1
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_empty_entries_still_valid",
+      "ERROR:test_feed_updated_is_latest_entry",
+      "ERROR:test_missing_time_becomes_rfc3339",
+      "ERROR:test_titles_are_xml_escaped",
+      "ERROR:test_valid_atom_and_entries",
+      "FAIL:test_plain_url_list_also_works",
+      "FAIL:test_sitemap_has_all_urls"
+     ],
+     "tokens": 3555,
+     "gen_s": 20.4
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A1",
+   "trial": 1,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 3017,
+   "gen_s": 16.4,
+   "verify_s": 0.34,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_feed_updated_is_latest_entry",
+      "ERROR:test_missing_time_becomes_rfc3339",
+      "ERROR:test_titles_are_xml_escaped",
+      "ERROR:test_valid_atom_and_entries",
+      "FAIL:test_robots_points_to_sitemap"
+     ],
+     "tokens": 1077,
+     "gen_s": 12.3
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_feed_updated_is_latest_entry",
+      "ERROR:test_missing_time_becomes_rfc3339",
+      "ERROR:test_titles_are_xml_escaped",
+      "ERROR:test_valid_atom_and_entries"
+     ],
+     "tokens": 3017,
+     "gen_s": 16.4
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 49,
+   "asset": "geointel/feeds.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": null,
+     "failures": [],
+     "tokens": 1202,
+     "gen_s": 15.6
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_empty_entries_still_valid",
+      "ERROR:test_feed_updated_is_latest_entry",
+      "ERROR:test_missing_time_becomes_rfc3339",
+      "ERROR:test_titles_are_xml_escaped",
+      "ERROR:test_valid_atom_and_entries",
+      "FAIL:test_robots_points_to_sitemap"
+     ],
+     "tokens": 3083,
+     "gen_s": 20.0
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A1",
+   "trial": 2,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 3228,
+   "gen_s": 21.4,
+   "verify_s": 0.34,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": null,
+     "failures": [],
+     "tokens": 1261,
+     "gen_s": 16.9
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_empty_entries_still_valid",
+      "ERROR:test_feed_updated_is_latest_entry",
+      "ERROR:test_missing_time_becomes_rfc3339",
+      "ERROR:test_titles_are_xml_escaped",
+      "ERROR:test_valid_atom_and_entries"
+     ],
+     "tokens": 3228,
+     "gen_s": 21.4
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 72,
+   "asset": "geointel/feeds.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_empty_entries_still_valid",
+      "ERROR:test_feed_updated_is_latest_entry",
+      "ERROR:test_missing_time_becomes_rfc3339",
+      "ERROR:test_titles_are_xml_escaped",
+      "ERROR:test_valid_atom_and_entries",
+      "ERROR:test_plain_url_list_also_works",
+      "ERROR:test_sitemap_has_all_urls",
+      "FAIL:test_robots_points_to_sitemap"
+     ],
+     "tokens": 1173,
+     "gen_s": 14.2
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_empty_entries_still_valid",
+      "ERROR:test_feed_updated_is_latest_entry",
+      "ERROR:test_missing_time_becomes_rfc3339",
+      "ERROR:test_titles_are_xml_escaped",
+      "ERROR:test_valid_atom_and_entries"
+     ],
+     "tokens": 3359,
+     "gen_s": 18.3
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A2",
+   "trial": 0,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 4699,
+   "gen_s": 18.2,
+   "verify_s": 0.41,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_titles_are_xml_escaped"
+     ],
+     "tokens": 2565,
+     "gen_s": 13.8
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_titles_are_xml_escaped"
+     ],
+     "tokens": 4699,
+     "gen_s": 18.2
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 68,
+   "asset": "geointel/feeds.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_titles_are_xml_escaped"
+     ],
+     "tokens": 2521,
+     "gen_s": 12.8
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_titles_are_xml_escaped"
+     ],
+     "tokens": 4599,
+     "gen_s": 17.0
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A2",
+   "trial": 1,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 4717,
+   "gen_s": 17.9,
+   "verify_s": 0.38,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_titles_are_xml_escaped"
+     ],
+     "tokens": 2571,
+     "gen_s": 13.0
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_titles_are_xml_escaped"
+     ],
+     "tokens": 4717,
+     "gen_s": 17.9
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 68,
+   "asset": "geointel/feeds.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_titles_are_xml_escaped"
+     ],
+     "tokens": 2544,
+     "gen_s": 15.2
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_titles_are_xml_escaped"
+     ],
+     "tokens": 4668,
+     "gen_s": 19.5
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A2",
+   "trial": 2,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 7083,
+   "gen_s": 24.3,
+   "verify_s": 0.58,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_titles_are_xml_escaped"
+     ],
+     "tokens": 2604,
+     "gen_s": 15.4
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_titles_are_xml_escaped"
+     ],
+     "tokens": 4845,
+     "gen_s": 19.8
+    },
+    {
+     "round": 3,
+     "status": "fail",
+     "n_tests": 8,
+     "failures": [
+      "ERROR:test_titles_are_xml_escaped"
+     ],
+     "tokens": 7083,
+     "gen_s": 24.3
+    }
+   ],
+   "generated_loc": 65,
+   "asset": "geointel/feeds.py"
+  },
+  {
+   "condition": "A1",
+   "trial": 0,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 3363,
+   "gen_s": 16.8,
+   "verify_s": 0.32,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 1140,
+     "gen_s": 12.5
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 3363,
+     "gen_s": 16.8
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 77,
+   "asset": "modellens-repo/make_api.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 1019,
+     "gen_s": 12.1
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 3020,
+     "gen_s": 15.8
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A1",
+   "trial": 1,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 3078,
+   "gen_s": 16.1,
+   "verify_s": 0.35,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 1045,
+     "gen_s": 12.4
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 3078,
+     "gen_s": 16.1
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 72,
+   "asset": "modellens-repo/make_api.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 1034,
+     "gen_s": 14.9
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 3065,
+     "gen_s": 18.7
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A1",
+   "trial": 2,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 3054,
+   "gen_s": 18.9,
+   "verify_s": 0.32,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 1037,
+     "gen_s": 14.9
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 3054,
+     "gen_s": 18.9
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 70,
+   "asset": "modellens-repo/make_api.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 1073,
+     "gen_s": 15.2
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_empty_audits_dir_yields_empty_index",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 3182,
+     "gen_s": 19.2
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A2",
+   "trial": 0,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 5413,
+   "gen_s": 19.5,
+   "verify_s": 0.36,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "FAIL:test_buckets",
+      "FAIL:test_badge_is_shields_endpoint_shape"
+     ],
+     "tokens": 2773,
+     "gen_s": 13.8
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "FAIL:test_buckets",
+      "FAIL:test_badge_is_shields_endpoint_shape"
+     ],
+     "tokens": 5413,
+     "gen_s": 19.5
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 93,
+   "asset": "modellens-repo/make_api.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "FAIL:test_buckets",
+      "FAIL:test_badge_is_shields_endpoint_shape"
+     ],
+     "tokens": 2722,
+     "gen_s": 16.1
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "FAIL:test_buckets",
+      "FAIL:test_badge_is_shields_endpoint_shape"
+     ],
+     "tokens": 5292,
+     "gen_s": 21.0
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A2",
+   "trial": 1,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 5625,
+   "gen_s": 20.0,
+   "verify_s": 0.36,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 2813,
+     "gen_s": 14.2
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "FAIL:test_buckets",
+      "FAIL:test_badge_is_shields_endpoint_shape"
+     ],
+     "tokens": 5625,
+     "gen_s": 20.0
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 97,
+   "asset": "modellens-repo/make_api.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_badge_is_shields_endpoint_shape",
+      "ERROR:test_files_written_and_parseable",
+      "ERROR:test_index_lists_every_gateway",
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "ERROR:test_unreadable_and_non_audit_files_are_skipped",
+      "FAIL:test_buckets"
+     ],
+     "tokens": 2817,
+     "gen_s": 14.0
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "FAIL:test_buckets",
+      "FAIL:test_badge_is_shields_endpoint_shape"
+     ],
+     "tokens": 5657,
+     "gen_s": 19.5
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A2",
+   "trial": 2,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 5359,
+   "gen_s": 18.8,
+   "verify_s": 0.34,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "FAIL:test_buckets",
+      "FAIL:test_badge_is_shields_endpoint_shape"
+     ],
+     "tokens": 2751,
+     "gen_s": 13.5
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "FAIL:test_buckets",
+      "FAIL:test_badge_is_shields_endpoint_shape"
+     ],
+     "tokens": 5359,
+     "gen_s": 18.8
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 89,
+   "asset": "modellens-repo/make_api.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "FAIL:test_badge_is_shields_endpoint_shape"
+     ],
+     "tokens": 2757,
+     "gen_s": 14.1
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 7,
+     "failures": [
+      "ERROR:test_latest_audit_wins_per_gateway",
+      "FAIL:test_badge_is_shields_endpoint_shape"
+     ],
+     "tokens": 5272,
+     "gen_s": 19.1
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A1",
+   "trial": 0,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 24337,
+   "gen_s": 62.0,
+   "verify_s": 0.44,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": null,
+     "failures": [],
+     "tokens": 8955,
+     "gen_s": 37.2
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_clean_trigger",
+      "ERROR:test_count_without_keywords_is_error",
+      "ERROR:test_missing_type_is_inferred_not_defaulted_to_count",
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_numeric_with_value_type_is_clean",
+      "ERROR:test_short_cjk_keyword_is_allowed",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_too_short_ascii_keyword_is_error",
+      "ERROR:test_value_keywords_are_not_linted_for_length",
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_low_inflation_is_silent",
+      "ERROR:test_to_dict_counts_and_codes"
+     ],
+     "tokens": 20790,
+     "gen_s": 44.7
+    },
+    {
+     "round": 3,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_clean_trigger",
+      "ERROR:test_count_without_keywords_is_error",
+      "ERROR:test_missing_type_is_inferred_not_defaulted_to_count",
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_numeric_with_value_type_is_clean",
+      "ERROR:test_short_cjk_keyword_is_allowed",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_too_short_ascii_keyword_is_error",
+      "ERROR:test_value_keywords_are_not_linted_for_length",
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_low_inflation_is_silent",
+      "ERROR:test_to_dict_counts_and_codes"
+     ],
+     "tokens": 24337,
+     "gen_s": 62.0
+    }
+   ],
+   "generated_loc": 126,
+   "asset": "geointel/trigger_lint.py"
+  },
+  {
+   "condition": "A1",
+   "trial": 1,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 13932,
+   "gen_s": 85.9,
+   "verify_s": 0.47,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "needs_fixtures",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_clean_trigger",
+      "ERROR:test_count_without_keywords_is_error",
+      "ERROR:test_missing_type_is_inferred_not_defaulted_to_count",
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_numeric_with_value_type_is_clean",
+      "ERROR:test_short_cjk_keyword_is_allowed",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_too_short_ascii_keyword_is_error",
+      "ERROR:test_value_keywords_are_not_linted_for_length",
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_low_inflation_is_silent",
+      "ERROR:test_to_dict_counts_and_codes"
+     ],
+     "tokens": 3285,
+     "gen_s": 19.5
+    },
+    {
+     "round": 2,
+     "status": "needs_fixtures",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_clean_trigger",
+      "ERROR:test_count_without_keywords_is_error",
+      "ERROR:test_missing_type_is_inferred_not_defaulted_to_count",
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_numeric_with_value_type_is_clean",
+      "ERROR:test_short_cjk_keyword_is_allowed",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_too_short_ascii_keyword_is_error",
+      "ERROR:test_value_keywords_are_not_linted_for_length",
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_low_inflation_is_silent",
+      "ERROR:test_to_dict_counts_and_codes"
+     ],
+     "tokens": 8601,
+     "gen_s": 32.2
+    },
+    {
+     "round": 3,
+     "status": "needs_fixtures",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_clean_trigger",
+      "ERROR:test_count_without_keywords_is_error",
+      "ERROR:test_missing_type_is_inferred_not_defaulted_to_count",
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_numeric_with_value_type_is_clean",
+      "ERROR:test_short_cjk_keyword_is_allowed",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_too_short_ascii_keyword_is_error",
+      "ERROR:test_value_keywords_are_not_linted_for_length",
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_low_inflation_is_silent",
+      "ERROR:test_to_dict_counts_and_codes"
+     ],
+     "tokens": 13932,
+     "gen_s": 85.9
+    }
+   ],
+   "generated_loc": 142,
+   "asset": "geointel/trigger_lint.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "needs_fixtures",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_clean_trigger",
+      "ERROR:test_count_without_keywords_is_error",
+      "ERROR:test_missing_type_is_inferred_not_defaulted_to_count",
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_numeric_with_value_type_is_clean",
+      "ERROR:test_short_cjk_keyword_is_allowed",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_too_short_ascii_keyword_is_error",
+      "ERROR:test_value_keywords_are_not_linted_for_length",
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_to_dict_counts_and_codes",
+      "ERROR:test_missing_dir_is_empty_not_error"
+     ],
+     "tokens": 1913,
+     "gen_s": 4.9
+    },
+    {
+     "round": 2,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A1",
+   "trial": 2,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 23592,
+   "gen_s": 58.1,
+   "verify_s": 0.47,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": null,
+     "failures": [],
+     "tokens": 8955,
+     "gen_s": 36.6
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_clean_trigger",
+      "ERROR:test_count_without_keywords_is_error",
+      "ERROR:test_missing_type_is_inferred_not_defaulted_to_count",
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_numeric_with_value_type_is_clean",
+      "ERROR:test_short_cjk_keyword_is_allowed",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_too_short_ascii_keyword_is_error",
+      "ERROR:test_value_keywords_are_not_linted_for_length",
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_low_inflation_is_silent",
+      "ERROR:test_to_dict_counts_and_codes"
+     ],
+     "tokens": 19150,
+     "gen_s": 48.1
+    },
+    {
+     "round": 3,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_clean_trigger",
+      "ERROR:test_count_without_keywords_is_error",
+      "ERROR:test_missing_type_is_inferred_not_defaulted_to_count",
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_numeric_with_value_type_is_clean",
+      "ERROR:test_short_cjk_keyword_is_allowed",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_too_short_ascii_keyword_is_error",
+      "ERROR:test_value_keywords_are_not_linted_for_length",
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_low_inflation_is_silent",
+      "ERROR:test_to_dict_counts_and_codes"
+     ],
+     "tokens": 23592,
+     "gen_s": 58.1
+    }
+   ],
+   "generated_loc": 128,
+   "asset": "geointel/trigger_lint.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "needs_fixtures",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_clean_trigger",
+      "ERROR:test_count_without_keywords_is_error",
+      "ERROR:test_missing_type_is_inferred_not_defaulted_to_count",
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_numeric_with_value_type_is_clean",
+      "ERROR:test_short_cjk_keyword_is_allowed",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_too_short_ascii_keyword_is_error",
+      "ERROR:test_value_keywords_are_not_linted_for_length",
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_to_dict_counts_and_codes",
+      "ERROR:test_missing_dir_is_empty_not_error"
+     ],
+     "tokens": 2092,
+     "gen_s": 7.9
+    },
+    {
+     "round": 2,
+     "status": "needs_fixtures",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_clean_trigger",
+      "ERROR:test_count_without_keywords_is_error",
+      "ERROR:test_missing_type_is_inferred_not_defaulted_to_count",
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_numeric_with_value_type_is_clean",
+      "ERROR:test_short_cjk_keyword_is_allowed",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_too_short_ascii_keyword_is_error",
+      "ERROR:test_value_keywords_are_not_linted_for_length",
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_to_dict_counts_and_codes",
+      "ERROR:test_missing_dir_is_empty_not_error"
+     ],
+     "tokens": 4992,
+     "gen_s": 14.2
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A2",
+   "trial": 0,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 12041,
+   "gen_s": 73.5,
+   "verify_s": 0.45,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_low_inflation_is_silent",
+      "ERROR:test_scans_memo_jsons_and_skips_state",
+      "FAIL:test_value_keywords_are_not_linted_for_length",
+      "FAIL:test_counting_wording_is_not_numeric"
+     ],
+     "tokens": 4687,
+     "gen_s": 17.0
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_low_inflation_is_silent",
+      "FAIL:test_value_keywords_are_not_linted_for_length",
+      "FAIL:test_counting_wording_is_not_numeric",
+      "FAIL:test_scans_memo_jsons_and_skips_state"
+     ],
+     "tokens": 8365,
+     "gen_s": 25.2
+    },
+    {
+     "round": 3,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_inflation_over_threshold_warns",
+      "ERROR:test_low_inflation_is_silent",
+      "FAIL:test_too_short_ascii_keyword_is_error",
+      "FAIL:test_value_keywords_are_not_linted_for_length",
+      "FAIL:test_counting_wording_is_not_numeric",
+      "FAIL:test_scans_memo_jsons_and_skips_state"
+     ],
+     "tokens": 12041,
+     "gen_s": 73.5
+    }
+   ],
+   "generated_loc": 113,
+   "asset": "geointel/trigger_lint.py"
+  },
+  {
+   "condition": "A2",
+   "trial": 1,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 8084,
+   "gen_s": 55.9,
+   "verify_s": 0.35,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_scans_memo_jsons_and_skips_state",
+      "FAIL:test_clean_trigger",
+      "FAIL:test_missing_type_is_inferred_not_defaulted_to_count",
+      "FAIL:test_numeric_as_count_is_error",
+      "FAIL:test_numeric_with_value_type_is_clean",
+      "FAIL:test_short_cjk_keyword_is_allowed",
+      "FAIL:test_single_keyword_warns",
+      "FAIL:test_too_short_ascii_keyword_is_error",
+      "FAIL:test_value_keywords_are_not_linted_for_length",
+      "FAIL:test_counting_wording_is_not_numeric"
+     ],
+     "tokens": 4614,
+     "gen_s": 47.6
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_scans_memo_jsons_and_skips_state",
+      "FAIL:test_clean_trigger",
+      "FAIL:test_missing_type_is_inferred_not_defaulted_to_count",
+      "FAIL:test_numeric_as_count_is_error",
+      "FAIL:test_numeric_with_value_type_is_clean",
+      "FAIL:test_short_cjk_keyword_is_allowed",
+      "FAIL:test_single_keyword_warns",
+      "FAIL:test_too_short_ascii_keyword_is_error",
+      "FAIL:test_value_keywords_are_not_linted_for_length",
+      "FAIL:test_counting_wording_is_not_numeric"
+     ],
+     "tokens": 8084,
+     "gen_s": 55.9
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 119,
+   "asset": "geointel/trigger_lint.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_scans_memo_jsons_and_skips_state",
+      "FAIL:test_count_without_keywords_is_error",
+      "FAIL:test_numeric_as_count_is_error",
+      "FAIL:test_single_keyword_warns",
+      "FAIL:test_too_short_ascii_keyword_is_error",
+      "FAIL:test_counting_wording_is_not_numeric"
+     ],
+     "tokens": 4346,
+     "gen_s": 6.7
+    },
+    {
+     "round": 2,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  },
+  {
+   "condition": "A2",
+   "trial": 2,
+   "model": "mistral/codestral-2508",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 7371,
+   "gen_s": 13.8,
+   "verify_s": 0.29,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_scans_memo_jsons_and_skips_state",
+      "FAIL:test_count_without_keywords_is_error",
+      "FAIL:test_numeric_as_count_is_error",
+      "FAIL:test_single_keyword_warns",
+      "FAIL:test_too_short_ascii_keyword_is_error",
+      "FAIL:test_counting_wording_is_not_numeric"
+     ],
+     "tokens": 4381,
+     "gen_s": 7.8
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_scans_memo_jsons_and_skips_state",
+      "FAIL:test_count_without_keywords_is_error",
+      "FAIL:test_numeric_as_count_is_error",
+      "FAIL:test_single_keyword_warns",
+      "FAIL:test_too_short_ascii_keyword_is_error",
+      "FAIL:test_counting_wording_is_not_numeric"
+     ],
+     "tokens": 7371,
+     "gen_s": 13.8
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ],
+   "generated_loc": 109,
+   "asset": "geointel/trigger_lint.py",
+   "retried_from": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_scans_memo_jsons_and_skips_state",
+      "FAIL:test_count_without_keywords_is_error",
+      "FAIL:test_numeric_as_count_is_error",
+      "FAIL:test_single_keyword_warns",
+      "FAIL:test_too_short_ascii_keyword_is_error"
+     ],
+     "tokens": 4586,
+     "gen_s": 12.2
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_scans_memo_jsons_and_skips_state",
+      "FAIL:test_count_without_keywords_is_error",
+      "FAIL:test_numeric_as_count_is_error",
+      "FAIL:test_single_keyword_warns",
+      "FAIL:test_too_short_ascii_keyword_is_error"
+     ],
+     "tokens": 8000,
+     "gen_s": 19.5
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+   ]
+  }
+ ]
+}

@@ -17,8 +17,7 @@
   }
   function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
   function fmtSec(s) { if (s == null) return "—"; return s < 1 ? Math.round(s * 1000) + " ms" : Number(s).toFixed(2) + " s"; }
-  function shortId(id) { return String(id || "").replace("ias:sha256:", "").slice(0, 12); }
-  function isVerified(a) { return a.lifecycle === "verified" || a.lifecycle === "validated" || a.lifecycle === "stable"; }
+  function isVerified(a) { return a.lifecycle === "verified" || a.lifecycle === "tested" || a.lifecycle === "validated" || a.lifecycle === "stable"; }
   var toastTimer = null;
   function toast(msg) {
     var t = $("toast"); t.textContent = msg; t.classList.add("show");
@@ -415,7 +414,7 @@
     h += '<div class="mo-sec"><div class="mo-h">溯源 · 许可证</div><dl class="mo-kv">' +
       "<div><dt>仓库</dt><dd>" + esc(a.repo) + "</dd></div><div><dt>提交</dt><dd>" + esc(a.commit || "—") + "</dd></div>" +
       "<div><dt>模块路径</dt><dd>" + esc(a.path || a.module) + "</dd></div><div><dt>测试</dt><dd>" + esc(a.test_rel || "—") + "</dd></div>" +
-      "<div><dt>许可证</dt><dd>" + esc(a.license) + " · 允许再分发</dd></div><div><dt>公开入口</dt><dd>" + esc((a.public || []).join(" · ") || "—") + "</dd></div></dl></div>";
+      "<div><dt>许可证</dt><dd>" + esc(a.license) + (a.license_ok === false ? " · 仅指针" : " · 允许再分发") + "</dd></div><div><dt>公开入口</dt><dd>" + esc((a.public || []).join(" · ") || "—") + "</dd></div></dl></div>";
     $("modalBody").innerHTML = h;
   }
   function openModal(id) {
@@ -455,45 +454,45 @@
     var STAGES = [
       {
         name: "扫描", en: "SCAN", title: "01 · 扫描 — 找出还在呼吸的旧模块", badge: "AST · NO MODEL · NO TOKEN",
-        desc: "静态 AST 分析装着历史仓库的目录：找出<b>自带测试</b>、只依赖标准库与本地代码、有公开接口的模块，并按可回收性打分。",
-        body: '<pre class="stage-pre"><span class="o">$</span> cr-mvp scan ../workspace\n<span class="g">14</span> git repositories → <span class="g">33</span> recyclable candidates\n\nscore 105  geointel/trigger_lint.py      loc=195  tests=20  MIT\nscore  95  geointel/memo.py              loc= 71  tests=20  MIT\nscore  93  geointel/feeds.py             loc= 67  tests= 8  MIT\nscore  90  geointel/analysis_score.py    loc= 79  tests= 5  MIT\n…\n<span class="d">next: cr-mvp build .   (extract + verify + mint IAS records)</span></pre>',
-        foot: "输入：一个装着 git 仓库的目录；输出：带打分与理由的候选清单", cmd: "cr-mvp scan <仓库目录>"
+        desc: "静态 AST 分析一个历史仓库：找出<b>自带测试</b>、只依赖标准库与本地代码、有公开接口的模块，输出 IAS v0.1 候选记录（lifecycle=candidate）。不执行任何代码。",
+        body: '<pre class="stage-pre"><span class="o">$</span> cr extract ../geointel --adapter code --owner greatbeing\n<span class="g">extracted 28 code candidate(s) -> runs/candidates.json</span>\n\ngh.greatbeing.geointel.trigger_lint    tests=20  license=MIT\ngh.greatbeing.geointel.memo            tests=20  license=MIT\ngh.greatbeing.geointel.feeds           tests= 8  license=MIT\ngh.greatbeing.geointel.analysis_score  tests= 5  license=MIT\n…\n<span class="d">next: cr code-build ../geointel --out runs/code-assets</span></pre>',
+        foot: "输入：一个历史 Python 仓库；输出：schema-valid 的候选资产列表", cmd: "cr extract <仓库目录> --adapter code --owner you"
       },
       {
         name: "抽取", en: "EXTRACT", title: "02 · 抽取 — 连同缺失的环境一起打包", badge: "SELF-HEALING BUNDLE",
         desc: "把模块、传递依赖、测试与缺失的 fixture 打成<b>自包含资产包</b>。沙箱里缺什么，就从原仓库自愈补全什么，完整记录在 healed 字段里。",
         body: '<pre class="stage-pre"><span class="g">' + esc(maxHealed.title || "geointel/urlnorm.py") + '</span>  ← module\n' + (maxHealed.healed || []).map(function (x) { return "  + " + esc(x); }).slice(0, 10).join("\n") + '\n  … <span class="o">' + healedN + " 个依赖 / fixture 由沙箱自愈补全</span>\n\n" + '<span class="d"># 这些环境配方本身就是资产的一部分</span></pre>',
         chips: ['<span class="stage-chip jade">healed × ' + healedN + "</span>", '<span class="stage-chip">module</span>', '<span class="stage-chip">test</span>', '<span class="stage-chip">fixture</span>', '<span class="stage-chip">dependency</span>'],
-        foot: "缺依赖、缺 fixture 不是内容失败：先自愈，自愈不了才如实退役", cmd: "cr-mvp build <仓库目录>"
+        foot: "缺依赖、缺 fixture 不是内容失败：先自愈，自愈不了才如实退役", cmd: "cr code-build <仓库目录> --out runs/code-assets --owner you"
       },
       {
         name: "验证", en: "VERIFY", title: "03 · 验证 — 今天通过，才算数", badge: "ORACLE · UNIT-TESTS · 0 TOKEN",
         desc: "在干净沙箱里运行原测试。<b>这是唯一的准入证据</b>：0 token、0.1 秒级。超时、缺依赖、失败都被如实分类，不会被悄悄记成成功。",
-        body: '<pre class="stage-pre"><span class="o">$</span> cd bundles/6a3e8e2c4618… && python tests/test_csp.py\n\n<span class="g">Ran 11 tests in 1.59s</span>\n<span class="g">OK</span>\n\n<span class="o">✓</span> status: pass   tokens: 0   duration: 1.59s\n<span class="d"># 31 / 33 通过；2 件失败 → retired，作为负面结果保留</span></pre>',
-        tiles: [["31", " 件", "今天验证通过"], ["370", " 个", "测试被钉住"], ["0", " token", "全量验证消耗"], ["0.9", " 秒", "平均每件验证耗时"]],
-        foot: "验证失败即退役；失败原因与输出留在注册表里", cmd: "cr-mvp verify <id> | --all"
+        body: '<pre class="stage-pre"><span class="o">$</span> cd bundles/gh.greatbeing.geointel.analysis_score && python tests/test_analysis_score.py\n\n<span class="g">Ran 5 tests in 0.156s</span>\n<span class="g">OK</span>\n\n<span class="o">✓</span> status: pass   tokens: 0   duration: 0.156s\n<span class="d"># 31 / 33 通过；2 件失败 → retired，作为负面结果保留</span></pre>',
+        tiles: [["31", " 件", "今天验证通过"], ["371", " 个", "测试被钉住"], ["0", " token", "全量验证消耗"], ["0.9", " 秒", "平均每件验证耗时"]],
+        foot: "验证失败即退役；失败原因与输出留在注册表里", cmd: "cr code-build <仓库目录> --out runs/code-assets"
       },
       {
-        name: "入册", en: "MINT", title: "04 · 入册 — 给资产一个不可篡改的身份", badge: "IAS v0.1 · CONTENT-ADDRESSED",
-        desc: "生成 IAS 记录：<b>接口 + 测试钉住的不变量 + 验证配方 + 文件哈希 + 许可证 + 成本账本</b>。ID 由正文哈希、文件清单与验证配方一起哈希得到——改一个字节，就是另一件资产。",
-        body: '<pre class="stage-pre">{ "id": "<span class="g">' + esc(anim.id || "ias:sha256:…") + '</span>", "kind": "code-module",\n  "interface": {\n    "entrypoints": [ "def analysis_score(meta, body)" ],\n    "invariants": [ { "test": "test_short_chain_deducts",\n                     "pins": [ "<span class="o">' + invSample + '</span>" ] } ] },\n  "verification": { "oracle": "unit-tests", "n_tests": ' + (anim.tests || "5") + ' },\n  "provenance": { "repo": "' + esc(anim.repo || "") + '", "license": "' + esc(anim.license || "MIT") + '", "commit": "' + esc(anim.commit || "") + '" },\n  "lifecycle": "<span class="g">verified</span>" }</pre>',
-        foot: "资产身份 = body + files + recipe 的 SHA-256；复验前先校验正文哈希", cmd: "cr-mvp show <id>"
+        name: "入册", en: "MINT", title: "04 · 入册 — 给资产一个可复验的身份", badge: "IAS v0.1 · ORACLE-BACKED",
+        desc: "生成 IAS v0.1 记录：<b>接口 + 测试钉住的不变量 + 验证证据 + 实现哈希 + 许可证 + 成本账本</b>。ID 形如 gh.&lt;owner&gt;.&lt;repo&gt;.&lt;module&gt;；复验前校验实现 sha256，不匹配即拒绝执行。",
+        body: '<pre class="stage-pre">{ "id": "<span class="g">' + esc(anim.id || "gh.owner.repo.module") + '</span>", "kind": "code", "lifecycle": "<span class="g">tested</span>",\n  "implementation": { "ref": "analysis_score.py", "sha256": "…", "entrypoints": [ … ] },\n  "oracle": { "test": "tests/test_analysis_score.py", "n_tests": ' + (anim.tests || "5") + ',\n    "invariants": [ { "test": "test_short_chain_deducts",\n      "pins": [ "<span class="o">' + invSample + '</span>" ] } ] },\n  "validation": { "method": "unit-tests", "last_run": "…" },\n  "provenance": { "repo": "' + esc(anim.repo || "") + '", "license": "' + esc(anim.license || "MIT") + '", "commit": "' + esc(anim.commit || "") + '" } }</pre>',
+        foot: "实现哈希不符即拒绝复验；无许可证的代码不进可分发资产库", cmd: "cr code-build <仓库目录> --out runs/code-assets --owner you"
       },
       {
         name: "继承", en: "INHERIT", title: "05 · 继承 — 让下一位 Agent 直接接着用", badge: "MCP STDIO · 4 TOOLS",
         desc: "通过 MCP stdio 服务器向其他 Agent 暴露 search / get / verify / stats。模型直接拿到接口与不变量，不必重读整个仓库；<b>不信记录，就当场复验</b>。",
         body: '<pre class="stage-pre"><span class="d"># tools/call recycle_search {"query": "score"}</span>\n' + scoreAssets.map(function (a) {
-          return '<span class="g">' + esc(a.id.replace("ias:sha256:", "").slice(0, 12) + "…") + '</span>  <span class="g">verified</span>  ' + esc(a.title) + "  tests=" + a.tests + "  invariants=" + (a.inv_count || 0);
-        }).join("\n") + '\n\n<span class="d"># recycle_get → 完整 IAS 记录 · recycle_verify → 现场复验</span>\n<span class="d"># 或 cr-mvp export <id> → 资产包 + ias.json + SKILL.md</span></pre>',
+          return '<span class="g">' + esc(a.id) + '</span>  <span class="g">tested</span>  ' + esc(a.title) + "  tests=" + a.tests + "  invariants=" + (a.inv_count || 0);
+        }).join("\n") + '\n\n<span class="d"># recycle_get → 完整 IAS 记录 · recycle_verify → 现场复验</span>\n<span class="d"># 用法：cr mcp runs/code-assets（stdio · 零依赖）</span></pre>',
         chips: ['<span class="stage-chip jade">recycle_search</span>', '<span class="stage-chip jade">recycle_get</span>', '<span class="stage-chip jade">recycle_verify</span>', '<span class="stage-chip jade">recycle_stats</span>'],
-        foot: "MCP 服务器零依赖；也支持导出为 SKILL.md 放进任何 Agent Skills 目录", cmd: "cr-mvp mcp"
+        foot: "MCP 服务器零依赖；任何 MCP 客户端都可调用 search / get / verify / stats", cmd: "cr mcp runs/code-assets"
       },
       {
         name: "退役", en: "RETIRE", title: "06 · 退役 — 失败也留在册上", badge: "NEGATIVE RESULTS ARE ASSETS",
         desc: "复验失败即降级为 <b>retired</b>，记录原因并保留在注册表里。负面结果也是资产：不静默删除，不让下一个人或下一个模型在同一个坑里再烧一次算力。",
         body: '<pre class="stage-pre"><span class="d"># 今天未通过自身测试的资产（已保留为负面结果）</span>\n' + retiredHtml + '\n\n<span class="d"># 失败的两类真实原因：</span>\n# · 同仓 taxonomy 已更新 → 旧测试仍期望旧分类键（历史漂移）\n# · 原仓库快照的测试自身失败（真实内容失败）</pre>',
         tiles: [[String(retired.length), " 件", "已退役 · 保留在册"], [String(STATS.verified || 0), " 件", "今天可继承"]],
-        foot: "复验失败不会删除资产；生命周期的每一次变化都进入证据时间线", cmd: "cr-mvp list --lifecycle retired"
+        foot: "复验失败不会删除资产；生命周期的每一次变化都进入证据时间线", cmd: "recycle_search { lifecycle: \"retired\" }"
       }
     ];
     navEl.innerHTML = STAGES.map(function (s, i) {

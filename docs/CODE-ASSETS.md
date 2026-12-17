@@ -164,3 +164,18 @@ and one code-specialised model) is that repository's own measurement, not a clai
 this code. Run `cr code-bench` against your own `cr code-build` output to obtain numbers
 for your assets and your consumer model; report the model, rounds, trials and failures
 together with the result.
+
+## Inherit over MCP (`cr mcp`)
+
+The same `code-build` output directory can be served to any MCP client over stdio:
+
+```bash
+cr code-build ../geointel --owner greatbeing --out runs/code-assets
+cr mcp runs/code-assets
+```
+
+Four tools: `recycle_search` (tested-only by default), `recycle_get` (full IAS record),
+`recycle_verify` (sha256 check + original oracle re-run; persists pass → tested / fail →
+retired) and `recycle_stats`. See [MCP.md](MCP.md) for client configuration, schemas and
+limits. The first real smoke and the exact scope of what is claimed are in
+[POC_RESULTS.md](../POC_RESULTS.md).

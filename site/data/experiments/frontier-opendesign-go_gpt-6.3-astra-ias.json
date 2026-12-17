@@ -1,0 +1,180 @@
+[
+ {
+  "ias_version": "0.1",
+  "id": "ias:sha256:bfc8d33c1cddd26fea0945ef714fbc5c",
+  "kind": "code-module",
+  "title": "geointel/analysis_score.py",
+  "interface": {
+   "language": "python",
+   "loc": 79,
+   "imports": [
+    "re"
+   ],
+   "entrypoints": [
+    {
+     "name": "analysis_score",
+     "signature": "def analysis_score(meta, body):",
+     "doc": ""
+    }
+   ],
+   "module_doc": "analysis_score.py — 分析分（A4）：评推导质量，不评格式。确定性规则，不调 LLM。\n\n满分 100：\n  框架诊断 §2A 存在且引用硬数据数值       20\n  市场定价与分歧 §2B 存在、edge 非空        25（edge 为「与市场一致」只给 10）\n  传导链 ≥3 环且每环带 [n] 或数值           20\n  驱动变量 ≥2 个，且对应到情景名            15\n  概率有推导（§4 出现「→」或「区间」+ 百分数） 10\n  较上期变化段（有上期时才考）               10"
+  },
+  "body": {
+   "path": "analysis_score.py",
+   "sha256": "56f4aa623dd2e81b6c48f71c927669fbb130f816ca0cf0072acd10f54e11bdc5",
+   "bytes": 3680,
+   "loc": 79
+  },
+  "provenance": {
+   "repo": "geointel",
+   "remote": "https://github.com/Greatbeing/geointel.git",
+   "commit": "687627035533d1339e57716fa56ee877dbbce9b1",
+   "path": "analysis_score.py",
+   "license": "MIT",
+   "test_path": "tests/test_analysis_score.py"
+  },
+  "verification": {
+   "oracle": "unit-tests",
+   "recipe": {
+    "cmd": "python tests/test_analysis_score.py",
+    "cwd": "repo root"
+   },
+   "n_tests": 5,
+   "test_sha256": "840b31587e5d4e9608efd955bbe873e5759e49c24cc5fabc47eb2cec077c825d",
+   "last_result": {
+    "status": "pass",
+    "exit_code": 0,
+    "duration_s": 0.116,
+    "n_tests": 5,
+    "failures": [],
+    "output_tail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n",
+    "at": "2026-12-17T02:29:23+0800"
+   }
+  },
+  "evidence": [
+   {
+    "type": "test-run",
+    "status": "pass",
+    "duration_s": 0.116
+   }
+  ],
+  "cost_ledger": {
+   "extract_s": 0.0,
+   "verify_s": 0.116,
+   "rebuild": []
+  },
+  "lifecycle": "verified",
+  "lineage": {
+   "parents": [],
+   "children": []
+  },
+  "negative_results": []
+ },
+ {
+  "ias_version": "0.1",
+  "id": "ias:sha256:35c29b7f43f8181277ea13b0d976ba23",
+  "kind": "code-module",
+  "title": "geointel/trigger_lint.py",
+  "interface": {
+   "language": "python",
+   "loc": 195,
+   "imports": [
+    "argparse",
+    "dataclasses",
+    "glob",
+    "json",
+    "os",
+    "re",
+    "sys"
+   ],
+   "entrypoints": [
+    {
+     "name": "Finding",
+     "signature": "class Finding:",
+     "doc": ""
+    },
+    {
+     "name": "LintReport",
+     "signature": "class LintReport:",
+     "doc": ""
+    },
+    {
+     "name": "numeric_judgement",
+     "signature": "def numeric_judgement(description):",
+     "doc": "这个描述是不是**数值**判据（要读行情，不是数新闻）。\n\n公开出来是因为体检端和生成端必须共用同一个判据：两处各写一份，\n迟早出现「体检说该改成 value、生成端还在写 count」的分裂。"
+    },
+    {
+     "name": "suggest_kind",
+     "signature": "def suggest_kind(description, has_keywords):",
+     "doc": "按描述建议 type。与 lint_trigger 的 V1 用同一个判据，故意复用。"
+    },
+    {
+     "name": "lint_trigger",
+     "signature": "def lint_trigger(t):",
+     "doc": "体检单个触发器。t 可以是备忘 JSON 里的 dict，也可以是带属性的对象。"
+    },
+    {
+     "name": "lint_triggers",
+     "signature": "def lint_triggers(triggers, inflation_by_key=None):",
+     "doc": "批量体检。inflation_by_key 用 f\"{memo}:{id}\" 提供实测放大倍数。\n\n放大倍数是裁泛词最有力的证据：它直接说明「这个触发器的关键词形同虚设」，\n不需要人凭经验判断哪个词太泛。"
+    },
+    {
+     "name": "scan_dir",
+     "signature": "def scan_dir(decisions_dir=None):",
+     "doc": "把 out/decisions 下所有备忘录的触发器过一遍。返回 (LintReport, 触发器数)。"
+    }
+   ],
+   "module_doc": "trigger_lint.py — 触发器写法体检（实现取自 PR #68 analysis/trigger_lint.py）。\n\n## 为什么需要这个模块\n\n触发器是「到期对账」的执行部件：系统靠它判断「材料里出现这件事了吗」。\n但触发器是模型写的，模型每次自由发挥，于是写出来的东西常常**没法机械执行**，\n而且失败得完全静默——不报错、不告警，只是那条触发器永远不触发。\n\n三类典型失效：\n\n1. **数值判据混进 count 通道**。「UST 10Y 升破 5.25%」被写成 type=count，\n   扫描器于是去数「提到 5.25% 的文章有几篇」，数出来的东西和收益率毫无关系。\n   这类判据必须 type=value，走行情序列结算（见 forecast.py）。\n2. **泛词污染**。`billion`、`B`、`cut` 这类词在语料里到处都是，\n   关键词形同虚设，命中数虚高几十倍。\n3. **单关键词在共现口径下永不触发**。只有 1 个词时「两个词同时出现」\n   在结构上不可能成立——静默失效。\n\n## 两道关\n\n- `lint_trigger()`：**生成时**用，新备忘写完立刻体检\n- `lint_triggers()`：**存量**用，把已有备忘全过一遍（`python3 trigger_lint.py`）\n\n## 为什么不在生成时直接拒收\n\n体检报 error 时**不阻断入库**，只记录并打日志。一份 triggers 写得不好、\n但正文完整的备忘录，远比因为触发器不合格而丢掉整篇判断有价值。\n（PR #68 的教训：schema 把 type 设成必填后，一条备忘因缺字段重试三次、整篇报废。）"
+  },
+  "body": {
+   "path": "trigger_lint.py",
+   "sha256": "9b95b721841f834b29b65051195d7ff56dea605a39bae80e4a178246a17d45e5",
+   "bytes": 9681,
+   "loc": 195
+  },
+  "provenance": {
+   "repo": "geointel",
+   "remote": "https://github.com/Greatbeing/geointel.git",
+   "commit": "687627035533d1339e57716fa56ee877dbbce9b1",
+   "path": "trigger_lint.py",
+   "license": "MIT",
+   "test_path": "tests/test_trigger_lint.py"
+  },
+  "verification": {
+   "oracle": "unit-tests",
+   "recipe": {
+    "cmd": "python tests/test_trigger_lint.py",
+    "cwd": "repo root"
+   },
+   "n_tests": 20,
+   "test_sha256": "d543bc4a1e0dae1b267253e3eb1b3277688ad255bc5847bc1771d30cc849c6fb",
+   "last_result": {
+    "status": "pass",
+    "exit_code": 0,
+    "duration_s": 0.162,
+    "n_tests": 20,
+    "failures": [],
+    "output_tail": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.013s\n\nOK\n",
+    "at": "2026-12-17T02:34:49+0800"
+   }
+  },
+  "evidence": [
+   {
+    "type": "test-run",
+    "status": "pass",
+    "duration_s": 0.162
+   }
+  ],
+  "cost_ledger": {
+   "extract_s": 0.0,
+   "verify_s": 0.162,
+   "rebuild": []
+  },
+  "lifecycle": "verified",
+  "lineage": {
+   "parents": [],
+   "children": []
+  },
+  "negative_results": []
+ }
+]

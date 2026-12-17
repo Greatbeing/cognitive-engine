@@ -1,0 +1,305 @@
+{
+ "model": "opendesign-go/gpt-6.3-astra",
+ "trials": 2,
+ "rounds": 3,
+ "results": [
+  {
+   "condition": "A1",
+   "trial": 0,
+   "model": "opendesign-go/gpt-6.3-astra",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 13316,
+   "gen_s": 205.4,
+   "verify_s": 0.29,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_consensus",
+      "ERROR:test_old_memo",
+      "ERROR:test_short_chain_deducts",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok"
+     ],
+     "tokens": 3821,
+     "gen_s": 83.8
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "FAIL:test_consensus",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok",
+      "FAIL:test_short_chain_deducts"
+     ],
+     "tokens": 13316,
+     "gen_s": 205.4
+    },
+    {
+     "round": 3,
+     "error": "<HTTPError 524: 'status code 524'>"
+    }
+   ],
+   "generated_loc": 458,
+   "asset": "geointel/analysis_score.py"
+  },
+  {
+   "condition": "A1",
+   "trial": 1,
+   "model": "opendesign-go/gpt-6.3-astra",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 2,
+   "tokens": 4430,
+   "gen_s": 115.1,
+   "verify_s": 0.14,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 5,
+     "failures": [
+      "ERROR:test_consensus",
+      "ERROR:test_old_memo",
+      "ERROR:test_short_chain_deducts",
+      "FAIL:test_full",
+      "FAIL:test_long_chain_with_unmarked_tail_ok"
+     ],
+     "tokens": 4430,
+     "gen_s": 115.1
+    },
+    {
+     "round": 2,
+     "error": "<HTTPError 524: 'status code 524'>"
+    }
+   ],
+   "generated_loc": 335,
+   "asset": "geointel/analysis_score.py"
+  },
+  {
+   "condition": "A2",
+   "trial": 0,
+   "model": "opendesign-go/gpt-6.3-astra",
+   "first_shot_pass": true,
+   "pass_within_rounds": true,
+   "rounds_used": 1,
+   "tokens": 2444,
+   "gen_s": 46.9,
+   "verify_s": 0.11,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "pass",
+     "n_tests": 5,
+     "failures": [],
+     "tokens": 2444,
+     "gen_s": 46.9
+    }
+   ],
+   "generated_loc": 126,
+   "asset": "geointel/analysis_score.py"
+  },
+  {
+   "condition": "A2",
+   "trial": 1,
+   "model": "opendesign-go/gpt-6.3-astra",
+   "first_shot_pass": true,
+   "pass_within_rounds": true,
+   "rounds_used": 1,
+   "tokens": 2468,
+   "gen_s": 34.6,
+   "verify_s": 0.13,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "pass",
+     "n_tests": 5,
+     "failures": [],
+     "tokens": 2468,
+     "gen_s": 34.6
+    }
+   ],
+   "generated_loc": 133,
+   "asset": "geointel/analysis_score.py"
+  },
+  {
+   "condition": "A1",
+   "trial": 0,
+   "model": "opendesign-go/gpt-6.3-astra",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 23155,
+   "gen_s": 294.0,
+   "verify_s": 0.47,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_to_dict_counts_and_codes",
+      "FAIL:test_count_without_keywords_is_error",
+      "FAIL:test_missing_type_is_inferred_not_defaulted_to_count",
+      "FAIL:test_numeric_as_count_is_error",
+      "FAIL:test_short_cjk_keyword_is_allowed",
+      "FAIL:test_single_keyword_warns",
+      "FAIL:test_too_short_ascii_keyword_is_error",
+      "FAIL:test_inflation_over_threshold_warns",
+      "FAIL:test_scans_memo_jsons_and_skips_state",
+      "FAIL:test_no_keywords_becomes_value"
+     ],
+     "tokens": 4906,
+     "gen_s": 87.1
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_to_dict_counts_and_codes",
+      "FAIL:test_count_without_keywords_is_error",
+      "FAIL:test_missing_type_is_inferred_not_defaulted_to_count",
+      "FAIL:test_short_cjk_keyword_is_allowed",
+      "FAIL:test_single_keyword_warns",
+      "FAIL:test_too_short_ascii_keyword_is_error"
+     ],
+     "tokens": 13696,
+     "gen_s": 190.9
+    },
+    {
+     "round": 3,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_to_dict_counts_and_codes",
+      "FAIL:test_count_without_keywords_is_error",
+      "FAIL:test_missing_type_is_inferred_not_defaulted_to_count"
+     ],
+     "tokens": 23155,
+     "gen_s": 294.0
+    }
+   ],
+   "generated_loc": 406,
+   "asset": "geointel/trigger_lint.py"
+  },
+  {
+   "condition": "A1",
+   "trial": 1,
+   "model": "opendesign-go/gpt-6.3-astra",
+   "first_shot_pass": false,
+   "pass_within_rounds": false,
+   "rounds_used": 3,
+   "tokens": 22432,
+   "gen_s": 290.1,
+   "verify_s": 0.58,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_to_dict_counts_and_codes",
+      "FAIL:test_count_without_keywords_is_error",
+      "FAIL:test_missing_type_is_inferred_not_defaulted_to_count",
+      "FAIL:test_numeric_as_count_is_error",
+      "FAIL:test_single_keyword_warns",
+      "FAIL:test_too_short_ascii_keyword_is_error",
+      "FAIL:test_inflation_over_threshold_warns",
+      "FAIL:test_scans_memo_jsons_and_skips_state",
+      "FAIL:test_no_keywords_becomes_value"
+     ],
+     "tokens": 4782,
+     "gen_s": 99.5
+    },
+    {
+     "round": 2,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_to_dict_counts_and_codes",
+      "FAIL:test_count_without_keywords_is_error",
+      "FAIL:test_missing_type_is_inferred_not_defaulted_to_count",
+      "FAIL:test_numeric_as_count_is_error",
+      "FAIL:test_single_keyword_warns",
+      "FAIL:test_too_short_ascii_keyword_is_error"
+     ],
+     "tokens": 13360,
+     "gen_s": 192.8
+    },
+    {
+     "round": 3,
+     "status": "fail",
+     "n_tests": 20,
+     "failures": [
+      "ERROR:test_numeric_as_count_is_error",
+      "ERROR:test_single_keyword_warns",
+      "ERROR:test_to_dict_counts_and_codes",
+      "FAIL:test_count_without_keywords_is_error",
+      "FAIL:test_missing_type_is_inferred_not_defaulted_to_count",
+      "FAIL:test_inflation_over_threshold_warns"
+     ],
+     "tokens": 22432,
+     "gen_s": 290.1
+    }
+   ],
+   "generated_loc": 379,
+   "asset": "geointel/trigger_lint.py"
+  },
+  {
+   "condition": "A2",
+   "trial": 0,
+   "model": "opendesign-go/gpt-6.3-astra",
+   "first_shot_pass": true,
+   "pass_within_rounds": true,
+   "rounds_used": 1,
+   "tokens": 5682,
+   "gen_s": 60.6,
+   "verify_s": 0.2,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "pass",
+     "n_tests": 20,
+     "failures": [],
+     "tokens": 5682,
+     "gen_s": 60.6
+    }
+   ],
+   "generated_loc": 241,
+   "asset": "geointel/trigger_lint.py"
+  },
+  {
+   "condition": "A2",
+   "trial": 1,
+   "model": "opendesign-go/gpt-6.3-astra",
+   "first_shot_pass": true,
+   "pass_within_rounds": true,
+   "rounds_used": 1,
+   "tokens": 5533,
+   "gen_s": 58.6,
+   "verify_s": 0.17,
+   "attempts": [
+    {
+     "round": 1,
+     "status": "pass",
+     "n_tests": 20,
+     "failures": [],
+     "tokens": 5533,
+     "gen_s": 58.6
+    }
+   ],
+   "generated_loc": 219,
+   "asset": "geointel/trigger_lint.py"
+  }
+ ]
+}

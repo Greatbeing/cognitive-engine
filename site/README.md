@@ -39,15 +39,15 @@
 
 ## 数据是真的
 
-站内数字、资产与不变量来自 2026-12-17 本机一次真实构建的参考运行结果（构建时使用本地的参考实现，独立仓库已清理，快照已随本仓库提交）：
+站内资产与不变量来自 2026-12-17 主仓库工具链 `cr code-build` 对 3 个公开仓库（geointel / stockintel / modellens-repo）的真实运行；快照已随仓库提交，可用 `site/refresh_data.py` 重新生成：
 
-- 14 个 git 仓库 → 33 候选 → **31 件今日验证通过**（2 件失败，保留为 retired）
-- **370** 个测试、**897** 条断言原文；**7,355** 行可继承代码；全量验证 **0 token**、约 31 秒
-- 重建对照：`opendesign-go/gpt-6.3-astra` 只给接口 **0/4**、给接口+原测试 **4/4 首轮通过**（均值 4,032 token / 50.3 秒）；`mistral/codestral-2508` 24 次 **0 通过**、累计 162,292 token；回收原资产 0.10–0.16 秒 / 0 token
+- 3 个公开仓库 → 33 候选 → **31 件今日验证通过**（2 件失败，保留为 retired）
+- **371** 个测试、**853** 条断言原文被抽进不变量；**7,377** 行可继承代码；全量验证 **0 token**、约 30.9 秒
+- 重建对照（历史完整实验记录，原始结果随站点保存在 `site/data/experiments/`）：`opendesign-go/gpt-6.3-astra` 只给接口 **0/4**、给接口+原测试 **4/4 首轮通过**（均值 4,032 token / 50.3 秒）；`mistral/codestral-2508` 24 次 **0 通过**、累计 162,292 token；回收原资产 0.10–0.16 秒 / 0 token
 
-> 诚实边界：4 个模块、标准库级依赖的小样本；主臂有基础设施丢轮（已重跑，方向一致）；token 未折价；未测真实复用的适配成本与负迁移。
+> 诚实边界：重建对照为 4 个模块、标准库级依赖的小样本；主臂有基础设施丢轮（已重跑，方向一致）；token 未折价；未测真实复用的适配成本与负迁移。资产馆统计用当前主仓库 `cr code-build` 复跑值；两者资产口径同源（geointel / stockintel / modellens-repo），实验原始记录保存在 `site/data/experiments/`。
 
-**数据快照随仓库提交**：`site/data/site-data.json` 只含元数据与断言片段（摘要、行数、测试数、不变量断言摘录、配方、哈希/溯源），不含被扫描仓库的源码副本。页面可完全离线重建，不依赖外部仓库存在。
+**数据快照随仓库提交**：`site/data/site-data.json` 只含元数据与断言片段（摘要、行数、测试数、不变量断言摘录、配方、哈希/溯源），不含被扫描仓库的源码副本，也不含本机绝对路径。页面可完全离线重建，不依赖外部仓库存在。
 
 ---
 
@@ -57,6 +57,14 @@
 
 ```bash
 # 从随仓库提交的快照重建 index.html（零依赖，仅 Python 标准库）
+python site/build.py
+
+# 资产数据更新：用主仓库工具链重建 code-assets 输出，再刷新快照并重建
+cr code-build ../geointel --owner greatbeing --out runs/code-assets-geointel
+cr code-build ../stockintel --owner greatbeing --out runs/code-assets-stockintel
+cr code-build ../modellens-repo --owner greatbeing --out runs/code-assets-modellens
+python site/refresh_data.py runs/code-assets-geointel/code-assets.json \
+    runs/code-assets-stockintel/code-assets.json runs/code-assets-modellens/code-assets.json
 python site/build.py
 
 # 本地预览
@@ -73,6 +81,8 @@ site/
 ├─ index.html            # 生成物：自包含单页（Pages 发布产物）
 ├─ data/site-data.json   # 已提交的数据快照（元数据 + 断言片段，无源码）
 ├─ build.py              # 构建脚本：快照 + 模板/CSS/JS → 单页
+├─ refresh_data.py       # 从 cr code-build 输出刷新快照（保留 measurements 与实验记录）
+├─ data/experiments/     # 重建对照的原始结果与 IAS 摘要（真实实验记录）
 ├─ src/
 │  ├─ index.html         # 语义化 HTML 模板（占位 __CR_SITE_DATA__ / CSS / JS）
 │  ├─ style.css          # 设计系统、暗/亮双主题章节、响应式、动效

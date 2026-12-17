@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "compute-recycling"
-version = "0.2.0"
+version = "0.3.0"
 description = "Compute Recycling · 算力回收 — recycle past computation into verified, inheritable assets"
 readme = "README.md"
 license = { text = "MIT" }

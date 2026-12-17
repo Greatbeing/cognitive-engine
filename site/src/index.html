@@ -59,8 +59,8 @@
         <div class="hero-cta reveal" style="--d:.38s">
           <a class="btn btn-jade" href="#problem">看看为什么 <span aria-hidden="true">↓</span></a>
           <a class="btn btn-ghost" href="#archive">翻阅 31 件资产</a>
-          <button class="copy-cmd" type="button" data-copy="cr-mvp build &lt;仓库目录&gt;" aria-label="复制命令" title="复制命令">
-            <span class="cp">$</span> cr-mvp build . <span class="cp-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="1.5"/><path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 3h9a1.5 1.5 0 0 1 1.5 1.5v1"/></svg></span>
+          <button class="copy-cmd" type="button" data-copy="cr code-build ." aria-label="复制命令" title="复制命令">
+            <span class="cp">$</span> cr code-build . <span class="cp-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="1.5"/><path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 3h9a1.5 1.5 0 0 1 1.5 1.5v1"/></svg></span>
           </button>
         </div>
         <div class="hero-source reveal" style="--d:.46s">
@@ -131,7 +131,7 @@
           </div>
           <div class="float-tag ft-1"><span class="ft-dot jade"></span><span class="ft-k">oracle</span> pass · 0.147s</div>
           <div class="float-tag ft-2"><span class="ft-big num">0</span><span class="ft-k">token</span> to verify</div>
-          <div class="float-tag ft-3"><span class="ft-big num">370</span><span class="ft-k">tests</span> pinned</div>
+          <div class="float-tag ft-3"><span class="ft-big num">371</span><span class="ft-k">tests</span> pinned</div>
           <span class="corner-mark cm-tl" aria-hidden="true">+</span><span class="corner-mark cm-tr" aria-hidden="true">+</span><span class="corner-mark cm-bl" aria-hidden="true">+</span><span class="corner-mark cm-br" aria-hidden="true">+</span>
         </div>
       </div>
@@ -145,12 +145,12 @@
       </div>
       <div class="hstat reveal" style="--d:.56s">
         <div class="hstat-top"><span class="hstat-idx">02</span><span class="hstat-k">被钉住的行为</span></div>
-        <div class="hstat-v num"><span data-count="370">0</span><small>个测试</small></div>
-        <div class="hstat-n">约 897 条断言原文被抽为接口不变量</div>
+        <div class="hstat-v num"><span data-count="371">0</span><small>个测试</small></div>
+        <div class="hstat-n">853 条断言原文被抽为接口不变量</div>
       </div>
       <div class="hstat reveal" style="--d:.62s">
         <div class="hstat-top"><span class="hstat-idx">03</span><span class="hstat-k">可继承代码</span></div>
-        <div class="hstat-v num"><span data-count="7355">0</span><small>行</small></div>
+        <div class="hstat-v num"><span data-count="7377">0</span><small>行</small></div>
         <div class="hstat-n">每一行都带着可执行的验收标准</div>
       </div>
       <div class="hstat reveal" style="--d:.68s">
@@ -293,7 +293,7 @@
       <header class="sec-head">
         <div class="sec-meta reveal"><span class="sec-no">03</span><span class="sec-line"></span><span class="sec-en">THE ARCHIVE</span></div>
         <h2 class="sec-title reveal">三十一件<em>值得继承</em>的过去。</h2>
-        <p class="sec-lead reveal">它们不是演示数据——每一件都在本机干净沙箱里通过了自己的测试，带着接口、被测试钉住的不变量、验证配方、文件哈希和来源许可证。<b>点开任意一件，查阅它的档案。</b></p>
+        <p class="sec-lead reveal">它们不是演示数据——每一件都在本机干净沙箱里通过了自己的测试，带着接口、被测试钉住的不变量、验证配方、实现哈希和来源许可证。<b>点开任意一件，查阅它的档案。</b></p>
       </header>
 
       <div class="archive-tools reveal">
@@ -305,7 +305,7 @@
         <div class="arch-filters" id="archFilters" role="tablist" aria-label="按状态筛选"></div>
         <div class="arch-repos" id="archRepos" aria-label="按仓库筛选"></div>
       </div>
-      <div class="arch-meta reveal"><span id="archCount">—</span><span>每一件都可在本机 <code>cr-mvp verify</code> 重新验真</span></div>
+      <div class="arch-meta reveal"><span id="archCount">—</span><span>每一件都可在本机通过 MCP <code>recycle_verify</code> 重新验真</span></div>
       <div class="asset-grid" id="assetGrid"></div>
       <div class="arch-empty" id="archEmpty" hidden>没有匹配的资产。换一个关键词，或看看全部藏品。</div>
       <div class="arch-more-wrap"><button type="button" class="btn btn-outline-dark" id="archMore" hidden>展开更多藏品 <span id="archMoreN"></span></button></div>
@@ -318,7 +318,7 @@
       <header class="sec-head">
         <div class="sec-meta on-dark reveal"><span class="sec-no">04</span><span class="sec-line"></span><span class="sec-en">THE PIPELINE</span></div>
         <h2 class="sec-title on-dark reveal">从遗物，<span class="hl-gradient">到遗产。</span></h2>
-        <p class="sec-lead on-dark reveal">六道工序，几乎不用模型：静态发现、沙箱验证、内容寻址。算力只花在“证明它今天还对”上——而且几乎不花。点选每一步，看它真实产出的东西。</p>
+        <p class="sec-lead on-dark reveal">六道工序，几乎不用模型：静态发现、沙箱验证、证据入册。算力只花在“证明它今天还对”上——而且几乎不花。点选每一步，看它真实产出的东西。</p>
       </header>
       <div class="pipe reveal">
         <div class="pipe-nav" id="pipeNav" role="tablist" aria-label="回收工序"></div>
@@ -357,8 +357,8 @@
         </li>
         <li class="law reveal">
           <div class="law-roman num">IV</div>
-          <div class="law-main"><h3>溯源与许可证随资产走 <span class="law-tag">PROVENANCE TRAVELS WITH THE ASSET</span></h3><p>每件资产都带 commit、文件哈希、许可证与验证配方；身份是内容寻址的——代码、测试或配方改动一个字节，它就是另一件资产。无许可证的代码只存指针，不再分发。</p></div>
-          <div class="law-code"><span class="jade">ias:sha256:37c0f6a0…</span><span>license: MIT · commit: ea7a64b3</span><span class="dim"># content-addressed, never renamed</span></div>
+          <div class="law-main"><h3>溯源与许可证随资产走 <span class="law-tag">PROVENANCE TRAVELS WITH THE ASSET</span></h3><p>每件资产都带 commit、实现哈希、许可证与验证配方；复验前校验实现哈希，不匹配即拒绝执行——改了一个字节，就不再是同一件资产。无许可证的代码只存指针，不再分发。</p></div>
+          <div class="law-code"><span class="jade">gh.greatbeing.geointel.analysis_score</span><span>license: MIT · commit: ea7a64b3</span><span class="dim"># verified by its own tests · sha256 checked on re-verify</span></div>
         </li>
       </ol>
     </div>
@@ -396,8 +396,8 @@
         </div>
         <div class="start-steps reveal">
           <button type="button" class="startline" data-copy="pip install -e ."><span class="sn">01</span><code>pip install -e .</code><span class="sc">安装 · 零运行时依赖</span><i aria-hidden="true">复制</i></button>
-          <button type="button" class="startline" data-copy="cr-mvp build &lt;仓库目录&gt;"><span class="sn">02</span><code>cr-mvp build &lt;仓库目录&gt;</code><span class="sc">扫描 → 验证 → 入册</span><i aria-hidden="true">复制</i></button>
-          <button type="button" class="startline" data-copy="cr-mvp serve"><span class="sn">03</span><code>cr-mvp serve</code><span class="sc">打开实时控制台 · 立即复验</span><i aria-hidden="true">复制</i></button>
+          <button type="button" class="startline" data-copy="cr code-build &lt;仓库目录&gt; --owner you"><span class="sn">02</span><code>cr code-build &lt;仓库目录&gt; --owner you</code><span class="sc">扫描 → 验证 → 写 runs/code-assets</span><i aria-hidden="true">复制</i></button>
+          <button type="button" class="startline" data-copy="cr mcp runs/code-assets"><span class="sn">03</span><code>cr mcp runs/code-assets</code><span class="sc">MCP stdio · search / get / verify</span><i aria-hidden="true">复制</i></button>
         </div>
       </div>
     </div>
@@ -414,7 +414,7 @@
         <a class="btn btn-jade btn-lg" href="https://github.com/Greatbeing/compute-recycling" target="_blank" rel="noopener">在 GitHub 查看本项目 <span aria-hidden="true">↗</span></a>
         <a class="btn btn-ghost btn-lg" href="https://github.com/Greatbeing/compute-recycling/blob/main/docs/IAS.md" target="_blank" rel="noopener">阅读 IAS 标准 <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="final-fine reveal">MIT License · 本地优先 · 无遥测 · 数据来自 <span id="genDate">2026-12</span> 本机真实运行：<b>14 个仓库 → 33 候选 → 31 已验证 · 370 个测试 · 0 token</b></div>
+      <div class="final-fine reveal">MIT License · 本地优先 · 无遥测 · 数据来自 <span id="genDate">2026-12</span> 主仓库工具链对 3 个公开仓库的真实运行：<b>33 候选 → 31 已验证 · 371 个测试 · 0 token</b></div>
     </div>
     <div class="final-watermark" aria-hidden="true">算力回收</div>
   </section>

@@ -1,6 +1,6 @@
 """cr — the single Compute Recycling CLI.
 
-    cr list|validate|extract|code-build|code-bench|curate|route|bench|learn|blind|diff|measure|check-docs
+    cr list|validate|extract|code-build|code-bench|mcp|curate|route|bench|learn|blind|diff|measure|check-docs
 
 Replaces the former cog.py / cog_curate.py / cog_diff.py entry points.
 """
@@ -62,6 +62,9 @@ def main(argv=None):
     kb.add_argument("--temperature", type=float, default=0.2); kb.add_argument("--max-tokens", type=int, default=6000)
     kb.add_argument("--timeout", type=int, default=90, help="per-oracle-run timeout in seconds")
     kb.add_argument("--resume", action="store_true", help="continue an interrupted run with the same model")
+    mc = sub.add_parser("mcp", help="run an MCP stdio server over a cr code-build output directory")
+    mc.add_argument("assets_dir", nargs="?", default="runs/code-assets",
+                    help="directory containing code-assets.json + bundles/ (default: runs/code-assets)")
     cu = sub.add_parser("curate", help="human-in-the-loop curation")
     cu.add_argument("action", choices=["review", "promote", "retire", "core"])
     cu.add_argument("atom", nargs="?"); cu.add_argument("--top", type=int, default=25)
@@ -122,6 +125,13 @@ def main(argv=None):
         print(render_code_bench(doc))
         print(f"written {Path(args.out) / 'bench-results.json'} and {Path(args.out) / 'REPORT.md'}")
         return 0
+    if args.cmd == "mcp":
+        from .mcp_server import run_stdio
+        try:
+            return run_stdio(args.assets_dir)
+        except (FileNotFoundError, ValueError) as e:
+            print(f"mcp: {e}", file=sys.stderr)
+            return 2
     if args.cmd == "curate":
         return cmd_curate(args)
     if args.cmd == "diff":

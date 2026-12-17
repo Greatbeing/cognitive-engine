@@ -53,6 +53,12 @@ investment is extracted, validated and reused, avoiding recomputation**
 and maintenance. Reuse that costs more than rebuilding is not
 recycling; it is hoarding.
 
+The operational definition is kept in [docs/RECYCLING-RATE.md](docs/RECYCLING-RATE.md)
+(draft v0.2): for code assets compare A1 (rebuild from interface), A2 (interface + original
+tests) and C (recycle the stored asset) on the asset's own original tests; report expected
+cost per success and Δ separately for tokens and time. Fixed extraction cost F is not yet
+measured, so **no general recycling rate or break-even N\*** is claimed.
+
 ## Where this repo stands
 
 This repository began as *cognitive-engine*, an audit-first harness
@@ -67,9 +73,14 @@ work is the validation core, already real:
   (see `eval/NEGATIVE-RESULTS.md`);
 - the one mechanism that replicated across experiments: an
   independent verify-and-repair loop.
+- a working **code-asset pipeline**: `cr code-build` on three public repositories produced
+  33 candidates → 31 tested / 2 retired, pinning 371 tests in 7,377 lines at 0 token and
+  ~31 s (see [POC_RESULTS.md](POC_RESULTS.md)); `cr mcp` serves
+  `recycle_search / recycle_get / recycle_verify / recycle_stats` over stdio.
 
-What Compute Recycling adds on top: extraction from arbitrary repositories, the IAS
-asset standard, recycling-rate measurement, and cross-agent transfer.
+The 196 writing atoms remain schema-valid but are a **frozen legacy audit corpus**, not the
+active product line. What Compute Recycling adds on top of the audit core: verified code
+extraction, the IAS standard, A1/A2/C measurement, and MCP cross-agent inheritance.
 
 ## Principles
 
@@ -82,6 +93,7 @@ asset standard, recycling-rate measurement, and cross-agent transfer.
 
 ## Status
 
-Research stage. The validation core works and its negative results are
-published; extraction and recycling-rate measurement are being built.
-Claims in this repo are limited to what its experiments support.
+Early validation stage (0→1). The validation core, extraction sandbox, A1/A2/C meter and
+MCP server exist and their tests pass; a full multi-asset measurement and external user
+validation are still missing. Claims in this repo are limited to what its experiments
+support; see [ROADMAP.md](ROADMAP.md) for the 30/90-day gates.

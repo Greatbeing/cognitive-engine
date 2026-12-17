@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T13:09:33+0800",
+ "generated_at": "2026-12-17T15:10:56+0800",
  "stats": {
   "total": 33,
   "verified": 31,
@@ -8,27 +8,25 @@
    "verified": 31,
    "retired": 2
   },
-  "total_loc": 8054,
-  "verified_loc": 7355,
-  "total_tests": 370,
+  "total_loc": 8076,
+  "verified_loc": 7377,
+  "total_tests": 371,
+  "pins": 853,
   "repos": 3,
   "repos_with_verified": 3,
   "verify_tokens": 0,
-  "verify_seconds_total": 31.429,
-  "reuse_tokens": 0,
-  "pins_sample": 345,
-  "healed_max": 13,
-  "healed_asset": "geointel/urlnorm.py"
+  "verify_seconds_total": 30.872,
+  "reuse_tokens": 0
  },
  "assets": [
   {
-   "id": "ias:sha256:5a62f58b1f6d6202f74e5987a5e2d97e",
+   "id": "gh.greatbeing.modellens_repo.modellens_monitor",
    "title": "modellens-repo/modellens_monitor.py",
    "repo": "modellens-repo",
    "module": "modellens_monitor.py",
    "summary": "modellens_monitor.py — keep model status current with an active probe.",
-   "loc": 698,
-   "tests": 49,
+   "loc": 720,
+   "tests": 50,
    "invariants": [
     {
      "test": "test_latest_row_decides_state",
@@ -76,11 +74,12 @@
      ]
     }
    ],
-   "inv_count": 49,
+   "inv_count": 30,
    "license": "MIT",
-   "commit": "ea7a64b35c",
-   "duration": 1.017,
-   "ran_at": "2026-12-17T08:24:01+0800",
+   "license_ok": true,
+   "commit": "52aa445647",
+   "duration": 0.82,
+   "ran_at": "2026-12-17T14:45:32+0800",
    "lifecycle": "verified",
    "n_files": 3,
    "healed": [],
@@ -89,17 +88,17 @@
    "negative": "",
    "public": [
     "read_usage",
+    "is_synthetic_usage",
     "merge_passive",
     "derive_states",
     "is_structural_failure",
     "interval_for",
     "is_due",
-    "pick_due",
-    "build_status"
+    "pick_due"
    ]
   },
   {
-   "id": "ias:sha256:ce3b5fcb48217bccb94740224f97e32d",
+   "id": "gh.greatbeing.geointel.translate",
    "title": "geointel/translate.py",
    "repo": "geointel",
    "module": "translate.py",
@@ -159,9 +158,10 @@
    ],
    "inv_count": 30,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 2.034,
-   "ran_at": "2026-12-17T08:23:30+0800",
+   "duration": 1.693,
+   "ran_at": "2026-12-17T14:41:18+0800",
    "lifecycle": "verified",
    "n_files": 12,
    "healed": [
@@ -184,7 +184,7 @@
    ]
   },
   {
-   "id": "ias:sha256:f609b454a7564b64b1bee9cc7977dc9b",
+   "id": "gh.greatbeing.modellens_repo.integrations.newapi.modellens_newapi",
    "title": "modellens-repo/integrations/newapi/modellens_newapi.py",
    "repo": "modellens-repo",
    "module": "integrations/newapi/modellens_newapi.py",
@@ -244,9 +244,10 @@
    ],
    "inv_count": 25,
    "license": "MIT",
-   "commit": "ea7a64b35c",
-   "duration": 8.667,
-   "ran_at": "2026-12-17T08:24:00+0800",
+   "license_ok": true,
+   "commit": "52aa445647",
+   "duration": 9.052,
+   "ran_at": "2026-12-17T14:45:31+0800",
    "lifecycle": "verified",
    "n_files": 3,
    "healed": [],
@@ -265,7 +266,7 @@
    ]
   },
   {
-   "id": "ias:sha256:97802062ac1480fde5eb99c75d4f33e4",
+   "id": "gh.greatbeing.geointel.deliver",
    "title": "geointel/deliver.py",
    "repo": "geointel",
    "module": "deliver.py",
@@ -323,9 +324,10 @@
    ],
    "inv_count": 20,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.352,
-   "ran_at": "2026-12-17T08:52:23+0800",
+   "duration": 0.381,
+   "ran_at": "2026-12-17T14:41:23+0800",
    "lifecycle": "verified",
    "n_files": 4,
    "healed": [
@@ -341,7 +343,7 @@
    ]
   },
   {
-   "id": "ias:sha256:a4557c91c238b7f6ab97eae778feda12",
+   "id": "gh.greatbeing.geointel.memo",
    "title": "geointel/memo.py",
    "repo": "geointel",
    "module": "memo.py",
@@ -399,9 +401,10 @@
    ],
    "inv_count": 20,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.709,
-   "ran_at": "2026-12-17T08:23:26+0800",
+   "duration": 0.497,
+   "ran_at": "2026-12-17T14:41:16+0800",
    "lifecycle": "verified",
    "n_files": 4,
    "healed": [
@@ -418,7 +421,7 @@
    ]
   },
   {
-   "id": "ias:sha256:39533e965f1af7f94a7216c3e30fe073",
+   "id": "gh.greatbeing.geointel.trigger_lint",
    "title": "geointel/trigger_lint.py",
    "repo": "geointel",
    "module": "trigger_lint.py",
@@ -471,9 +474,10 @@
    ],
    "inv_count": 20,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.286,
-   "ran_at": "2026-12-17T08:27:24+0800",
+   "duration": 0.152,
+   "ran_at": "2026-12-17T14:41:16+0800",
    "lifecycle": "verified",
    "n_files": 2,
    "healed": [],
@@ -491,7 +495,7 @@
    ]
   },
   {
-   "id": "ias:sha256:94748ad20f091554ca08267ca98882a6",
+   "id": "gh.greatbeing.geointel.score",
    "title": "geointel/score.py",
    "repo": "geointel",
    "module": "score.py",
@@ -548,9 +552,10 @@
    ],
    "inv_count": 16,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.486,
-   "ran_at": "2026-12-17T08:23:46+0800",
+   "duration": 0.26,
+   "ran_at": "2026-12-17T14:41:28+0800",
    "lifecycle": "verified",
    "n_files": 4,
    "healed": [
@@ -571,7 +576,7 @@
    ]
   },
   {
-   "id": "ias:sha256:b89e0376d60a844ee8e19ee7f3c081ae",
+   "id": "gh.greatbeing.geointel.kb_enrich",
    "title": "geointel/kb_enrich.py",
    "repo": "geointel",
    "module": "kb_enrich.py",
@@ -632,9 +637,10 @@
    ],
    "inv_count": 14,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.501,
-   "ran_at": "2026-12-17T08:23:41+0800",
+   "duration": 0.522,
+   "ran_at": "2026-12-17T14:41:26+0800",
    "lifecycle": "verified",
    "n_files": 8,
    "healed": [
@@ -652,7 +658,7 @@
    ]
   },
   {
-   "id": "ias:sha256:cc046c216cb67004f4af00fa8fd90d62",
+   "id": "gh.greatbeing.geointel.kb_plain",
    "title": "geointel/kb_plain.py",
    "repo": "geointel",
    "module": "kb_plain.py",
@@ -713,9 +719,10 @@
    ],
    "inv_count": 14,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.504,
-   "ran_at": "2026-12-17T08:23:42+0800",
+   "duration": 0.453,
+   "ran_at": "2026-12-17T14:41:26+0800",
    "lifecycle": "verified",
    "n_files": 8,
    "healed": [
@@ -736,7 +743,7 @@
    ]
   },
   {
-   "id": "ias:sha256:1ea86a40086ea94a719e28751a71b206",
+   "id": "gh.greatbeing.geointel.collect",
    "title": "geointel/collect.py",
    "repo": "geointel",
    "module": "collect.py",
@@ -797,9 +804,10 @@
    ],
    "inv_count": 13,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.526,
-   "ran_at": "2026-12-17T08:23:43+0800",
+   "duration": 0.557,
+   "ran_at": "2026-12-17T14:41:27+0800",
    "lifecycle": "verified",
    "n_files": 7,
    "healed": [
@@ -820,7 +828,7 @@
    ]
   },
   {
-   "id": "ias:sha256:2bb53a50621f145632ff5136e5feac2b",
+   "id": "gh.greatbeing.geointel.jsonio",
    "title": "geointel/jsonio.py",
    "repo": "geointel",
    "module": "jsonio.py",
@@ -874,9 +882,10 @@
    ],
    "inv_count": 12,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.244,
-   "ran_at": "2026-12-17T08:23:37+0800",
+   "duration": 0.237,
+   "ran_at": "2026-12-17T14:41:27+0800",
    "lifecycle": "verified",
    "n_files": 3,
    "healed": [],
@@ -889,7 +898,7 @@
    ]
   },
   {
-   "id": "ias:sha256:42a8d5a0aa05e7312a82f33e52966be8",
+   "id": "gh.greatbeing.geointel.kb",
    "title": "geointel/kb.py",
    "repo": "geointel",
    "module": "kb.py",
@@ -947,9 +956,10 @@
    ],
    "inv_count": 12,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.32,
-   "ran_at": "2026-12-17T08:23:48+0800",
+   "duration": 0.332,
+   "ran_at": "2026-12-17T14:41:28+0800",
    "lifecycle": "verified",
    "n_files": 6,
    "healed": [],
@@ -968,7 +978,7 @@
    ]
   },
   {
-   "id": "ias:sha256:eede30f33dd04dffac254640a8f2fea0",
+   "id": "gh.greatbeing.geointel.log",
    "title": "geointel/log.py",
    "repo": "geointel",
    "module": "log.py",
@@ -1027,9 +1037,10 @@
    ],
    "inv_count": 11,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.52,
-   "ran_at": "2026-12-17T08:23:31+0800",
+   "duration": 0.462,
+   "ran_at": "2026-12-17T14:41:18+0800",
    "lifecycle": "verified",
    "n_files": 3,
    "healed": [
@@ -1050,7 +1061,7 @@
    ]
   },
   {
-   "id": "ias:sha256:59563bbf2a6a09af9afd39c8b222978b",
+   "id": "gh.greatbeing.geointel.csp",
    "title": "geointel/csp.py",
    "repo": "geointel",
    "module": "csp.py",
@@ -1107,9 +1118,10 @@
    ],
    "inv_count": 11,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 1.591,
-   "ran_at": "2026-12-17T08:23:32+0800",
+   "duration": 1.384,
+   "ran_at": "2026-12-17T14:41:20+0800",
    "lifecycle": "verified",
    "n_files": 10,
    "healed": [
@@ -1131,7 +1143,7 @@
    ]
   },
   {
-   "id": "ias:sha256:879f9de242f677957dd62962c31d16e7",
+   "id": "gh.greatbeing.geointel.urlnorm",
    "title": "geointel/urlnorm.py",
    "repo": "geointel",
    "module": "urlnorm.py",
@@ -1186,9 +1198,10 @@
    ],
    "inv_count": 11,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 3.53,
-   "ran_at": "2026-12-17T08:23:36+0800",
+   "duration": 2.788,
+   "ran_at": "2026-12-17T14:41:23+0800",
    "lifecycle": "verified",
    "n_files": 15,
    "healed": [
@@ -1214,7 +1227,7 @@
    ]
   },
   {
-   "id": "ias:sha256:c4ef757391ed21868692a4115f6c5094",
+   "id": "gh.greatbeing.geointel.backup",
    "title": "geointel/backup.py",
    "repo": "geointel",
    "module": "backup.py",
@@ -1270,9 +1283,10 @@
    ],
    "inv_count": 10,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.36,
-   "ran_at": "2026-12-17T08:23:37+0800",
+   "duration": 0.228,
+   "ran_at": "2026-12-17T14:41:28+0800",
    "lifecycle": "verified",
    "n_files": 3,
    "healed": [],
@@ -1290,7 +1304,7 @@
    ]
   },
   {
-   "id": "ias:sha256:945a2febf66647155229a284b61a0c1d",
+   "id": "gh.greatbeing.stockintel.llm.review_lean",
    "title": "stockintel/llm/review_lean.py",
    "repo": "stockintel",
    "module": "llm/review_lean.py",
@@ -1346,9 +1360,10 @@
    ],
    "inv_count": 9,
    "license": "MIT",
+   "license_ok": true,
    "commit": "4b7b4709fe",
-   "duration": 0.793,
-   "ran_at": "2026-12-17T08:24:02+0800",
+   "duration": 0.919,
+   "ran_at": "2026-12-17T14:45:19+0800",
    "lifecycle": "verified",
    "n_files": 3,
    "healed": [
@@ -1368,7 +1383,7 @@
    ]
   },
   {
-   "id": "ias:sha256:ba03dd5b32b46d6a9f8f7798547aef26",
+   "id": "gh.greatbeing.geointel.feeds",
    "title": "geointel/feeds.py",
    "repo": "geointel",
    "module": "feeds.py",
@@ -1425,9 +1440,10 @@
    ],
    "inv_count": 8,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.21,
-   "ran_at": "2026-12-17T08:23:27+0800",
+   "duration": 0.174,
+   "ran_at": "2026-12-17T14:41:23+0800",
    "lifecycle": "verified",
    "n_files": 2,
    "healed": [],
@@ -1441,7 +1457,7 @@
    ]
   },
   {
-   "id": "ias:sha256:2f5c0ec225adfcf2e5bd041d958a9669",
+   "id": "gh.greatbeing.geointel.kb_refs",
    "title": "geointel/kb_refs.py",
    "repo": "geointel",
    "module": "kb_refs.py",
@@ -1504,9 +1520,10 @@
    ],
    "inv_count": 7,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.3,
-   "ran_at": "2026-12-17T08:23:51+0800",
+   "duration": 0.324,
+   "ran_at": "2026-12-17T14:41:31+0800",
    "lifecycle": "verified",
    "n_files": 4,
    "healed": [],
@@ -1525,7 +1542,7 @@
    ]
   },
   {
-   "id": "ias:sha256:8132d547d8c3eab3764cfc0180a7223c",
+   "id": "gh.greatbeing.geointel.market_collect",
    "title": "geointel/market_collect.py",
    "repo": "geointel",
    "module": "market_collect.py",
@@ -1580,9 +1597,10 @@
    ],
    "inv_count": 7,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 2.16,
-   "ran_at": "2026-12-17T08:23:45+0800",
+   "duration": 4.513,
+   "ran_at": "2026-12-17T14:41:35+0800",
    "lifecycle": "verified",
    "n_files": 4,
    "healed": [],
@@ -1601,7 +1619,7 @@
    ]
   },
   {
-   "id": "ias:sha256:f606db2447defca1678042ce663bb182",
+   "id": "gh.greatbeing.modellens_repo.make_api",
    "title": "modellens-repo/make_api.py",
    "repo": "modellens-repo",
    "module": "make_api.py",
@@ -1661,9 +1679,10 @@
    ],
    "inv_count": 7,
    "license": "MIT",
-   "commit": "ea7a64b35c",
-   "duration": 0.234,
-   "ran_at": "2026-12-17T08:24:00+0800",
+   "license_ok": true,
+   "commit": "52aa445647",
+   "duration": 0.247,
+   "ran_at": "2026-12-17T14:45:32+0800",
    "lifecycle": "verified",
    "n_files": 2,
    "healed": [],
@@ -1678,7 +1697,7 @@
    ]
   },
   {
-   "id": "ias:sha256:46edf2ab8de6410ad5c6b220c5c0ecb9",
+   "id": "gh.greatbeing.geointel.search_index",
    "title": "geointel/search_index.py",
    "repo": "geointel",
    "module": "search_index.py",
@@ -1743,9 +1762,10 @@
    ],
    "inv_count": 6,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.698,
-   "ran_at": "2026-12-17T08:23:50+0800",
+   "duration": 0.657,
+   "ran_at": "2026-12-17T14:41:29+0800",
    "lifecycle": "verified",
    "n_files": 8,
    "healed": [
@@ -1766,7 +1786,7 @@
    ]
   },
   {
-   "id": "ias:sha256:867f2eedfb47491b89fc65436ee84f7c",
+   "id": "gh.greatbeing.geointel.site_shell",
    "title": "geointel/site_shell.py",
    "repo": "geointel",
    "module": "site_shell.py",
@@ -1831,9 +1851,10 @@
    ],
    "inv_count": 6,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.529,
-   "ran_at": "2026-12-17T08:23:50+0800",
+   "duration": 0.542,
+   "ran_at": "2026-12-17T14:41:30+0800",
    "lifecycle": "verified",
    "n_files": 11,
    "healed": [
@@ -1848,7 +1869,7 @@
    ]
   },
   {
-   "id": "ias:sha256:37c0f6a0b000bffb81f2777746436802",
+   "id": "gh.greatbeing.geointel.analysis_score",
    "title": "geointel/analysis_score.py",
    "repo": "geointel",
    "module": "analysis_score.py",
@@ -1896,9 +1917,10 @@
    ],
    "inv_count": 5,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.147,
-   "ran_at": "2026-12-17T11:04:38+0800",
+   "duration": 0.133,
+   "ran_at": "2026-12-17T15:02:05+0800",
    "lifecycle": "verified",
    "n_files": 2,
    "healed": [],
@@ -1910,7 +1932,7 @@
    ]
   },
   {
-   "id": "ias:sha256:62c77099d1c66e2ff845ad3a173102cd",
+   "id": "gh.greatbeing.geointel.forecast",
    "title": "geointel/forecast.py",
    "repo": "geointel",
    "module": "forecast.py",
@@ -1963,9 +1985,10 @@
    ],
    "inv_count": 5,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.229,
-   "ran_at": "2026-12-17T08:23:40+0800",
+   "duration": 0.159,
+   "ran_at": "2026-12-17T14:41:30+0800",
    "lifecycle": "verified",
    "n_files": 4,
    "healed": [],
@@ -1984,7 +2007,7 @@
    ]
   },
   {
-   "id": "ias:sha256:b7e14c429b57dea674c0de4b37702b88",
+   "id": "gh.greatbeing.geointel.ledger_view",
    "title": "geointel/ledger_view.py",
    "repo": "geointel",
    "module": "ledger_view.py",
@@ -2039,9 +2062,10 @@
    ],
    "inv_count": 5,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.329,
-   "ran_at": "2026-12-17T08:23:41+0800",
+   "duration": 0.244,
+   "ran_at": "2026-12-17T14:41:30+0800",
    "lifecycle": "verified",
    "n_files": 5,
    "healed": [],
@@ -2060,7 +2084,7 @@
    ]
   },
   {
-   "id": "ias:sha256:438068e8b55bf798fb0beea05948c946",
+   "id": "gh.greatbeing.geointel.store",
    "title": "geointel/store.py",
    "repo": "geointel",
    "module": "store.py",
@@ -2109,9 +2133,10 @@
    ],
    "inv_count": 5,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.335,
-   "ran_at": "2026-12-17T08:23:47+0800",
+   "duration": 0.239,
+   "ran_at": "2026-12-17T14:41:36+0800",
    "lifecycle": "verified",
    "n_files": 3,
    "healed": [],
@@ -2130,7 +2155,7 @@
    ]
   },
   {
-   "id": "ias:sha256:d7e923f34be59ad59d6a70f399a8725a",
+   "id": "gh.greatbeing.geointel.taxonomy",
    "title": "geointel/taxonomy.py",
    "repo": "geointel",
    "module": "taxonomy.py",
@@ -2181,9 +2206,10 @@
    ],
    "inv_count": 5,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.319,
-   "ran_at": "2026-12-17T08:23:28+0800",
+   "duration": 0.29,
+   "ran_at": "2026-12-17T14:41:24+0800",
    "lifecycle": "verified",
    "n_files": 3,
    "healed": [
@@ -2199,7 +2225,7 @@
    ]
   },
   {
-   "id": "ias:sha256:8b066e4b1fee278d06ad16f44e1eb080",
+   "id": "gh.greatbeing.geointel.llm",
    "title": "geointel/llm.py",
    "repo": "geointel",
    "module": "llm.py",
@@ -2224,9 +2250,10 @@
    ],
    "inv_count": 2,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.292,
-   "ran_at": "2026-12-17T08:23:48+0800",
+   "duration": 0.241,
+   "ran_at": "2026-12-17T14:41:36+0800",
    "lifecycle": "verified",
    "n_files": 4,
    "healed": [],
@@ -2245,7 +2272,7 @@
    ]
   },
   {
-   "id": "ias:sha256:e9671923820710c39cb608e32f3e936a",
+   "id": "gh.greatbeing.geointel.macro_collect",
    "title": "geointel/macro_collect.py",
    "repo": "geointel",
    "module": "macro_collect.py",
@@ -2274,9 +2301,10 @@
    ],
    "inv_count": 2,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.233,
-   "ran_at": "2026-12-17T08:23:49+0800",
+   "duration": 0.227,
+   "ran_at": "2026-12-17T14:41:36+0800",
    "lifecycle": "verified",
    "n_files": 4,
    "healed": [],
@@ -2295,7 +2323,7 @@
    ]
   },
   {
-   "id": "ias:sha256:9726bd85b2e1476c0c47e7c12f2de39c",
+   "id": "gh.greatbeing.geointel.pillars_view",
    "title": "geointel/pillars_view.py",
    "repo": "geointel",
    "module": "pillars_view.py",
@@ -2323,9 +2351,10 @@
    ],
    "inv_count": 2,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 0.318,
-   "ran_at": "2026-12-17T08:23:46+0800",
+   "duration": 0.278,
+   "ran_at": "2026-12-17T14:41:36+0800",
    "lifecycle": "verified",
    "n_files": 8,
    "healed": [],
@@ -2341,7 +2370,7 @@
    ]
   },
   {
-   "id": "ias:sha256:2862b5b3a2da3317d19b2c466938499d",
+   "id": "gh.greatbeing.stockintel.report.build_report",
    "title": "stockintel/report/build_report.py",
    "repo": "stockintel",
    "module": "report/build_report.py",
@@ -2399,9 +2428,10 @@
    ],
    "inv_count": 13,
    "license": "MIT",
+   "license_ok": true,
    "commit": "4b7b4709fe",
-   "duration": 0.575,
-   "ran_at": "2026-12-17T08:24:03+0800",
+   "duration": 0.839,
+   "ran_at": "2026-12-17T14:45:20+0800",
    "lifecycle": "retired",
    "n_files": 4,
    "healed": [
@@ -2423,7 +2453,7 @@
    ]
   },
   {
-   "id": "ias:sha256:847d49c9dc35a268c273ae33f019a343",
+   "id": "gh.greatbeing.geointel.frameworks",
    "title": "geointel/frameworks.py",
    "repo": "geointel",
    "module": "frameworks.py",
@@ -2464,9 +2494,10 @@
    ],
    "inv_count": 4,
    "license": "MIT",
+   "license_ok": true,
    "commit": "6876270355",
-   "duration": 1.23,
-   "ran_at": "2026-12-17T08:23:40+0800",
+   "duration": 1.028,
+   "ran_at": "2026-12-17T14:41:25+0800",
    "lifecycle": "retired",
    "n_files": 6,
    "healed": [
@@ -2571,26 +2602,8 @@
   ]
  },
  "scan": {
-  "workspace": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace",
-  "n_repos": 14,
-  "repos": [
-   "_ecofin",
-   "AI-Knowledge-Bank",
-   "awesome-pr",
-   "cognitive-engine",
-   "compute-recycling-review",
-   "font-aesthetics-review",
-   "geointel",
-   "modellens-repo",
-   "prompts-2023",
-   "stockintel",
-   "we-push2",
-   "we-site",
-   "wechat-layout",
-   "writing-engines"
-  ],
+  "n_repos": 3,
   "n_candidates": 33,
-  "scanned_at": "2026-12-17T08:23:25+0800",
-  "repo_errors": []
+  "source": "cr code-build"
  }
 }
