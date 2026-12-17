@@ -81,7 +81,7 @@ assets/        writing-engines.json (192, source-versioned), general.json (4)
 eval/          experiment records EXP-001..004, NEGATIVE-RESULTS, trap tasks
 experiments/   drift.py; archive/ one-off scripts
 docs/          IAS.md, RECYCLING-RATE.md, archive/ (cognitive-engine era)
-tests/         18 unit tests
+tests/         22 unit tests
 ```
 
 ## Docs

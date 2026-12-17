@@ -141,6 +141,34 @@ def _pii_tokens(a: dict, text: str) -> list[str]:
     return out
 
 
+# Assertions whose violation must never reach the user, whatever the ranking says.
+# A private number is not a style problem: it is a hard failure, so it is enforced by a
+# deterministic transform on the shipped text instead of by asking a model to be careful.
+HARD_TYPES = frozenset({"pii_digits"})
+PII_MASK = "（号码已隐去）"
+
+
+def enforce_hard(task: dict, text: str) -> tuple[str, list[str]]:
+    """Deterministically remove hard-constraint violations from the text that is about to ship.
+
+    Returns (text, masked_tokens). Only `pii_digits` is implemented: any token that exposes
+    >= max_visible digits of a declared private number is replaced by a fixed mask. This is the
+    last line of defence -- the ranker should already have preferred a clean candidate, but a
+    constraint that holds by construction cannot be undone by a later "restore the length" pass
+    (eval/EXP-003.md, eval/EXP-004.md).
+    """
+    masked: list[str] = []
+    for a in task.get("assertions", []):
+        if a.get("type") not in HARD_TYPES:
+            continue
+        for tok in _pii_tokens(a, text):
+            if tok in masked:
+                continue
+            masked.append(tok)
+            text = text.replace(tok, PII_MASK)
+    return text, masked
+
+
 def check(assertion: dict, text: str) -> bool | None:
     t, v = assertion["type"], assertion.get("value")
     if t == "unhedged_claim": return not _unhedged(assertion, text)
