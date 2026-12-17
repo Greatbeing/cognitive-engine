@@ -1,0 +1,2596 @@
+{
+ "generated_at": "2026-12-17T13:09:33+0800",
+ "stats": {
+  "total": 33,
+  "verified": 31,
+  "retired": 2,
+  "by_lifecycle": {
+   "verified": 31,
+   "retired": 2
+  },
+  "total_loc": 8054,
+  "verified_loc": 7355,
+  "total_tests": 370,
+  "repos": 3,
+  "repos_with_verified": 3,
+  "verify_tokens": 0,
+  "verify_seconds_total": 31.429,
+  "reuse_tokens": 0,
+  "pins_sample": 345,
+  "healed_max": 13,
+  "healed_asset": "geointel/urlnorm.py"
+ },
+ "assets": [
+  {
+   "id": "ias:sha256:5a62f58b1f6d6202f74e5987a5e2d97e",
+   "title": "modellens-repo/modellens_monitor.py",
+   "repo": "modellens-repo",
+   "module": "modellens_monitor.py",
+   "summary": "modellens_monitor.py — keep model status current with an active probe.",
+   "loc": 698,
+   "tests": 49,
+   "invariants": [
+    {
+     "test": "test_latest_row_decides_state",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(st['a']['state'], MON.STATE_DOWN)",
+      "self.assertIn('429', st['a']['fail'])",
+      "self.assertEqual(st['a']['last_ok_at'], '2026-12-16T00:00:00Z')"
+     ]
+    },
+    {
+     "test": "test_out_of_order_rows_do_not_override_newer_state",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(st['a']['state'], MON.STATE_DOWN)"
+     ]
+    },
+    {
+     "test": "test_other_endpoints_and_bad_rows_are_ignored",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(set(st), {'a'})"
+     ]
+    },
+    {
+     "test": "test_model_with_no_rows_is_absent",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(MON.derive_states([], 'gw'), {})"
+     ]
+    },
+    {
+     "test": "test_unknown_is_always_due",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(MON.is_due(MON.STATE_UNKNOWN, None, self.NOW, 3600, 21600))"
+     ]
+    },
+    {
+     "test": "test_alive_uses_alive_interval",
+     "doc": "",
+     "pins": [
+      "self.assertFalse(MON.is_due(MON.STATE_ALIVE, self.NOW - 100, self.NOW, 3600, 21600))",
+      "self.assertTrue(MON.is_due(MON.STATE_ALIVE, self.NOW - 3600, self.NOW, 3600, 21600))"
+     ]
+    }
+   ],
+   "inv_count": 49,
+   "license": "MIT",
+   "commit": "ea7a64b35c",
+   "duration": 1.017,
+   "ran_at": "2026-12-17T08:24:01+0800",
+   "lifecycle": "verified",
+   "n_files": 3,
+   "healed": [],
+   "test_rel": "tests/test_monitor.py",
+   "path": "modellens_monitor.py",
+   "negative": "",
+   "public": [
+    "read_usage",
+    "merge_passive",
+    "derive_states",
+    "is_structural_failure",
+    "interval_for",
+    "is_due",
+    "pick_due",
+    "build_status"
+   ]
+  },
+  {
+   "id": "ias:sha256:ce3b5fcb48217bccb94740224f97e32d",
+   "title": "geointel/translate.py",
+   "repo": "geointel",
+   "module": "translate.py",
+   "summary": "translate.py — 宏观研究板块英文标题的显示层翻译。",
+   "loc": 232,
+   "tests": 30,
+   "invariants": [
+    {
+     "test": "test_translates_and_caches",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(got, dict(zip(TITLES, ZH)))",
+      "self.assertEqual(len(stub.calls), 1)",
+      "self.assertEqual(translate.load_cache(cache), dict(zip(TITLES, ZH)))"
+     ]
+    },
+    {
+     "test": "test_llm_failure_degrades_to_english",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(got, {})",
+      "self.assertFalse(os.path.exists(cache))"
+     ]
+    },
+    {
+     "test": "test_count_mismatch_not_cached",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(got, {})",
+      "self.assertFalse(os.path.exists(cache))"
+     ]
+    },
+    {
+     "test": "test_chinese_titles_skipped",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(got, {})",
+      "self.assertEqual(stub.calls, [])"
+     ]
+    },
+    {
+     "test": "test_model_junk_around_json_still_parsed",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(got, dict(zip(TITLES, ZH)))"
+     ]
+    },
+    {
+     "test": "test_translated_title_shown_with_original_in_hover",
+     "doc": "",
+     "pins": [
+      "self.assertIn(ZH[0], out)",
+      "self.assertIn('title=\"%s\"' % TITLES[0].replace(\"'\", '&#x27;'), out)",
+      "self.assertNotIn('lang=\"en\"', out)"
+     ]
+    }
+   ],
+   "inv_count": 30,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 2.034,
+   "ran_at": "2026-12-17T08:23:30+0800",
+   "lifecycle": "verified",
+   "n_files": 12,
+   "healed": [
+    "render.py",
+    "site_style.py",
+    "md.py",
+    "site_paths.py",
+    "site_shell.py",
+    "csp.py"
+   ],
+   "test_rel": "tests/test_translate.py",
+   "path": "translate.py",
+   "negative": "",
+   "public": [
+    "tokens_of",
+    "verify_translation",
+    "load_cache",
+    "save_cache",
+    "translate_titles"
+   ]
+  },
+  {
+   "id": "ias:sha256:f609b454a7564b64b1bee9cc7977dc9b",
+   "title": "modellens-repo/integrations/newapi/modellens_newapi.py",
+   "repo": "modellens-repo",
+   "module": "integrations/newapi/modellens_newapi.py",
+   "summary": "modellens-newapi — model-level health audit for a New API gateway.",
+   "loc": 513,
+   "tests": 25,
+   "invariants": [
+    {
+     "test": "test_list_channels_paginates_through_all_pages",
+     "doc": "",
+     "pins": [
+      "self.assertEqual([c['id'] for c in got], [1, 2, 3])"
+     ]
+    },
+    {
+     "test": "test_test_channel_model_success_and_failure",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(ok['ok'])",
+      "self.assertEqual(ok['time'], 0.1)",
+      "self.assertFalse(bad['ok'])"
+     ]
+    },
+    {
+     "test": "test_wrong_token_raises",
+     "doc": "",
+     "pins": [
+      "self.assertRaises(NA.NewAPIError)"
+     ]
+    },
+    {
+     "test": "test_channel_models_splits_comma_string",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(NA.channel_models({'models': 'a, b,,c '}), ['a', 'b', 'c'])",
+      "self.assertEqual(NA.channel_models({'models': ['x', ' y ']}), ['x', 'y'])"
+     ]
+    },
+    {
+     "test": "test_channel_enabled",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(NA.channel_enabled({'status': 1}))",
+      "self.assertFalse(NA.channel_enabled({'status': 2}))",
+      "self.assertFalse(NA.channel_enabled({'status': 3}))"
+     ]
+    },
+    {
+     "test": "test_classify_failure_buckets",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(NA.classify_failure('HTTP 429 rate limit'), 'HTTP 429')",
+      "self.assertEqual(NA.classify_failure('request timed out'), 'timeout')",
+      "self.assertEqual(NA.classify_failure('model not found 404'), 'HTTP 404')"
+     ]
+    }
+   ],
+   "inv_count": 25,
+   "license": "MIT",
+   "commit": "ea7a64b35c",
+   "duration": 8.667,
+   "ran_at": "2026-12-17T08:24:00+0800",
+   "lifecycle": "verified",
+   "n_files": 3,
+   "healed": [],
+   "test_rel": "tests/test_newapi.py",
+   "path": "integrations/newapi/modellens_newapi.py",
+   "negative": "",
+   "public": [
+    "NewAPIError",
+    "NewAPIClient",
+    "channel_models",
+    "channel_enabled",
+    "classify_failure",
+    "probe_pairs",
+    "build_audit",
+    "prune_candidates"
+   ]
+  },
+  {
+   "id": "ias:sha256:97802062ac1480fde5eb99c75d4f33e4",
+   "title": "geointel/deliver.py",
+   "repo": "geointel",
+   "module": "deliver.py",
+   "summary": "deliver.py — 把最新的 geointel 决策 memo 变成一条可直接发聊天的消息。",
+   "loc": 45,
+   "tests": 20,
+   "invariants": [
+    {
+     "test": "test_load_memo_from_md_json_block",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(m['memo_date'], '2026-11-21')",
+      "self.assertEqual(m['frontmatter']['question'], GOOD_JSON['question'])",
+      "self.assertEqual(len(m['data']['scenarios']), 3)"
+     ]
+    },
+    {
+     "test": "test_sidecar_json_preferred",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(m['data']['confidence'], 'high')"
+     ]
+    },
+    {
+     "test": "test_latest_memo_picks_newest_date",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(latest.endswith('2026-11-21-chips-export-control.md'))"
+     ]
+    },
+    {
+     "test": "test_latest_memo_empty_dir",
+     "doc": "",
+     "pins": [
+      "self.assertIsNone(memo.latest_memo(d))"
+     ]
+    },
+    {
+     "test": "test_format_contains_key_parts",
+     "doc": "",
+     "pins": [
+      "self.assertIn('未来 90 天半导体出口管制升级', out)",
+      "self.assertIn('## 1. 问题与边界', out)",
+      "self.assertIn('## 6. 建议与触发条件', out)"
+     ]
+    },
+    {
+     "test": "test_fresh_memo_printed",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(rc, 0)",
+      "self.assertIn('选项 2', buf.getvalue())"
+     ]
+    }
+   ],
+   "inv_count": 20,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.352,
+   "ran_at": "2026-12-17T08:52:23+0800",
+   "lifecycle": "verified",
+   "n_files": 4,
+   "healed": [
+    "score.py"
+   ],
+   "test_rel": "tests/test_delivery_scoring.py",
+   "path": "deliver.py",
+   "negative": "",
+   "public": [
+    "today_cst",
+    "format_memo",
+    "main"
+   ]
+  },
+  {
+   "id": "ias:sha256:a4557c91c238b7f6ab97eae778feda12",
+   "title": "geointel/memo.py",
+   "repo": "geointel",
+   "module": "memo.py",
+   "summary": "memo.py — 解析 geointel 决策 memo（.md + 同名 .json），供 deliver.py / score.py 共用。",
+   "loc": 71,
+   "tests": 20,
+   "invariants": [
+    {
+     "test": "test_load_memo_from_md_json_block",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(m['memo_date'], '2026-11-21')",
+      "self.assertEqual(m['frontmatter']['question'], GOOD_JSON['question'])",
+      "self.assertEqual(len(m['data']['scenarios']), 3)"
+     ]
+    },
+    {
+     "test": "test_sidecar_json_preferred",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(m['data']['confidence'], 'high')"
+     ]
+    },
+    {
+     "test": "test_latest_memo_picks_newest_date",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(latest.endswith('2026-11-21-chips-export-control.md'))"
+     ]
+    },
+    {
+     "test": "test_latest_memo_empty_dir",
+     "doc": "",
+     "pins": [
+      "self.assertIsNone(memo.latest_memo(d))"
+     ]
+    },
+    {
+     "test": "test_format_contains_key_parts",
+     "doc": "",
+     "pins": [
+      "self.assertIn('未来 90 天半导体出口管制升级', out)",
+      "self.assertIn('## 1. 问题与边界', out)",
+      "self.assertIn('## 6. 建议与触发条件', out)"
+     ]
+    },
+    {
+     "test": "test_fresh_memo_printed",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(rc, 0)",
+      "self.assertIn('选项 2', buf.getvalue())"
+     ]
+    }
+   ],
+   "inv_count": 20,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.709,
+   "ran_at": "2026-12-17T08:23:26+0800",
+   "lifecycle": "verified",
+   "n_files": 4,
+   "healed": [
+    "deliver.py",
+    "score.py"
+   ],
+   "test_rel": "tests/test_delivery_scoring.py",
+   "path": "memo.py",
+   "negative": "",
+   "public": [
+    "memo_date_from_name",
+    "load_memo",
+    "latest_memo"
+   ]
+  },
+  {
+   "id": "ias:sha256:39533e965f1af7f94a7216c3e30fe073",
+   "title": "geointel/trigger_lint.py",
+   "repo": "geointel",
+   "module": "trigger_lint.py",
+   "summary": "trigger_lint.py — 触发器写法体检（实现取自 PR #68 analysis/trigger_lint.py）。",
+   "loc": 195,
+   "tests": 20,
+   "invariants": [
+    {
+     "test": "test_detects_numeric_judgement",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(tl.numeric_judgement(desc), desc)"
+     ]
+    },
+    {
+     "test": "test_counting_wording_is_not_numeric",
+     "doc": "",
+     "pins": [
+      "self.assertFalse(tl.numeric_judgement(desc), desc)"
+     ]
+    },
+    {
+     "test": "test_plain_text_is_not_numeric",
+     "doc": "",
+     "pins": [
+      "self.assertFalse(tl.numeric_judgement('稀土出口管制升级'))"
+     ]
+    },
+    {
+     "test": "test_numeric_description_becomes_value",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(tl.suggest_kind('UST 10Y 升破 5.25%', True), 'value')"
+     ]
+    },
+    {
+     "test": "test_count_with_keywords",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(tl.suggest_kind('稀土出口管制升级', True), 'count')"
+     ]
+    },
+    {
+     "test": "test_no_keywords_becomes_value",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(tl.suggest_kind('稀土出口管制升级', False), 'value')"
+     ]
+    }
+   ],
+   "inv_count": 20,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.286,
+   "ran_at": "2026-12-17T08:27:24+0800",
+   "lifecycle": "verified",
+   "n_files": 2,
+   "healed": [],
+   "test_rel": "tests/test_trigger_lint.py",
+   "path": "trigger_lint.py",
+   "negative": "",
+   "public": [
+    "Finding",
+    "LintReport",
+    "numeric_judgement",
+    "suggest_kind",
+    "lint_trigger",
+    "lint_triggers",
+    "scan_dir"
+   ]
+  },
+  {
+   "id": "ias:sha256:94748ad20f091554ca08267ca98882a6",
+   "title": "geointel/score.py",
+   "repo": "geointel",
+   "module": "score.py",
+   "summary": "score.py — 给 geointel 决策 memo 打分（确定性检查，不调 LLM）。",
+   "loc": 523,
+   "tests": 16,
+   "invariants": [
+    {
+     "test": "test_perfect_prediction_is_100",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(brier, 0.0)",
+      "self.assertEqual(calib, 100.0)"
+     ]
+    },
+    {
+     "test": "test_completely_wrong_binary_is_zero_not_fifty",
+     "doc": "",
+     "pins": [
+      "self.assertAlmostEqual(brier, 1.0)",
+      "self.assertEqual(calib, 0.0, '完全押错必须是 0 分，不能是 50')"
+     ]
+    },
+    {
+     "test": "test_uniform_forecast_never_looks_good",
+     "doc": "",
+     "pins": [
+      "self.assertAlmostEqual(brier, 0.16)",
+      "self.assertAlmostEqual(calib, 84.0)",
+      "self.assertLess(calib, 90.0, '无信息的均匀分布不该拿到 90 分以上')"
+     ]
+    },
+    {
+     "test": "test_calibration_decreases_as_brier_grows",
+     "doc": "",
+     "pins": [
+      "self.assertLess(c, prev, 'brier=%.1f 时校准度没有下降' % b)"
+     ]
+    },
+    {
+     "test": "test_none_brier_yields_none_calibration",
+     "doc": "",
+     "pins": [
+      "self.assertIsNone(score.calibration_from_brier(None))"
+     ]
+    },
+    {
+     "test": "test_calibration_never_negative",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(score.calibration_from_brier(1.4), 0.0)"
+     ]
+    }
+   ],
+   "inv_count": 16,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.486,
+   "ran_at": "2026-12-17T08:23:46+0800",
+   "lifecycle": "verified",
+   "n_files": 4,
+   "healed": [
+    "review.py"
+   ],
+   "test_rel": "tests/test_brier_range.py",
+   "path": "score.py",
+   "negative": "",
+   "public": [
+    "structural_score",
+    "check_grounding",
+    "calibration_from_brier",
+    "uniform_brier",
+    "brier_skill_score",
+    "brier_score",
+    "record_structural",
+    "backfill_scenarios"
+   ]
+  },
+  {
+   "id": "ias:sha256:b89e0376d60a844ee8e19ee7f3c081ae",
+   "title": "geointel/kb_enrich.py",
+   "repo": "geointel",
+   "module": "kb_enrich.py",
+   "summary": "给参考术语补「常见误区」和「公式」。只填空字段，不覆盖已有内容。",
+   "loc": 107,
+   "tests": 14,
+   "invariants": [
+    {
+     "test": "test_check_accepts_string_field",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(kb_enrich._check({'caveat': '误区'}), (True, ''))",
+      "self.assertEqual(kb_enrich._check({'formula': ''}), (True, ''))"
+     ]
+    },
+    {
+     "test": "test_check_rejects_non_object_and_non_string",
+     "doc": "",
+     "pins": [
+      "self.assertFalse(ok)",
+      "self.assertIn('JSON 对象', reason)",
+      "self.assertFalse(ok)"
+     ]
+    },
+    {
+     "test": "test_normalize_strips_and_blanks_missing",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(out, {'caveat': '别混淆', 'formula': ''})"
+     ]
+    },
+    {
+     "test": "test_writes_only_requested_fields",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(self._draft(fake, need_cav=True, need_f=False), 1)",
+      "self.assertEqual(rec['caveat'], '别把 gamma 当 delta')",
+      "self.assertEqual(rec['formula'], '')"
+     ]
+    },
+    {
+     "test": "test_failure_skips_item_without_aborting",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(content, '')",
+      "self.assertEqual(self._draft(fake), 0)"
+     ]
+    },
+    {
+     "test": "test_passes_kind_and_check",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(seen['kind'], 'kb.enrich')",
+      "self.assertIs(seen['check'], kb_enrich._check)",
+      "self.assertEqual(seen['repair_attempts'], 1)"
+     ]
+    }
+   ],
+   "inv_count": 14,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.501,
+   "ran_at": "2026-12-17T08:23:41+0800",
+   "lifecycle": "verified",
+   "n_files": 8,
+   "healed": [
+    "kb_plain.py"
+   ],
+   "test_rel": "tests/test_kb_structured.py",
+   "path": "kb_enrich.py",
+   "negative": "",
+   "public": [
+    "prompt_for",
+    "targets",
+    "draft",
+    "apply",
+    "main"
+   ]
+  },
+  {
+   "id": "ias:sha256:cc046c216cb67004f4af00fa8fd90d62",
+   "title": "geointel/kb_plain.py",
+   "repo": "geointel",
+   "module": "kb_plain.py",
+   "summary": "给术语写「大白话」解释（ljg-plain 红线）。单独存表，重新导入术语不会冲掉。",
+   "loc": 221,
+   "tests": 14,
+   "invariants": [
+    {
+     "test": "test_check_accepts_string_field",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(kb_enrich._check({'caveat': '误区'}), (True, ''))",
+      "self.assertEqual(kb_enrich._check({'formula': ''}), (True, ''))"
+     ]
+    },
+    {
+     "test": "test_check_rejects_non_object_and_non_string",
+     "doc": "",
+     "pins": [
+      "self.assertFalse(ok)",
+      "self.assertIn('JSON 对象', reason)",
+      "self.assertFalse(ok)"
+     ]
+    },
+    {
+     "test": "test_normalize_strips_and_blanks_missing",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(out, {'caveat': '别混淆', 'formula': ''})"
+     ]
+    },
+    {
+     "test": "test_writes_only_requested_fields",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(self._draft(fake, need_cav=True, need_f=False), 1)",
+      "self.assertEqual(rec['caveat'], '别把 gamma 当 delta')",
+      "self.assertEqual(rec['formula'], '')"
+     ]
+    },
+    {
+     "test": "test_failure_skips_item_without_aborting",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(content, '')",
+      "self.assertEqual(self._draft(fake), 0)"
+     ]
+    },
+    {
+     "test": "test_passes_kind_and_check",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(seen['kind'], 'kb.enrich')",
+      "self.assertIs(seen['check'], kb_enrich._check)",
+      "self.assertEqual(seen['repair_attempts'], 1)"
+     ]
+    }
+   ],
+   "inv_count": 14,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.504,
+   "ran_at": "2026-12-17T08:23:42+0800",
+   "lifecycle": "verified",
+   "n_files": 8,
+   "healed": [
+    "kb_enrich.py"
+   ],
+   "test_rel": "tests/test_kb_structured.py",
+   "path": "kb_plain.py",
+   "negative": "",
+   "public": [
+    "ensure",
+    "load",
+    "facts",
+    "prompt_for",
+    "verify_prompt",
+    "ask_verdict",
+    "check",
+    "write_one"
+   ]
+  },
+  {
+   "id": "ias:sha256:1ea86a40086ea94a719e28751a71b206",
+   "title": "geointel/collect.py",
+   "repo": "geointel",
+   "module": "collect.py",
+   "summary": "collect.py — 并发抓取 RSS/Atom/RDF，解析、去重、入库。",
+   "loc": 200,
+   "tests": 13,
+   "invariants": [
+    {
+     "test": "test_enabled_when_base_and_model_set",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(cfg, {'base_url': 'https://api.example.com/v1', 'model': 'deepseek-chat', 'api_key': 'sk-test'})"
+     ]
+    },
+    {
+     "test": "test_key_optional",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(cfg['api_key'], '')"
+     ]
+    },
+    {
+     "test": "test_disabled_without_base_or_model",
+     "doc": "",
+     "pins": [
+      "self.assertIsNone(llm.fallback_config())",
+      "self.assertIsNone(llm.fallback_config())",
+      "self.assertIsNone(llm.fallback_config())"
+     ]
+    },
+    {
+     "test": "test_local_success_no_fallback",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(out, 'local answer')",
+      "self.assertEqual(calls, [('local', None)])",
+      "self.assertFalse(fb.called)"
+     ]
+    },
+    {
+     "test": "test_local_failure_falls_back",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(out, 'fallback answer')",
+      "self.assertEqual(sent['base_url'], 'https://api.example.com/v1')",
+      "self.assertEqual(sent['model'], 'deepseek-chat')"
+     ]
+    },
+    {
+     "test": "test_no_fallback_config_raises_local_error",
+     "doc": "",
+     "pins": [
+      "self.assertIn('all models failed', str(ctx.exception))",
+      "self.assertNotIn('fallback', str(ctx.exception))",
+      "self.assertRaises(RuntimeError)"
+     ]
+    }
+   ],
+   "inv_count": 13,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.526,
+   "ran_at": "2026-12-17T08:23:43+0800",
+   "lifecycle": "verified",
+   "n_files": 7,
+   "healed": [
+    "llm.py"
+   ],
+   "test_rel": "tests/test_robustness.py",
+   "path": "collect.py",
+   "negative": "",
+   "public": [
+    "clean",
+    "local",
+    "parse_date",
+    "canonical",
+    "sanitize",
+    "parse_feed",
+    "fetch",
+    "main"
+   ]
+  },
+  {
+   "id": "ias:sha256:2bb53a50621f145632ff5136e5feac2b",
+   "title": "geointel/jsonio.py",
+   "repo": "geointel",
+   "module": "jsonio.py",
+   "summary": "jsonio.py — 原子写 JSON。",
+   "loc": 50,
+   "tests": 12,
+   "invariants": [
+    {
+     "test": "test_roundtrip",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(json.loads(self._read()), data)"
+     ]
+    },
+    {
+     "test": "test_creates_parent_dirs",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(json.loads(self._read(nested)), {'ok': True})"
+     ]
+    },
+    {
+     "test": "test_indent_matches_json_dump",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(self._read(), json.dumps(data, ensure_ascii=False, indent=2))"
+     ]
+    },
+    {
+     "test": "test_compact_separators",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(self._read(), '{\"a\":1,\"b\":2}')"
+     ]
+    },
+    {
+     "test": "test_sort_keys_and_indent_zero",
+     "doc": "",
+     "pins": [
+      "self.assertLess(text.index('\"a\"'), text.index('\"b\"'))"
+     ]
+    },
+    {
+     "test": "test_newline_flag",
+     "doc": "",
+     "pins": [
+      "self.assertFalse(self._read().endswith('\\n'))",
+      "self.assertTrue(self._read().endswith('\\n'))"
+     ]
+    }
+   ],
+   "inv_count": 12,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.244,
+   "ran_at": "2026-12-17T08:23:37+0800",
+   "lifecycle": "verified",
+   "n_files": 3,
+   "healed": [],
+   "test_rel": "tests/test_jsonio.py",
+   "path": "jsonio.py",
+   "negative": "",
+   "public": [
+    "dump_json",
+    "load_json"
+   ]
+  },
+  {
+   "id": "ias:sha256:42a8d5a0aa05e7312a82f33e52966be8",
+   "title": "geointel/kb.py",
+   "repo": "geointel",
+   "module": "kb.py",
+   "summary": "kb.py — 知识库：机构 / 指标 / 术语三类词条，云端每日自动维护。",
+   "loc": 483,
+   "tests": 12,
+   "invariants": [
+    {
+     "test": "test_number_must_be_in_source",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(ok)",
+      "self.assertFalse(ok)",
+      "self.assertIn('150', why)"
+     ]
+    },
+    {
+     "test": "test_memo_is_not_a_fact_source",
+     "doc": "",
+     "pins": [
+      "self.assertFalse(ok)",
+      "self.assertEqual(why, 'non-primary source')"
+     ]
+    },
+    {
+     "test": "test_title_forced_chinese_and_org_fields_dropped",
+     "doc": "",
+     "pins": [
+      "self.assertEqual((e['title'], e['aliases'], e['fields']), ('世界银行', ['World Bank'], {}))"
+     ]
+    },
+    {
+     "test": "test_bare_item_id_accepted",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(kb.verify_fact(f, SRC)[0])",
+      "self.assertEqual(f['src'], ['item:a1'])"
+     ]
+    },
+    {
+     "test": "test_unknown_or_missing_source_rejected",
+     "doc": "",
+     "pins": [
+      "self.assertFalse(kb.verify_fact({'text': 'x', 'src': []}, SRC)[0])",
+      "self.assertFalse(kb.verify_fact({'text': 'x', 'src': ['item:zz']}, SRC)[0])"
+     ]
+    },
+    {
+     "test": "test_number_only_in_other_source_rejected",
+     "doc": "",
+     "pins": [
+      "self.assertFalse(ok)"
+     ]
+    }
+   ],
+   "inv_count": 12,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.32,
+   "ran_at": "2026-12-17T08:23:48+0800",
+   "lifecycle": "verified",
+   "n_files": 6,
+   "healed": [],
+   "test_rel": "tests/test_kb.py",
+   "path": "kb.py",
+   "negative": "",
+   "public": [
+    "connect",
+    "slugify",
+    "numbers_in",
+    "verify_fact",
+    "verify_entry",
+    "all_entries",
+    "merge",
+    "save"
+   ]
+  },
+  {
+   "id": "ias:sha256:eede30f33dd04dffac254640a8f2fea0",
+   "title": "geointel/log.py",
+   "repo": "geointel",
+   "module": "log.py",
+   "summary": "log.py — 零依赖结构化日志。",
+   "loc": 75,
+   "tests": 12,
+   "invariants": [
+    {
+     "test": "test_plain_line_has_level_run_and_fields",
+     "doc": "",
+     "pins": [
+      "self.assertIn('INFO', out)",
+      "self.assertIn('run=abc12345', out)",
+      "self.assertIn('collect.done', out)"
+     ]
+    },
+    {
+     "test": "test_json_mode_is_parseable",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(payload['level'], 'warn')",
+      "self.assertEqual(payload['run'], 'abc12345')",
+      "self.assertEqual(payload['msg'], 'llm.model_failed')"
+     ]
+    },
+    {
+     "test": "test_level_filter_drops_lower_levels",
+     "doc": "",
+     "pins": [
+      "self.assertNotIn('nope', out)",
+      "self.assertIn('yes', out)"
+     ]
+    },
+    {
+     "test": "test_run_id_is_stable_within_process",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(first, second)",
+      "self.assertEqual(len(first), 8)"
+     ]
+    },
+    {
+     "test": "test_off_level_silences_everything",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(out, '')"
+     ]
+    },
+    {
+     "test": "test_value_with_space_is_quoted",
+     "doc": "",
+     "pins": [
+      "self.assertIn('reason=\"a b\"', out)"
+     ]
+    }
+   ],
+   "inv_count": 11,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.52,
+   "ran_at": "2026-12-17T08:23:31+0800",
+   "lifecycle": "verified",
+   "n_files": 3,
+   "healed": [
+    "llm.py"
+   ],
+   "test_rel": "tests/test_observability.py",
+   "path": "log.py",
+   "negative": "",
+   "public": [
+    "run_id",
+    "set_run_id",
+    "reset",
+    "emit",
+    "debug",
+    "info",
+    "warn",
+    "error"
+   ]
+  },
+  {
+   "id": "ias:sha256:59563bbf2a6a09af9afd39c8b222978b",
+   "title": "geointel/csp.py",
+   "repo": "geointel",
+   "module": "csp.py",
+   "summary": "csp.py — 按页面**实际内容**生成 Content-Security-Policy。",
+   "loc": 56,
+   "tests": 11,
+   "invariants": [
+    {
+     "test": "test_script_free_page_is_strict",
+     "doc": "",
+     "pins": [
+      "self.assertIn(\"default-src 'none'\", pol)",
+      "self.assertIn(\"script-src 'self'\", pol)",
+      "self.assertNotIn('sha256-', pol)"
+     ]
+    },
+    {
+     "test": "test_inline_script_gets_its_own_hash",
+     "doc": "",
+     "pins": [
+      "self.assertIn(sha_token(body), pol)",
+      "self.assertNotIn('unsafe-inline', script_src)"
+     ]
+    },
+    {
+     "test": "test_duplicate_inline_script_hashed_once",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(pol.count(sha_token(body)), 1)"
+     ]
+    },
+    {
+     "test": "test_external_script_is_not_hashed",
+     "doc": "",
+     "pins": [
+      "self.assertNotIn('sha256-', pol)"
+     ]
+    },
+    {
+     "test": "test_cdn_only_when_referenced",
+     "doc": "",
+     "pins": [
+      "self.assertNotIn('cdn.jsdelivr.net', csp.policy('<p>x</p>'))",
+      "self.assertIn('cdn.jsdelivr.net', pol.split('script-src')[1])"
+     ]
+    },
+    {
+     "test": "test_connect_src_allows_own_json",
+     "doc": "",
+     "pins": [
+      "self.assertIn(\"connect-src 'self'\", csp.policy(''))"
+     ]
+    }
+   ],
+   "inv_count": 11,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 1.591,
+   "ran_at": "2026-12-17T08:23:32+0800",
+   "lifecycle": "verified",
+   "n_files": 10,
+   "healed": [
+    "kb_refs.py",
+    "store.py",
+    "log.py",
+    "render.py",
+    "site_style.py",
+    "md.py",
+    "site_paths.py",
+    "site_shell.py"
+   ],
+   "test_rel": "tests/test_csp.py",
+   "path": "csp.py",
+   "negative": "",
+   "public": [
+    "inline_hashes",
+    "policy"
+   ]
+  },
+  {
+   "id": "ias:sha256:879f9de242f677957dd62962c31d16e7",
+   "title": "geointel/urlnorm.py",
+   "repo": "geointel",
+   "module": "urlnorm.py",
+   "summary": "urlnorm.py — URL 规范化的唯一实现。",
+   "loc": 46,
+   "tests": 11,
+   "invariants": [
+    {
+     "test": "test_collect_canonical_matches_frozen_implementation",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(collect.canonical(url), old_collect_canonical(url), 'collect.canonical 行为变了——条目 id 会变，历史条目会重复入库')"
+     ]
+    },
+    {
+     "test": "test_digest_canon_matches_frozen_implementation",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(digest._canon_url(url), old_digest_canon_url(url), 'digest._canon_url 行为变了，单轮判重口径会变')"
+     ]
+    },
+    {
+     "test": "test_item_id_is_stable",
+     "doc": "条目 id = sha1(canonical(link))：把这两个拼起来再对比一次。",
+     "pins": [
+      "self.assertEqual(new, old)"
+     ]
+    },
+    {
+     "test": "test_tracking_params_are_dropped",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(urlnorm.canonical('https://e.com/a?utm_source=x&id=1'), 'https://e.com/a?id=1')",
+      "self.assertEqual(urlnorm.canonical('https://e.com/a?fbclid=z'), 'https://e.com/a')"
+     ]
+    },
+    {
+     "test": "test_trailing_slash_and_host_case_normalized",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(urlnorm.canonical('https://E.com/A/'), 'https://e.com/A')"
+     ]
+    },
+    {
+     "test": "test_scheme_lowercasing_comes_from_urlsplit",
+     "doc": "实测澄清：scheme 大小写不是两份实现的差异点——urlsplit 自己就小写了。\n\n我最初以为 collect 保留原样、digest 才小写，于是加了个\n`lowercase_scheme` 参数；实测发现它是空操作，已删除。",
+     "pins": [
+      "self.assertEqual(urllib.parse.urlsplit('HTTPS://e.com/a').scheme, 'https')",
+      "self.assertEqual(urlnorm.canonical('HTTPS://e.com/a'), 'https://e.com/a')"
+     ]
+    }
+   ],
+   "inv_count": 11,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 3.53,
+   "ran_at": "2026-12-17T08:23:36+0800",
+   "lifecycle": "verified",
+   "n_files": 15,
+   "healed": [
+    "collect.py",
+    "jsonio.py",
+    "log.py",
+    "store.py",
+    "digest.py",
+    "llm.py",
+    "market_collect.py",
+    "render.py",
+    "site_style.py",
+    "md.py",
+    "site_paths.py",
+    "site_shell.py",
+    "csp.py"
+   ],
+   "test_rel": "tests/test_urlnorm.py",
+   "path": "urlnorm.py",
+   "negative": "",
+   "public": [
+    "canonical"
+   ]
+  },
+  {
+   "id": "ias:sha256:c4ef757391ed21868692a4115f6c5094",
+   "title": "geointel/backup.py",
+   "repo": "geointel",
+   "module": "backup.py",
+   "summary": "backup.py — 把不可再生与难再生的状态打成快照，按日期保留最近 N 份。",
+   "loc": 146,
+   "tests": 10,
+   "invariants": [
+    {
+     "test": "test_plan_lists_both_kinds_when_empty",
+     "doc": "",
+     "pins": [
+      "self.assertEqual([k for k, _p in todo], ['intel', 'state'])"
+     ]
+    },
+    {
+     "test": "test_plan_is_idempotent",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(backup.plan('2026-12-15', d), [])"
+     ]
+    },
+    {
+     "test": "test_force_replans_existing",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(len(backup.plan('2026-12-15', d, force=True)), 2)"
+     ]
+    },
+    {
+     "test": "test_keeps_newest_n",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(len(removed), 2)",
+      "self.assertEqual(left, ['state-2026-12-03.tgz', 'state-2026-12-04.tgz'])"
+     ]
+    },
+    {
+     "test": "test_ignores_unrelated_files",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(left, ['notes.txt', 'state-bad.tgz'])"
+     ]
+    },
+    {
+     "test": "test_snapshot_is_readable_and_complete",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(n, 5)",
+      "self.assertEqual(first, '标题0')",
+      "self.assertTrue(os.path.exists(target))"
+     ]
+    }
+   ],
+   "inv_count": 10,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.36,
+   "ran_at": "2026-12-17T08:23:37+0800",
+   "lifecycle": "verified",
+   "n_files": 3,
+   "healed": [],
+   "test_rel": "tests/test_backup.py",
+   "path": "backup.py",
+   "negative": "",
+   "public": [
+    "same_device",
+    "backup_dir",
+    "plan",
+    "prune",
+    "backup_db",
+    "backup_state",
+    "main"
+   ]
+  },
+  {
+   "id": "ias:sha256:945a2febf66647155229a284b61a0c1d",
+   "title": "stockintel/llm/review_lean.py",
+   "repo": "stockintel",
+   "module": "llm/review_lean.py",
+   "summary": "review_lean.py -- 精简版 A 股每日文字复盘 (A-share only, v1.1)。",
+   "loc": 204,
+   "tests": 9,
+   "invariants": [
+    {
+     "test": "test_exec_price_preferred",
+     "doc": "v1.1：有 exec_price 时入场口径必须是实际成交价。",
+     "pins": [
+      "self.assertIn('入场 2026-11-06 @ 12.00', line)"
+     ]
+    },
+    {
+     "test": "test_fallback_to_signal_price",
+     "doc": "无 exec_price 时回退 prev_entry_price。",
+     "pins": [
+      "self.assertIn('入场 2026-10-01 @ 9.50', line)"
+     ]
+    },
+    {
+     "test": "test_stop_pending_label",
+     "doc": "",
+     "pins": [
+      "self.assertIn('止损待触发 是', review_lean.stock_data_line(stock(stop_pending=True)))",
+      "self.assertIn('止损待触发 否', review_lean.stock_data_line(stock(stop_pending=False)))"
+     ]
+    },
+    {
+     "test": "test_prompt_contains_hard_rules_and_data",
+     "doc": "",
+     "pins": [
+      "self.assertIn('不给出买入、卖出', prompt)",
+      "self.assertIn('不编造', prompt)",
+      "self.assertIn('20261106', prompt)"
+     ]
+    },
+    {
+     "test": "test_prompt_batch_order",
+     "doc": "",
+     "pins": [
+      "self.assertLess(prompt.index('600003'), prompt.index('600001'))"
+     ]
+    },
+    {
+     "test": "test_loads_example",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(len(rows), 3)"
+     ]
+    }
+   ],
+   "inv_count": 9,
+   "license": "MIT",
+   "commit": "4b7b4709fe",
+   "duration": 0.793,
+   "ran_at": "2026-12-17T08:24:02+0800",
+   "lifecycle": "verified",
+   "n_files": 3,
+   "healed": [
+    "examples/verify_example.json"
+   ],
+   "test_rel": "tests/test_review_lean.py",
+   "path": "llm/review_lean.py",
+   "negative": "",
+   "public": [
+    "pct",
+    "fmt_pct",
+    "stock_data_line",
+    "build_prompt",
+    "call_model",
+    "load_verify",
+    "main"
+   ]
+  },
+  {
+   "id": "ias:sha256:ba03dd5b32b46d6a9f8f7798547aef26",
+   "title": "geointel/feeds.py",
+   "repo": "geointel",
+   "module": "feeds.py",
+   "summary": "feeds.py — 订阅与发现：Atom feed、sitemap.xml、robots.txt。",
+   "loc": 67,
+   "tests": 8,
+   "invariants": [
+    {
+     "test": "test_valid_atom_and_entries",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(root.tag, '{http://www.w3.org/2005/Atom}feed')",
+      "self.assertEqual(len(got), 2)",
+      "self.assertEqual(got[0].find('a:title', NS).text, ENTRIES[0]['title'])"
+     ]
+    },
+    {
+     "test": "test_feed_updated_is_latest_entry",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(root.find('a:updated', NS).text, '2026-12-16T01:30:42Z')"
+     ]
+    },
+    {
+     "test": "test_missing_time_becomes_rfc3339",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(root.find('a:entry/a:updated', NS).text, '2026-12-16T00:00:00Z')"
+     ]
+    },
+    {
+     "test": "test_titles_are_xml_escaped",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(e.find('a:title', NS).text, 'a < b & \"c\" & \\'d\\'')",
+      "self.assertEqual(e.find('a:link', NS).get('href'), 'https://e/x?a=1&b=2')"
+     ]
+    },
+    {
+     "test": "test_empty_entries_still_valid",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(root.findall('a:entry', NS), [])"
+     ]
+    },
+    {
+     "test": "test_sitemap_has_all_urls",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(got, [u for u, _m in urls])",
+      "self.assertEqual(root.findall('s:url', SM)[0].find('s:lastmod', SM).text, '2026-12-16')"
+     ]
+    }
+   ],
+   "inv_count": 8,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.21,
+   "ran_at": "2026-12-17T08:23:27+0800",
+   "lifecycle": "verified",
+   "n_files": 2,
+   "healed": [],
+   "test_rel": "tests/test_feeds.py",
+   "path": "feeds.py",
+   "negative": "",
+   "public": [
+    "atom",
+    "sitemap",
+    "robots"
+   ]
+  },
+  {
+   "id": "ias:sha256:2f5c0ec225adfcf2e5bd041d958a9669",
+   "title": "geointel/kb_refs.py",
+   "repo": "geointel",
+   "module": "kb_refs.py",
+   "summary": "kb_refs.py — 外部知识库导入：术语定义层 + 主题框架层。",
+   "loc": 437,
+   "tests": 7,
+   "invariants": [
+    {
+     "test": "test_parses_entries_and_multiline_strings",
+     "doc": "",
+     "pins": [
+      "self.assertEqual([e['slug'] for e in es], ['gdp', 'inflation'])",
+      "self.assertEqual(es[0]['zh'], '国内生产总值')",
+      "self.assertEqual(es[0]['abbr'], 'GDP')"
+     ]
+    },
+    {
+     "test": "test_outline_skips_nav_headings",
+     "doc": "",
+     "pins": [
+      "self.assertNotIn('相关主题', texts)",
+      "self.assertIn('1. 核心范围', texts)",
+      "self.assertEqual(out[0]['level'], 1)"
+     ]
+    },
+    {
+     "test": "test_terms_import_and_related_resolution",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(n, 2)",
+      "self.assertEqual(len(refs), 2)",
+      "self.assertEqual(gdp['kind'], 'macro')"
+     ]
+    },
+    {
+     "test": "test_idempotent",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(len(kb_refs.all_refs()), 2)"
+     ]
+    },
+    {
+     "test": "test_theme_import",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(len(th), 1)",
+      "self.assertEqual(th[0]['title_zh'], '金融法律与交易规则')",
+      "self.assertIn('1. 核心范围', th[0]['caveat'])"
+     ]
+    },
+    {
+     "test": "test_render_and_link_table",
+     "doc": "",
+     "pins": [
+      "self.assertIn('kb/t-macro-gdp.html', written)",
+      "self.assertEqual(len(names), 2)",
+      "self.assertEqual(len(search), 2)"
+     ]
+    }
+   ],
+   "inv_count": 7,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.3,
+   "ran_at": "2026-12-17T08:23:51+0800",
+   "lifecycle": "verified",
+   "n_files": 4,
+   "healed": [],
+   "test_rel": "tests/test_kb_refs.py",
+   "path": "kb_refs.py",
+   "negative": "",
+   "public": [
+    "connect",
+    "parse_ts_entries",
+    "parse_outline",
+    "import_terms",
+    "import_themes",
+    "link_themes",
+    "all_refs",
+    "terms_by_group"
+   ]
+  },
+  {
+   "id": "ias:sha256:8132d547d8c3eab3764cfc0180a7223c",
+   "title": "geointel/market_collect.py",
+   "repo": "geointel",
+   "module": "market_collect.py",
+   "summary": "market_collect.py — 市场硬数据抓取（Week 2）。",
+   "loc": 466,
+   "tests": 7,
+   "invariants": [
+    {
+     "test": "test_monday_after_thursday_is_two_bdays",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(mc.business_days_between(date(2026, 11, 19), date(2026, 11, 23)), 2)"
+     ]
+    },
+    {
+     "test": "test_weekend_not_counted",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(mc.business_days_between(date(2026, 11, 20), date(2026, 11, 23)), 1)"
+     ]
+    },
+    {
+     "test": "test_same_day_zero",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(mc.business_days_between(date(2026, 11, 23), date(2026, 11, 23)), 0)"
+     ]
+    },
+    {
+     "test": "test_monday_shows_last_thursday",
+     "doc": "",
+     "pins": [
+      "self.assertIn('截至 2026-11-19', out)",
+      "self.assertNotIn('暂无更新', out)"
+     ]
+    },
+    {
+     "test": "test_really_stale_hidden",
+     "doc": "",
+     "pins": [
+      "self.assertIn('暂无更新', out)"
+     ]
+    },
+    {
+     "test": "test_stale_fred_fx_backfilled_from_ecb",
+     "doc": "",
+     "pins": [
+      "self.assertAlmostEqual(eur, 1.05)",
+      "self.assertEqual(newest[n], '2026-11-20', n)"
+     ]
+    }
+   ],
+   "inv_count": 7,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 2.16,
+   "ran_at": "2026-12-17T08:23:45+0800",
+   "lifecycle": "verified",
+   "n_files": 4,
+   "healed": [],
+   "test_rel": "tests/test_market_freshness.py",
+   "path": "market_collect.py",
+   "negative": "",
+   "public": [
+    "parse_fred_csv",
+    "parse_ecb_xml",
+    "parse_frankfurter",
+    "parse_frankfurter_range",
+    "fetch_frankfurter_range",
+    "fetch_fred",
+    "fetch_ecb",
+    "fetch_frankfurter"
+   ]
+  },
+  {
+   "id": "ias:sha256:f606db2447defca1678042ce663bb182",
+   "title": "modellens-repo/make_api.py",
+   "repo": "modellens-repo",
+   "module": "make_api.py",
+   "summary": "Turn published audits into the static API the gh-pages site serves.",
+   "loc": 104,
+   "tests": 7,
+   "invariants": [
+    {
+     "test": "test_buckets",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(make_api.badge_color(100.0), 'brightgreen')",
+      "self.assertEqual(make_api.badge_color(90.0), 'brightgreen')",
+      "self.assertEqual(make_api.badge_color(89.9), 'green')"
+     ]
+    },
+    {
+     "test": "test_latest_audit_wins_per_gateway",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(len(payload['gateways']), 1)",
+      "self.assertEqual(payload['gateways'][0]['alive'], 8)",
+      "self.assertEqual(payload['gateways'][0]['generated_at'], '2026-12-15T00:00:00Z')"
+     ]
+    },
+    {
+     "test": "test_files_written_and_parseable",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(os.path.exists(path), rel)"
+     ]
+    },
+    {
+     "test": "test_badge_is_shields_endpoint_shape",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(badge['schemaVersion'], 1)",
+      "self.assertEqual(badge['message'], '80% alive')",
+      "self.assertEqual(badge['color'], 'green')"
+     ]
+    },
+    {
+     "test": "test_index_lists_every_gateway",
+     "doc": "",
+     "pins": [
+      "self.assertEqual([g['gateway'] for g in payload['gateways']], ['alpha', 'beta'])",
+      "self.assertEqual(payload['schema'], make_api.INDEX_SCHEMA)"
+     ]
+    },
+    {
+     "test": "test_unreadable_and_non_audit_files_are_skipped",
+     "doc": "",
+     "pins": [
+      "self.assertEqual([g['gateway'] for g in payload['gateways']], ['gw'])"
+     ]
+    }
+   ],
+   "inv_count": 7,
+   "license": "MIT",
+   "commit": "ea7a64b35c",
+   "duration": 0.234,
+   "ran_at": "2026-12-17T08:24:00+0800",
+   "lifecycle": "verified",
+   "n_files": 2,
+   "healed": [],
+   "test_rel": "tests/test_api.py",
+   "path": "make_api.py",
+   "negative": "",
+   "public": [
+    "badge_color",
+    "load_audits",
+    "write_api",
+    "main"
+   ]
+  },
+  {
+   "id": "ias:sha256:46edf2ab8de6410ad5c6b220c5c0ecb9",
+   "title": "geointel/search_index.py",
+   "repo": "geointel",
+   "module": "search_index.py",
+   "summary": "Build a client-side search index for the static site (std-lib only).",
+   "loc": 191,
+   "tests": 6,
+   "invariants": [
+    {
+     "test": "test_cjk_bigrams",
+     "doc": "",
+     "pins": [
+      "self.assertIn('出口', t)",
+      "self.assertIn('管制', t)",
+      "self.assertIn('出口管制升级', t)"
+     ]
+    },
+    {
+     "test": "test_ascii_lowercased_and_stopwords_dropped",
+     "doc": "",
+     "pins": [
+      "self.assertIn('bis', t)",
+      "self.assertIn('entity', t)",
+      "self.assertNotIn('的', t)"
+     ]
+    },
+    {
+     "test": "test_build_and_strip",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(len(idx), 1)",
+      "self.assertNotIn('**', idx[0]['x'])",
+      "self.assertNotIn('http://x', idx[0]['x'])"
+     ]
+    },
+    {
+     "test": "test_strip_md_keeps_dates_and_drops_ops",
+     "doc": "",
+     "pins": [
+      "self.assertIn('2026-12-11', idx[0]['x'])",
+      "self.assertIn('macro-tightening', idx[0]['x'])",
+      "self.assertNotIn('统计窗口', idx[0]['x'])"
+     ]
+    },
+    {
+     "test": "test_clean_title_and_source",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(si.clean_title('Oil falls 6% - Axios'), ('Oil falls 6%', 'Axios'))",
+      "self.assertEqual(idx[0]['t'], 'Fed holds rates')",
+      "self.assertEqual(idx[0]['s'], 'Reuters')"
+     ]
+    },
+    {
+     "test": "test_write_search_outputs",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(n, 1)",
+      "self.assertIn('search.json', page)",
+      "self.assertNotIn('__CSS__', page)"
+     ]
+    }
+   ],
+   "inv_count": 6,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.698,
+   "ran_at": "2026-12-17T08:23:50+0800",
+   "lifecycle": "verified",
+   "n_files": 8,
+   "healed": [
+    "site_shell.py",
+    "site_style.py",
+    "site_paths.py"
+   ],
+   "test_rel": "tests/test_search_index.py",
+   "path": "search_index.py",
+   "negative": "",
+   "public": [
+    "tokens",
+    "strip_md",
+    "clean_title",
+    "source_of",
+    "build_index",
+    "write_search"
+   ]
+  },
+  {
+   "id": "ias:sha256:867f2eedfb47491b89fc65436ee84f7c",
+   "title": "geointel/site_shell.py",
+   "repo": "geointel",
+   "module": "site_shell.py",
+   "summary": "site_shell.py — 页面骨架、品牌标识与导航（页面身份的唯一处）。",
+   "loc": 117,
+   "tests": 6,
+   "invariants": [
+    {
+     "test": "test_cjk_bigrams",
+     "doc": "",
+     "pins": [
+      "self.assertIn('出口', t)",
+      "self.assertIn('管制', t)",
+      "self.assertIn('出口管制升级', t)"
+     ]
+    },
+    {
+     "test": "test_ascii_lowercased_and_stopwords_dropped",
+     "doc": "",
+     "pins": [
+      "self.assertIn('bis', t)",
+      "self.assertIn('entity', t)",
+      "self.assertNotIn('的', t)"
+     ]
+    },
+    {
+     "test": "test_build_and_strip",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(len(idx), 1)",
+      "self.assertNotIn('**', idx[0]['x'])",
+      "self.assertNotIn('http://x', idx[0]['x'])"
+     ]
+    },
+    {
+     "test": "test_strip_md_keeps_dates_and_drops_ops",
+     "doc": "",
+     "pins": [
+      "self.assertIn('2026-12-11', idx[0]['x'])",
+      "self.assertIn('macro-tightening', idx[0]['x'])",
+      "self.assertNotIn('统计窗口', idx[0]['x'])"
+     ]
+    },
+    {
+     "test": "test_clean_title_and_source",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(si.clean_title('Oil falls 6% - Axios'), ('Oil falls 6%', 'Axios'))",
+      "self.assertEqual(idx[0]['t'], 'Fed holds rates')",
+      "self.assertEqual(idx[0]['s'], 'Reuters')"
+     ]
+    },
+    {
+     "test": "test_write_search_outputs",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(n, 1)",
+      "self.assertIn('search.json', page)",
+      "self.assertNotIn('__CSS__', page)"
+     ]
+    }
+   ],
+   "inv_count": 6,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.529,
+   "ran_at": "2026-12-17T08:23:50+0800",
+   "lifecycle": "verified",
+   "n_files": 11,
+   "healed": [
+    "search_index.py",
+    "jsonio.py"
+   ],
+   "test_rel": "tests/test_search_index.py",
+   "path": "site_shell.py",
+   "negative": "",
+   "public": [
+    "page"
+   ]
+  },
+  {
+   "id": "ias:sha256:37c0f6a0b000bffb81f2777746436802",
+   "title": "geointel/analysis_score.py",
+   "repo": "geointel",
+   "module": "analysis_score.py",
+   "summary": "analysis_score.py — 分析分（A4）：评推导质量，不评格式。确定性规则，不调 LLM。",
+   "loc": 79,
+   "tests": 5,
+   "invariants": [
+    {
+     "test": "test_full",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(a.analysis_score(META, BODY), (100, []))"
+     ]
+    },
+    {
+     "test": "test_short_chain_deducts",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(s, 86)",
+      "self.assertTrue(d)"
+     ]
+    },
+    {
+     "test": "test_long_chain_with_unmarked_tail_ok",
+     "doc": "9 环里 7 环有依据（收尾的「情景 B 成立」无引用）：达标，不扣分。",
+     "pins": [
+      "self.assertEqual(a.analysis_score(m, BODY), (100, []))"
+     ]
+    },
+    {
+     "test": "test_old_memo",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(s, 10)",
+      "self.assertTrue(d)"
+     ]
+    },
+    {
+     "test": "test_consensus",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(a.analysis_score(m, BODY)[0], 85)"
+     ]
+    }
+   ],
+   "inv_count": 5,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.147,
+   "ran_at": "2026-12-17T11:04:38+0800",
+   "lifecycle": "verified",
+   "n_files": 2,
+   "healed": [],
+   "test_rel": "tests/test_analysis_score.py",
+   "path": "analysis_score.py",
+   "negative": "",
+   "public": [
+    "analysis_score"
+   ]
+  },
+  {
+   "id": "ias:sha256:62c77099d1c66e2ff845ad3a173102cd",
+   "title": "geointel/forecast.py",
+   "repo": "geointel",
+   "module": "forecast.py",
+   "summary": "forecast.py — 可自动结算的子预测（P1：缩短反馈闭环）。",
+   "loc": 207,
+   "tests": 5,
+   "invariants": [
+    {
+     "test": "test_normalize",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(f['resolution']['series'], 'DGS10')",
+      "self.assertIsNone(fc.normalize(dict(F, prob=120)))",
+      "self.assertIsNone(fc.normalize({'prob': 50}))"
+     ]
+    },
+    {
+     "test": "test_not_due",
+     "doc": "",
+     "pins": [
+      "self.assertIsNone(fc.resolve(fc.normalize(F), HIST, date(2027, 1, 14)))"
+     ]
+    },
+    {
+     "test": "test_uses_last_obs_on_or_before_date",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(r['observed_date'], '2027-01-14')",
+      "self.assertTrue(r['occurred'])",
+      "self.assertAlmostEqual(r['brier'], 0.09)"
+     ]
+    },
+    {
+     "test": "test_stale_waits_then_unresolvable",
+     "doc": "",
+     "pins": [
+      "self.assertIsNone(fc.resolve(f, hist, date(2027, 1, 18)))",
+      "self.assertEqual(fc.resolve(f, hist, date(2027, 2, 1))['status'], 'unresolvable')"
+     ]
+    },
+    {
+     "test": "test_settle_idempotent_and_feedback",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(fc.settle(**kw), 6)",
+      "self.assertEqual(fc.settle(**kw), 0)",
+      "self.assertEqual(rows[0]['horizon_days'], 34)"
+     ]
+    }
+   ],
+   "inv_count": 5,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.229,
+   "ran_at": "2026-12-17T08:23:40+0800",
+   "lifecycle": "verified",
+   "n_files": 4,
+   "healed": [],
+   "test_rel": "tests/test_forecast.py",
+   "path": "forecast.py",
+   "negative": "",
+   "public": [
+    "normalize",
+    "observation",
+    "resolve",
+    "read_ledger",
+    "iter_forecasts",
+    "settle",
+    "summary",
+    "prompt_feedback"
+   ]
+  },
+  {
+   "id": "ias:sha256:b7e14c429b57dea674c0de4b37702b88",
+   "title": "geointel/ledger_view.py",
+   "repo": "geointel",
+   "module": "ledger_view.py",
+   "summary": "ledger_view.py — 判断账本的页面层（Pages 重构 R1/R2）。",
+   "loc": 252,
+   "tests": 5,
+   "invariants": [
+    {
+     "test": "test_enrich",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(r1['now_true'])",
+      "self.assertAlmostEqual(r1['gap'], 0.43)",
+      "self.assertEqual(r1['days_left'], 6)"
+     ]
+    },
+    {
+     "test": "test_summary_and_strip",
+     "doc": "",
+     "pins": [
+      "self.assertEqual((s['open'], s['settled'], len(s['week'])), (1, 1, 1))",
+      "self.assertIn('判断账本', h)",
+      "self.assertIn('Brier 0.090', h)"
+     ]
+    },
+    {
+     "test": "test_table",
+     "doc": "",
+     "pins": [
+      "self.assertIn('未成真', t)",
+      "self.assertIn('href=\"/d/2026-12-13-x.html\"', t)",
+      "self.assertIn('暂无', lv.forecast_table([], '/d/'))"
+     ]
+    },
+    {
+     "test": "test_thesis",
+     "doc": "",
+     "pins": [
+      "self.assertIn('&lt;b&gt;', h)",
+      "self.assertIn('lv-chain', h)",
+      "self.assertEqual(lv.thesis_html(None), '')"
+     ]
+    },
+    {
+     "test": "test_empty_inputs",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(lv.load_all(date(2026, 12, 14), 'no/such', 'no.jsonl', latest={}), [])",
+      "self.assertIn('首批子预测', lv.home_strip([], '/t'))"
+     ]
+    }
+   ],
+   "inv_count": 5,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.329,
+   "ran_at": "2026-12-17T08:23:41+0800",
+   "lifecycle": "verified",
+   "n_files": 5,
+   "healed": [],
+   "test_rel": "tests/test_ledger_view.py",
+   "path": "ledger_view.py",
+   "negative": "",
+   "public": [
+    "latest_market",
+    "read_ledger",
+    "open_forecasts",
+    "enrich",
+    "forecast_table",
+    "summary",
+    "calibration_table",
+    "home_strip"
+   ]
+  },
+  {
+   "id": "ias:sha256:438068e8b55bf798fb0beea05948c946",
+   "title": "geointel/store.py",
+   "repo": "geointel",
+   "module": "store.py",
+   "summary": "store.py — SQLite 存储层：条目、FTS 检索、统计。",
+   "loc": 559,
+   "tests": 5,
+   "invariants": [
+    {
+     "test": "test_every_connect_has_finally",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(offenders, [], '这些函数用 connect() 但没有 try/finally 兜底，异常时连接会泄漏：%r' % (offenders,))"
+     ]
+    },
+    {
+     "test": "test_connect_is_only_called_through_helpers",
+     "doc": "除 connect() 自身外，不允许出现裸的 sqlite3.connect。",
+     "pins": [
+      "self.assertEqual(src.count('sqlite3.connect('), 1, 'store.py 里应当只有 connect() 内部调用一次 sqlite3.connect')"
+     ]
+    },
+    {
+     "test": "test_exception_mid_function_closes_connection",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(self.opened, '没有记录到连接，说明 spy 没生效')",
+      "self.assertTrue(all((self._closed(c) for c in self.opened)), '异常路径下连接没有被关闭')",
+      "self.assertRaises(KeyError)"
+     ]
+    },
+    {
+     "test": "test_normal_path_still_closes",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(all((self._closed(c) for c in self.opened)))"
+     ]
+    },
+    {
+     "test": "test_search_closes_on_error",
+     "doc": "",
+     "pins": [
+      "self.assertTrue(self.opened)",
+      "self.assertTrue(all((self._closed(c) for c in self.opened)))"
+     ]
+    }
+   ],
+   "inv_count": 5,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.335,
+   "ran_at": "2026-12-17T08:23:47+0800",
+   "lifecycle": "verified",
+   "n_files": 3,
+   "healed": [],
+   "test_rel": "tests/test_store_conn.py",
+   "path": "store.py",
+   "negative": "",
+   "public": [
+    "now_utc",
+    "iso",
+    "connect",
+    "upsert_many",
+    "recent",
+    "by_category",
+    "window",
+    "weighted_terms"
+   ]
+  },
+  {
+   "id": "ias:sha256:d7e923f34be59ad59d6a70f399a8725a",
+   "title": "geointel/taxonomy.py",
+   "repo": "geointel",
+   "module": "taxonomy.py",
+   "summary": "taxonomy.py — 全球宏观主线（pillar）与区域透镜（lens）的统一口径（G0）。",
+   "loc": 90,
+   "tests": 5,
+   "invariants": [
+    {
+     "test": "test_source_override",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(tx.pillar_of({'source': 'fed', 'category': 'finance'}), 'monetary')",
+      "self.assertEqual(tx.pillar_of({'source': 'eia', 'category': 'finance'}), 'commodities')"
+     ]
+    },
+    {
+     "test": "test_category_fallback",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(tx.pillar_of({'source': 'x', 'category': 'ifi'}), 'fiscal_sovereign')",
+      "self.assertIsNone(tx.pillar_of({'source': 'x', 'category': 'zzz'}))"
+     ]
+    },
+    {
+     "test": "test_lenses",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(tx.lenses_of({'region': 'th', 'category': 'official'}), ('asean3',))",
+      "self.assertEqual(tx.lenses_of({'region': 'cn', 'category': 'official'}), ('global', 'asean3'))",
+      "self.assertEqual(tx.lenses_of({'region': 'global', 'category': 'finance'}), ('global',))"
+     ]
+    },
+    {
+     "test": "test_tag_is_copy",
+     "doc": "",
+     "pins": [
+      "self.assertNotIn('pillar', it)",
+      "self.assertEqual(t['pillar'], 'monetary')"
+     ]
+    },
+    {
+     "test": "test_all_sources_mapped",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(missing, [])"
+     ]
+    }
+   ],
+   "inv_count": 5,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.319,
+   "ran_at": "2026-12-17T08:23:28+0800",
+   "lifecycle": "verified",
+   "n_files": 3,
+   "healed": [
+    "sources.json"
+   ],
+   "test_rel": "tests/test_taxonomy.py",
+   "path": "taxonomy.py",
+   "negative": "",
+   "public": [
+    "pillar_of",
+    "lenses_of",
+    "tag"
+   ]
+  },
+  {
+   "id": "ias:sha256:8b066e4b1fee278d06ad16f44e1eb080",
+   "title": "geointel/llm.py",
+   "repo": "geointel",
+   "module": "llm.py",
+   "summary": "llm.py — 统一走本机 magpie 网关，带模型降级与「推理吃光 token」重试。",
+   "loc": 439,
+   "tests": 2,
+   "invariants": [
+    {
+     "test": "test_local_gateway_uses_v1",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(self._url(), 'http://127.0.0.1:3425/v1/chat/completions')"
+     ]
+    },
+    {
+     "test": "test_fallback_base_url_not_double_v1",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(self._url(base_url='https://api.example.com/v1', api_key='x'), 'https://api.example.com/v1/chat/completions')"
+     ]
+    }
+   ],
+   "inv_count": 2,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.292,
+   "ran_at": "2026-12-17T08:23:48+0800",
+   "lifecycle": "verified",
+   "n_files": 4,
+   "healed": [],
+   "test_rel": "tests/test_llm_gateway_url.py",
+   "path": "llm.py",
+   "negative": "",
+   "public": [
+    "CircuitBreaker",
+    "reset_circuit",
+    "circuit_state",
+    "daily_token_budget",
+    "budget_left",
+    "llm_stats",
+    "fallback_config",
+    "chat"
+   ]
+  },
+  {
+   "id": "ias:sha256:e9671923820710c39cb608e32f3e936a",
+   "title": "geointel/macro_collect.py",
+   "repo": "geointel",
+   "module": "macro_collect.py",
+   "summary": "macro_collect.py — 10+3 年度宏观指标采集（World Bank Indicators API）。",
+   "loc": 336,
+   "tests": 2,
+   "invariants": [
+    {
+     "test": "test_collection_appends_statuses_and_snapshot_identity_without_response_data",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(len(lines), 1)",
+      "self.assertEqual(record['run_at'], run_at)",
+      "self.assertEqual(record['snapshot_sha256'], expected_hash)"
+     ]
+    },
+    {
+     "test": "test_absent_metric_status_defaults_to_failure_not_success",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(record['refresh_status'], 'failed')",
+      "self.assertTrue(all((metric['source_status'] == 'failed' for metric in record['metrics'].values())))",
+      "self.assertTrue(all((metric['value_state_counts'] == {'fresh': 0, 'reused': 0, 'missing': len(macro_collect.COUNTRIES)} for metric in record['metrics'].values())))"
+     ]
+    }
+   ],
+   "inv_count": 2,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.233,
+   "ran_at": "2026-12-17T08:23:49+0800",
+   "lifecycle": "verified",
+   "n_files": 4,
+   "healed": [],
+   "test_rel": "tests/test_macro_collection_runs.py",
+   "path": "macro_collect.py",
+   "negative": "",
+   "public": [
+    "utc_now",
+    "stable_json_sha256",
+    "build_run_record",
+    "append_run_record",
+    "api_url",
+    "get_json",
+    "parse_payload",
+    "fetch_indicator"
+   ]
+  },
+  {
+   "id": "ias:sha256:9726bd85b2e1476c0c47e7c12f2de39c",
+   "title": "geointel/pillars_view.py",
+   "repo": "geointel",
+   "module": "pillars_view.py",
+   "summary": "pillars_view.py — 全球主线视图（G5）。",
+   "loc": 146,
+   "tests": 2,
+   "invariants": [
+    {
+     "test": "test_offtopic_rerouted_or_dropped",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(g['monetary']['materials'], [])",
+      "self.assertEqual(sum((len(x['materials']) for x in g.values())), 0)"
+     ]
+    },
+    {
+     "test": "test_dedupe_and_clean",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(len(g['monetary']['materials']), 1)",
+      "self.assertEqual(pv.clean_title('Oil falls - Axios'), 'Oil falls')",
+      "self.assertIn('材料不足', h)"
+     ]
+    }
+   ],
+   "inv_count": 2,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 0.318,
+   "ran_at": "2026-12-17T08:23:46+0800",
+   "lifecycle": "verified",
+   "n_files": 8,
+   "healed": [],
+   "test_rel": "tests/test_pillars_content.py",
+   "path": "pillars_view.py",
+   "negative": "",
+   "public": [
+    "question_pillars",
+    "clean_title",
+    "group",
+    "body",
+    "summary_line"
+   ]
+  },
+  {
+   "id": "ias:sha256:2862b5b3a2da3317d19b2c466938499d",
+   "title": "stockintel/report/build_report.py",
+   "repo": "stockintel",
+   "module": "report/build_report.py",
+   "summary": "stockintel M1 日报组装器。",
+   "loc": 661,
+   "tests": 13,
+   "invariants": [
+    {
+     "test": "test_load_example_config",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(build_report.require(cfg, 'date', str), '20261106')",
+      "self.assertEqual(build_report.require(cfg, 'inputs.verify', str), 'verify_example.json')"
+     ]
+    },
+    {
+     "test": "test_missing_config_raises",
+     "doc": "",
+     "pins": [
+      "self.assertRaises(build_report.BuildError)"
+     ]
+    },
+    {
+     "test": "test_date_mismatch_raises",
+     "doc": "",
+     "pins": [
+      "self.assertRaises(build_report.BuildError)"
+     ]
+    },
+    {
+     "test": "test_date_match_passes",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(len(rows), 3)"
+     ]
+    },
+    {
+     "test": "test_old_bracket_format_parsed",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(facts['n_close'], 1)",
+      "self.assertEqual(facts['n_ma'], 1)",
+      "self.assertEqual(facts['n_dist'], 1)"
+     ]
+    },
+    {
+     "test": "test_new_plain_format_parsed",
+     "doc": "模型复述数据行的写法（无括号）也必须能核对。",
+     "pins": [
+      "self.assertEqual(facts['n_close'], 1)",
+      "self.assertEqual(facts['n_ma'], 1)",
+      "self.assertEqual(facts['n_dist'], 1)"
+     ]
+    }
+   ],
+   "inv_count": 13,
+   "license": "MIT",
+   "commit": "4b7b4709fe",
+   "duration": 0.575,
+   "ran_at": "2026-12-17T08:24:03+0800",
+   "lifecycle": "retired",
+   "n_files": 4,
+   "healed": [
+    "examples/verify_example.json",
+    "examples/review_example.md"
+   ],
+   "test_rel": "tests/test_build_report.py",
+   "path": "report/build_report.py",
+   "negative": "fail",
+   "public": [
+    "BuildError",
+    "BuildLogger",
+    "parse_scalar",
+    "load_config",
+    "require",
+    "resolve_under",
+    "as_float",
+    "fmt_num"
+   ]
+  },
+  {
+   "id": "ias:sha256:847d49c9dc35a268c273ae33f019a343",
+   "title": "geointel/frameworks.py",
+   "repo": "geointel",
+   "module": "frameworks.py",
+   "summary": "frameworks.py — 主线分析框架卡片（A1）。",
+   "loc": 38,
+   "tests": 4,
+   "invariants": [
+    {
+     "test": "test_cover_all_pillars",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(set(self.cards), want)"
+     ]
+    },
+    {
+     "test": "test_series_exist",
+     "doc": "",
+     "pins": [
+      "self.assertIn(s, market_collect.SERIES, '%s: %s' % (p, s))"
+     ]
+    },
+    {
+     "test": "test_block",
+     "doc": "",
+     "pins": [
+      "self.assertIn('r−g', b)",
+      "self.assertIn('材料不足', b)",
+      "self.assertEqual(frameworks.block('nope', self.cards), '')"
+     ]
+    },
+    {
+     "test": "test_missing_file",
+     "doc": "",
+     "pins": [
+      "self.assertEqual(frameworks.load('no/such.json'), {})"
+     ]
+    }
+   ],
+   "inv_count": 4,
+   "license": "MIT",
+   "commit": "6876270355",
+   "duration": 1.23,
+   "ran_at": "2026-12-17T08:23:40+0800",
+   "lifecycle": "retired",
+   "n_files": 6,
+   "healed": [
+    "market_collect.py",
+    "log.py",
+    "store.py",
+    "taxonomy.py"
+   ],
+   "test_rel": "tests/test_frameworks.py",
+   "path": "frameworks.py",
+   "negative": "fail",
+   "public": [
+    "load",
+    "block"
+   ]
+  }
+ ],
+ "measurements": {
+  "arms": [
+   {
+    "model": "opendesign-go/gpt-6.3-astra",
+    "rounds": 3,
+    "trials": 8,
+    "tokens_total": 79460,
+    "infra_errors": 2,
+    "conditions": [
+     {
+      "condition": "A1",
+      "n": 4,
+      "first_shot": 0.0,
+      "within": 0.0,
+      "mean_tokens": 15833,
+      "mean_tokens_on_success": null,
+      "mean_seconds_on_success": null
+     },
+     {
+      "condition": "A2",
+      "n": 4,
+      "first_shot": 1.0,
+      "within": 1.0,
+      "mean_tokens": 4032,
+      "mean_tokens_on_success": 4032,
+      "mean_seconds_on_success": 50.3
+     }
+    ],
+    "file": "frontier-opendesign-go_gpt-6.3-astra-results.json"
+   },
+   {
+    "model": "mistral/codestral-2508",
+    "rounds": 3,
+    "trials": 24,
+    "tokens_total": 162292,
+    "infra_errors": 18,
+    "conditions": [
+     {
+      "condition": "A1",
+      "n": 12,
+      "first_shot": 0.0,
+      "within": 0.0,
+      "mean_tokens": 7563,
+      "mean_tokens_on_success": null,
+      "mean_seconds_on_success": null
+     },
+     {
+      "condition": "A2",
+      "n": 12,
+      "first_shot": 0.0,
+      "within": 0.0,
+      "mean_tokens": 5961,
+      "mean_tokens_on_success": null,
+      "mean_seconds_on_success": null
+     }
+    ],
+    "file": "primary-mistral_codestral-2508-results.json"
+   }
+  ],
+  "recycle": [
+   {
+    "title": "geointel/analysis_score.py",
+    "status": "pass",
+    "duration_s": 0.116,
+    "n_tests": 5
+   },
+   {
+    "title": "geointel/trigger_lint.py",
+    "status": "pass",
+    "duration_s": 0.162,
+    "n_tests": 20
+   },
+   {
+    "title": "geointel/trigger_lint.py",
+    "status": "pass",
+    "duration_s": 0.152,
+    "n_tests": 20
+   },
+   {
+    "title": "geointel/analysis_score.py",
+    "status": "pass",
+    "duration_s": 0.095,
+    "n_tests": 5
+   }
+  ]
+ },
+ "scan": {
+  "workspace": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace",
+  "n_repos": 14,
+  "repos": [
+   "_ecofin",
+   "AI-Knowledge-Bank",
+   "awesome-pr",
+   "cognitive-engine",
+   "compute-recycling-review",
+   "font-aesthetics-review",
+   "geointel",
+   "modellens-repo",
+   "prompts-2023",
+   "stockintel",
+   "we-push2",
+   "we-site",
+   "wechat-layout",
+   "writing-engines"
+  ],
+  "n_candidates": 33,
+  "scanned_at": "2026-12-17T08:23:25+0800",
+  "repo_errors": []
+ }
+}

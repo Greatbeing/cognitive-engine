@@ -12,6 +12,8 @@
 Start with [COMPUTE-RECYCLING.md](COMPUTE-RECYCLING.md) for the
 problem (code waste), the recycling-rate metric, and the principles.
 
+**Project site (in this repo):** <https://greatbeing.github.io/compute-recycling/> — a self-contained single-page experience built from [`site/`](site/README.md), deployed by the Pages workflow on every push to `main`.
+
 ## Four engines
 
 | Engine | What it does | Status |
@@ -83,6 +85,7 @@ assets/        writing-engines.json (192, source-versioned), general.json (4)
 eval/          experiment records EXP-001..004, NEGATIVE-RESULTS, trap tasks
 experiments/   drift.py; archive/ one-off scripts
 docs/          IAS.md, RECYCLING-RATE.md, CODE-ASSETS.md, archive/ (cognitive-engine era)
+site/          promotional website: src/, build.py, data snapshot, docs/ screenshots -> index.html (GitHub Pages)
 tests/         28 unit tests
 ```
 
@@ -92,6 +95,7 @@ tests/         28 unit tests
 - [docs/IAS.md](docs/IAS.md) — asset standard v0.1
 - [docs/RECYCLING-RATE.md](docs/RECYCLING-RATE.md) — the metric
 - [docs/CODE-ASSETS.md](docs/CODE-ASSETS.md) — stage 2 code assets: scan → sandbox verify → IAS records
+- [site/README.md](site/README.md) — project website: design, data provenance, local build (`python site/build.py`)
 - [ROADMAP.md](ROADMAP.md) — staged plan with acceptance criteria
 - [CONTRIBUTING.md](CONTRIBUTING.md) — asset acceptance criteria
 
