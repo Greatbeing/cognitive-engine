@@ -59,10 +59,6 @@
 # 从随仓库提交的快照重建 index.html（零依赖，仅 Python 标准库）
 python site/build.py
 
-# 可选：如果你本地有一份参考实现的数据目录（含 data/registry.json 与 data/measurements.json），
-# 可用 --from-mvp 刷新快照；日常构建只需要下面的默认命令
-# python site/build.py --from-mvp ../compute-recycling-mvp
-
 # 本地预览
 python -m http.server 8790 --bind 127.0.0.1 --directory site
 # 打开 http://127.0.0.1:8790/
