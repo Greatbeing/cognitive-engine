@@ -57,6 +57,8 @@ cr validate                 # IAS-validate the asset registry (196 assets)
 cr list --lifecycle tested  # graded assets
 # stage 2 code assets: scan a repository -> sandbox-verify -> IAS records + bundles
 cr code-build path/to/repo --owner yourname --out runs/code-assets
+# optional: measure rebuild (A1/A2) vs recycle (C) cost on those assets with a real model
+cr code-bench runs/code-assets --model "$CR_MODEL" --trials 2 --rounds 3 --out runs/code-bench
 cr route "写一篇公众号文章：年轻人周末流行逛菜市场"
 cr bench --tasks eval/tasks/exp-004.json --model mock --limit 4 --out runs/smoke
 cr check-docs               # doc/registry drift guard
@@ -77,7 +79,7 @@ compute_recycling/
   extract/     ① writing_engines adapter, repo_scan + code_pipeline (code assets), base contract
   validate/    ② evaluation (assertions/CI/blind), runtime (verify-repair), sandbox (code assets)
   registry/    ③ store (IAS load/lint), evidence, select (reuse decision)
-  measure/     ④ recycling_rate (A/B/C), report
+  measure/     ④ recycling_rate (A/B/C), report, code_rebuild (code-asset A1/A2/C bench)
   domains/     writing domain pack (task classes, prompts)
   ias.py       IAS v0.1 entry point    cli.py  single `cr` CLI
 schema/        ias.schema.json, contracts.schema.json
@@ -86,7 +88,7 @@ eval/          experiment records EXP-001..004, NEGATIVE-RESULTS, trap tasks
 experiments/   drift.py; archive/ one-off scripts
 docs/          IAS.md, RECYCLING-RATE.md, CODE-ASSETS.md, archive/ (cognitive-engine era)
 site/          promotional website: src/, build.py, data snapshot, docs/ screenshots -> index.html (GitHub Pages)
-tests/         28 unit tests
+tests/         34 unit tests
 ```
 
 ## Docs

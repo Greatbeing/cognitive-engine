@@ -1,6 +1,6 @@
 """cr — the single Compute Recycling CLI.
 
-    cr list|validate|extract|code-build|curate|route|bench|learn|blind|diff|measure|check-docs
+    cr list|validate|extract|code-build|code-bench|curate|route|bench|learn|blind|diff|measure|check-docs
 
 Replaces the former cog.py / cog_curate.py / cog_diff.py entry points.
 """
@@ -52,6 +52,16 @@ def main(argv=None):
     cb = sub.add_parser("code-build", help="scan a repository, verify code assets in a sandbox, write IAS records + bundles")
     cb.add_argument("repo"); cb.add_argument("--out", default="runs/code-assets")
     cb.add_argument("--owner", default="local"); cb.add_argument("--timeout", type=int, default=60)
+    kb = sub.add_parser("code-bench", help="measure A1/A2 rebuild cost vs C recycled reuse on tested code assets")
+    kb.add_argument("assets_dir", help="directory containing code-assets.json + bundles/ (output of cr code-build)")
+    kb.add_argument("--model", required=True, help="consumer model name (OpenAI-compatible chat completions)")
+    kb.add_argument("--out", default="runs/code-bench"); kb.add_argument("--trials", type=int, default=2)
+    kb.add_argument("--rounds", type=int, default=3); kb.add_argument("--assets", default=None,
+                                                                     help="comma-separated ids/names to limit the benchmark")
+    kb.add_argument("--base-url", default=None); kb.add_argument("--api-key", default=None)
+    kb.add_argument("--temperature", type=float, default=0.2); kb.add_argument("--max-tokens", type=int, default=6000)
+    kb.add_argument("--timeout", type=int, default=90, help="per-oracle-run timeout in seconds")
+    kb.add_argument("--resume", action="store_true", help="continue an interrupted run with the same model")
     cu = sub.add_parser("curate", help="human-in-the-loop curation")
     cu.add_argument("action", choices=["review", "promote", "retire", "core"])
     cu.add_argument("atom", nargs="?"); cu.add_argument("--top", type=int, default=25)
@@ -97,6 +107,20 @@ def main(argv=None):
         from .extract.code_pipeline import build_code_assets
         res = build_code_assets(args.repo, args.out, owner=args.owner, timeout=args.timeout, log=print)
         print(json.dumps(res["stats"], ensure_ascii=False, indent=1))
+        return 0
+    if args.cmd == "code-bench":
+        from .measure.code_rebuild import CodeBenchModel, render_code_bench, run_code_bench
+        assets_dir = Path(args.assets_dir)
+        if not (assets_dir / "code-assets.json").exists():
+            print(f"code-bench: {assets_dir / 'code-assets.json'} not found — run `cr code-build` first", file=sys.stderr)
+            return 2
+        model = CodeBenchModel(args.model, base_url=args.base_url, api_key=args.api_key,
+                               temperature=args.temperature, max_tokens=args.max_tokens)
+        doc = run_code_bench(assets_dir, model, args.out, trials=args.trials, rounds=args.rounds,
+                             asset_filter=args.assets.split(",") if args.assets else None,
+                             resume=args.resume, timeout=args.timeout, log=print)
+        print(render_code_bench(doc))
+        print(f"written {Path(args.out) / 'bench-results.json'} and {Path(args.out) / 'REPORT.md'}")
         return 0
     if args.cmd == "curate":
         return cmd_curate(args)
