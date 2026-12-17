@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算力回收 · Compute Recycling — 让昨天的算力，成为今天的资产</title>
+<meta name="description" content="算力回收（Compute Recycling）：把历史仓库里仍能通过自身测试的代码，连同测试钉住的不变量、验证配方与溯源，封装成可继承的资产（IAS）。开源、零依赖、本地优先。">
+<meta name="theme-color" content="#07110d">
+<script>document.documentElement.classList.add("js");</script>
+<meta property="og:title" content="算力回收 · 别再让算力一次性燃烧">
+<meta property="og:description" content="可回收的不是代码，是钉住代码的测试。31 件经本机执行验证的可继承资产，0 token 验证成本。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E9A06B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 19H4.8a1.8 1.8 0 0 1-1.6-2.6L7.2 9.5'/%3E%3Cpath d='M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2.1'/%3E%3Cpath d='m14 16-3 3 3 3'/%3E%3Cpath d='m9.3 5.8 1.1-1.9a1.8 1.8 0 0 1 3.1 0l3.9 6.8'/%3E%3C/svg%3E">
+<style>
+/*__SITE_CSS__*/
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="算力回收 首页">
+      <span class="brand-glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>
+      </span>
+      <span class="brand-text"><span class="brand-cn">算力回收</span><span class="brand-en">COMPUTE RECYCLING</span></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#problem" data-spy="problem">问题</a>
+      <a href="#insight" data-spy="insight">洞见</a>
+      <a href="#archive" data-spy="archive">资产馆</a>
+      <a href="#pipeline" data-spy="pipeline">工序</a>
+      <a href="#laws" data-spy="laws">法则</a>
+      <a href="#dev" data-spy="dev">继承</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-gh" href="https://github.com/Greatbeing/compute-recycling" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.7v-2.6c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C16.2 4.6 17.2 5 17.2 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .4.2.8.8.7A12 12 0 0 0 12 .3"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="nav-cta" href="#start">开始回收 <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================================================= HERO -->
+  <section class="hero" id="hero">
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div class="hero-aura" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow reveal"><span class="pulse-dot"></span><span>OPEN SOURCE</span><span class="sep">/</span><span>MVP v0.1</span><span class="sep">/</span><span>2026</span></div>
+        <h1 class="hero-title">
+          <span class="line reveal" style="--d:.06s">算力，不该</span>
+          <span class="line reveal" style="--d:.16s"><em>一次性</em>燃烧。</span>
+        </h1>
+        <p class="hero-lead reveal" style="--d:.28s">模型会过时，代码会腐烂，但<b>用算力换来的规则不会凭空消失</b>。算力回收把历史仓库里仍能通过自身测试的代码，连同测试钉住的不变量、验证配方与溯源，封装成可继承的资产——<b>下一位 Agent 直接继承，不必从零重算。</b></p>
+        <div class="hero-cta reveal" style="--d:.38s">
+          <a class="btn btn-jade" href="#problem">看看为什么 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#archive">翻阅 31 件资产</a>
+          <button class="copy-cmd" type="button" data-copy="cr-mvp build &lt;仓库目录&gt;" aria-label="复制命令" title="复制命令">
+            <span class="cp">$</span> cr-mvp build . <span class="cp-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="1.5"/><path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 3h9a1.5 1.5 0 0 1 1.5 1.5v1"/></svg></span>
+          </button>
+        </div>
+        <div class="hero-source reveal" style="--d:.46s">
+          <span class="hs-label">真实运行于公开仓库</span>
+          <span class="hs-name">geointel</span><span class="hs-dot">·</span><span class="hs-name">modellens-repo</span><span class="hs-dot">·</span><span class="hs-name">stockintel</span>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" style="--d:.2s">
+        <div class="reclaimer" id="reclaimer">
+          <div class="halo" aria-hidden="true"></div>
+          <svg class="astro" id="astro" viewBox="0 0 600 600" role="img" aria-label="回收仪：31 件资产今日验证通过，通过率 94%">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#8CEFC0" stop-opacity=".16"/>
+                <stop offset="55%" stop-color="#8CEFC0" stop-opacity=".045"/>
+                <stop offset="100%" stop-color="#8CEFC0" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E9A06B"/>
+                <stop offset="55%" stop-color="#F4D3A7"/>
+                <stop offset="100%" stop-color="#8CEFC0"/>
+              </linearGradient>
+              <linearGradient id="ringFade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8CEFC0" stop-opacity="0"/>
+                <stop offset="20%" stop-color="#8CEFC0" stop-opacity=".8"/>
+                <stop offset="80%" stop-color="#8CEFC0" stop-opacity=".8"/>
+                <stop offset="100%" stop-color="#8CEFC0" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <circle cx="300" cy="300" r="280" fill="url(#coreGlow)"/>
+            <g id="ticks" stroke="#F5F0E4" stroke-opacity=".34"></g>
+            <circle cx="300" cy="300" r="252" fill="none" stroke="#F5F0E4" stroke-opacity=".13"/>
+            <circle cx="300" cy="300" r="250" fill="none" stroke="#F5F0E4" stroke-opacity=".06" stroke-dasharray="1 7"/>
+            <circle cx="300" cy="300" r="214" fill="none" stroke="#F5F0E4" stroke-opacity=".1" stroke-dasharray="2 10"/>
+            <circle id="progressRing" cx="300" cy="300" r="236" fill="none" stroke="url(#arcGrad)" stroke-width="2.4" stroke-linecap="round" transform="rotate(-90 300 300)" filter="url(#softGlow)"/>
+            <g class="rot-slow">
+              <circle cx="300" cy="300" r="264" fill="none" stroke="#E9A06B" stroke-opacity=".4" stroke-width="1" stroke-dasharray="110 38 24 38"/>
+              <circle cx="300" cy="36" r="3.4" fill="#E9A06B"/>
+              <circle cx="564" cy="300" r="2.4" fill="#8CEFC0"/>
+              <circle cx="300" cy="564" r="2" fill="#E9A06B" fill-opacity=".7"/>
+            </g>
+            <g class="rot-rev">
+              <circle cx="300" cy="300" r="176" fill="none" stroke="#8CEFC0" stroke-opacity=".25" stroke-width="1" stroke-dasharray="18 180"/>
+              <circle cx="300" cy="124" r="4" fill="#8CEFC0" filter="url(#softGlow)"/>
+              <circle cx="476" cy="300" r="2.2" fill="#F4D3A7"/>
+            </g>
+            <g class="astro-cross" stroke="#F5F0E4" stroke-opacity=".16">
+              <line x1="300" y1="18" x2="300" y2="74"/><line x1="300" y1="526" x2="300" y2="582"/>
+              <line x1="18" y1="300" x2="74" y2="300"/><line x1="526" y1="300" x2="582" y2="300"/>
+            </g>
+            <g class="astro-labels" font-family="Cascadia Mono,Consolas,monospace" font-size="9" letter-spacing="3.5" fill="#F5F0E4" fill-opacity=".42">
+              <text x="300" y="24" text-anchor="middle">TEST</text>
+              <text x="576" y="303" text-anchor="middle" transform="rotate(90 576 300)">VERIFY</text>
+              <text x="300" y="586" text-anchor="middle">INHERIT</text>
+              <text x="24" y="303" text-anchor="middle" transform="rotate(-90 24 300)">REPEAT</text>
+            </g>
+          </svg>
+          <div class="reclaimer-core">
+            <div class="rc-top">VERIFIED · IAS</div>
+            <div class="rc-num num"><span data-count="31">0</span></div>
+            <div class="rc-label">件可继承资产</div>
+            <div class="rc-rule"></div>
+            <div class="rc-sub">今日验证通过率 <b><span data-count="94">0</span>%</b></div>
+          </div>
+          <div class="float-tag ft-1"><span class="ft-dot jade"></span><span class="ft-k">oracle</span> pass · 0.147s</div>
+          <div class="float-tag ft-2"><span class="ft-big num">0</span><span class="ft-k">token</span> to verify</div>
+          <div class="float-tag ft-3"><span class="ft-big num">370</span><span class="ft-k">tests</span> pinned</div>
+          <span class="corner-mark cm-tl" aria-hidden="true">+</span><span class="corner-mark cm-tr" aria-hidden="true">+</span><span class="corner-mark cm-bl" aria-hidden="true">+</span><span class="corner-mark cm-br" aria-hidden="true">+</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap hero-stats" id="heroStats">
+      <div class="hstat reveal" style="--d:.5s">
+        <div class="hstat-top"><span class="hstat-idx">01</span><span class="hstat-k">已验证资产</span></div>
+        <div class="hstat-v num"><span data-count="31">0</span><small>/ 33 候选</small></div>
+        <div class="hstat-n">覆盖 3 个历史仓库 · 今日通过自身测试</div>
+      </div>
+      <div class="hstat reveal" style="--d:.56s">
+        <div class="hstat-top"><span class="hstat-idx">02</span><span class="hstat-k">被钉住的行为</span></div>
+        <div class="hstat-v num"><span data-count="370">0</span><small>个测试</small></div>
+        <div class="hstat-n">约 897 条断言原文被抽为接口不变量</div>
+      </div>
+      <div class="hstat reveal" style="--d:.62s">
+        <div class="hstat-top"><span class="hstat-idx">03</span><span class="hstat-k">可继承代码</span></div>
+        <div class="hstat-v num"><span data-count="7355">0</span><small>行</small></div>
+        <div class="hstat-n">每一行都带着可执行的验收标准</div>
+      </div>
+      <div class="hstat reveal" style="--d:.68s">
+        <div class="hstat-top"><span class="hstat-idx">04</span><span class="hstat-k">验证成本</span></div>
+        <div class="hstat-v num"><span data-count="0">0</span><small>token</small></div>
+        <div class="hstat-n">全量验证约 31 秒 · 均值 0.9 秒/件</div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>SCROLL TO RECYCLE</span><i></i></div>
+  </section>
+
+  <!-- ================================================= MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="mq-item">TESTED</span><span class="mq-star">✳</span><span class="mq-item mq-serif">证据优先于声称</span><span class="mq-star">✳</span>
+      <span class="mq-item">VERIFIED</span><span class="mq-star">✳</span><span class="mq-item mq-serif">负面结果也是资产</span><span class="mq-star">✳</span>
+      <span class="mq-item">INHERITED</span><span class="mq-star">✳</span><span class="mq-item mq-serif">复用必须胜过重建</span><span class="mq-star">✳</span>
+      <span class="mq-item">0 TOKEN</span><span class="mq-star">✳</span><span class="mq-item mq-serif">溯源与许可证随资产走</span><span class="mq-star">✳</span>
+      <span class="mq-item">TESTED</span><span class="mq-star">✳</span><span class="mq-item mq-serif">证据优先于声称</span><span class="mq-star">✳</span>
+      <span class="mq-item">VERIFIED</span><span class="mq-star">✳</span><span class="mq-item mq-serif">负面结果也是资产</span><span class="mq-star">✳</span>
+      <span class="mq-item">INHERITED</span><span class="mq-star">✳</span><span class="mq-item mq-serif">复用必须胜过重建</span><span class="mq-star">✳</span>
+      <span class="mq-item">0 TOKEN</span><span class="mq-star">✳</span><span class="mq-item mq-serif">溯源与许可证随资产走</span><span class="mq-star">✳</span>
+    </div>
+  </div>
+
+  <!-- ================================================= 01 PROBLEM -->
+  <section class="section light problem" id="problem">
+    <div class="wrap">
+      <header class="sec-head">
+        <div class="sec-meta reveal"><span class="sec-no">01</span><span class="sec-line"></span><span class="sec-en">THE PROBLEM</span></div>
+        <h2 class="sec-title reveal">一次性的燃料，<br><em>烧掉的是整段历史。</em></h2>
+        <p class="sec-lead reveal">模型一代比一代强，一个月前写的代码就显得多余、易碎、纠缠。但每一段“废代码”都曾由真实的电力、GPU 小时与人的判断换来——<b>把它整段扔掉，等于让烧掉的算力白烧。</b></p>
+      </header>
+
+      <div class="problem-grid">
+        <div class="problem-copy">
+          <p class="dropcap reveal"><span class="dc">模</span>型会过时，代码会腐烂。可真正决定一段历史代码值不值得留下的，不是它今天看起来多漂亮，而是<b>它是否还带着可被验证的正确性</b>。</p>
+          <p class="reveal">重算一次，就再烧一次。而推理价格每年还在跌——今天昂贵的东西，明天可能一文不值；只有那些<b>历史踩坑才定下的规则</b>，无法由下一代模型凭空猜出来。</p>
+          <div class="problem-quote reveal">
+            <span class="pq-mark">“</span>
+            <p>复用若在全生命周期里比重建更贵，<br>那就不是回收，是囤积。</p>
+            <cite>— 原则 III · 复用必须胜过重建</cite>
+          </div>
+        </div>
+
+        <div class="decay-wrap reveal">
+          <div class="decay-head"><span>FIG. 01 — 价值随时间</span><span>CONCEPTUAL · 示意</span></div>
+          <svg class="decay-svg" viewBox="0 0 620 390" role="img" aria-label="示意曲线：未验证的代码迅速贬值，被测试钉住的规则可以长期继承">
+            <defs>
+              <linearGradient id="jadeArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1B7C5D" stop-opacity=".16"/><stop offset="100%" stop-color="#1B7C5D" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g stroke="#17150F" stroke-opacity=".1">
+              <line x1="54" y1="70" x2="590" y2="70"/><line x1="54" y1="140" x2="590" y2="140"/><line x1="54" y1="210" x2="590" y2="210"/><line x1="54" y1="280" x2="590" y2="280"/>
+            </g>
+            <g fill="#17150F" fill-opacity=".5" font-family="Cascadia Mono,Consolas,monospace" font-size="10" letter-spacing="1">
+              <text x="54" y="52">VALUE · 价值</text><text x="54" y="356">0</text>
+              <text x="590" y="356" text-anchor="end">TIME →</text>
+              <text x="250" y="372" text-anchor="middle">一个月</text><text x="420" y="372" text-anchor="middle">半年</text><text x="540" y="372" text-anchor="middle">下一代模型</text>
+            </g>
+            <line x1="54" y1="330" x2="590" y2="330" stroke="#17150F" stroke-opacity=".4"/>
+            <line x1="54" y1="44" x2="54" y2="330" stroke="#17150F" stroke-opacity=".4"/>
+            <path class="curve-jade-area" d="M64,270 C150,258 200,182 300,150 S430,112 570,92 L570,330 L64,330 Z" fill="url(#jadeArea)"/>
+            <path class="curve-jade" d="M64,270 C150,258 200,182 300,150 S430,112 570,92" fill="none" stroke="#156B52" stroke-width="2.6" stroke-linecap="round" pathLength="1"/>
+            <path class="curve-ember" d="M64,86 C140,98 168,240 248,286 S420,318 570,323" fill="none" stroke="#C4502A" stroke-width="2.8" stroke-linecap="round" pathLength="1"/>
+            <circle cx="64" cy="270" r="4" fill="#156B52"/><circle cx="570" cy="92" r="5" fill="#156B52"/>
+            <circle cx="64" cy="86" r="4" fill="#C4502A"/><circle cx="570" cy="323" r="4" fill="#C4502A"/>
+            <g class="chart-label-jade"><rect x="392" y="104" width="170" height="44" fill="#F3EFE5" fill-opacity=".88"/><text x="402" y="122" font-family="Noto Serif SC,SimSun,serif" font-size="14" font-weight="700" fill="#0E4C3A">被测试钉住的规则</text><text x="402" y="139" font-family="Cascadia Mono,Consolas,monospace" font-size="9.5" fill="#156B52">VERIFIED → INHERITABLE</text></g>
+            <g class="chart-label-ember"><rect x="300" y="252" width="182" height="44" fill="#F3EFE5" fill-opacity=".88"/><text x="310" y="270" font-family="Noto Serif SC,SimSun,serif" font-size="14" font-weight="700" fill="#8A2E15">未验证的历史代码</text><text x="310" y="287" font-family="Cascadia Mono,Consolas,monospace" font-size="9.5" fill="#C4502A">RECOMPUTED → BURNED</text></g>
+          </svg>
+          <p class="decay-cap">橙色：旧代码未经整理，价值随模型迭代迅速折旧。<br>绿色：通过验证的规则与环境配方，被继承后跨越代际。</p>
+        </div>
+      </div>
+
+      <div class="evidence-strip">
+        <div class="ev reveal">
+          <div class="ev-v num"><span data-count="162292">0</span></div>
+          <div class="ev-k">token 被重算烧掉</div>
+          <div class="ev-n">代码专用模型在 4 个真实历史模块上重建 24 次，<b>0 次通过</b>原测试。</div>
+        </div>
+        <div class="ev reveal">
+          <div class="ev-v num"><span data-count="4">0</span><small> / 4</small></div>
+          <div class="ev-k">前沿模型首轮重建通过</div>
+          <div class="ev-n">在拿到原测试全文之后。<b>只给签名与文档时是 0 / 4。</b></div>
+        </div>
+        <div class="ev reveal">
+          <div class="ev-v num"><span data-count="0">0</span><small> token</small></div>
+          <div class="ev-k">直接回收原资产的成本</div>
+          <div class="ev-n">沙箱跑一遍原测试：<b>0.10–0.16 秒。</b>这就是差距。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= 02 INSIGHT -->
+  <section class="section dark insight" id="insight">
+    <div class="insight-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-meta on-dark reveal"><span class="sec-no">02</span><span class="sec-line"></span><span class="sec-en">THE INSIGHT</span></div>
+      <h2 class="insight-quote reveal">可回收的不是代码，<br>是<span class="hl-jade">钉住代码的测试</span>。</h2>
+      <p class="insight-sub reveal">同一件资产、同一套原测试作为唯一判据：光有接口文档不够，拿到测试首轮就能重建。资产里真正不可再生的，是历史上踩坑才定下的规则——它们不在 docstring 里，在测试里。所以 IAS 把测试钉住的<b>不变量</b>提升为接口的一等公民。</p>
+
+      <div class="experiment reveal" id="experiment">
+        <div class="exp-head">
+          <div class="exp-head-l"><span class="exp-live"><i></i>EXPERIMENT</span><h3>重写同一段历史代码</h3><span class="exp-asset">geointel/analysis_score.py · 79 行 · 5 个测试</span></div>
+          <div class="exp-modes" role="tablist" aria-label="实验条件">
+            <button type="button" class="exp-mode" role="tab" data-exp="a1" aria-selected="false">A1 <span>只给接口</span></button>
+            <button type="button" class="exp-mode" role="tab" data-exp="a2" aria-selected="false">A2 <span>接口 + 测试</span></button>
+            <button type="button" class="exp-mode is-on" role="tab" data-exp="c" aria-selected="true">C <span>回收原资产</span></button>
+          </div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-pane">
+            <div class="exp-pane-tag"><span id="expCondTag">CONDITION C</span><span class="exp-rule"></span><span id="expModelTag">ORIGINAL ASSET</span></div>
+            <pre class="exp-code" id="expCode" aria-live="polite"></pre>
+            <div class="exp-note" id="expNote"></div>
+          </div>
+          <div class="exp-result">
+            <div class="exp-kicker" id="expResultKicker">昨天验证过的资产，今天还在吗？</div>
+            <div class="exp-score"><span class="num" id="expBig">0</span><span class="exp-of" id="expOf">/ 4</span></div>
+            <div class="exp-score-label" id="expVerdict">通过原测试</div>
+            <div class="exp-trials" id="expTrials" aria-hidden="true"></div>
+            <div class="exp-metrics">
+              <div><span class="em-k">首轮通过</span><span class="em-v" id="expFirst">—</span></div>
+              <div><span class="em-k">平均消耗</span><span class="em-v" id="expTokens">—</span></div>
+              <div><span class="em-k">平均耗时</span><span class="em-v" id="expSecs">—</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-foot">
+          <div class="exp-other"><span class="eo-k">另一条臂</span><span class="eo-m mono">mistral/codestral-2508</span><span class="eo-v">A1 只给接口 <b>0 / 12</b> · A2 接口+测试 <b>0 / 12</b> · 24 次重算烧掉 <b>162,292 token</b></span></div>
+          <div class="exp-other muted">基础设施错误单列、不计为内容失败 · 本轮数据来自 2026-12-17 真实运行</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= 03 ARCHIVE -->
+  <section class="section light archive" id="archive">
+    <div class="wrap">
+      <header class="sec-head">
+        <div class="sec-meta reveal"><span class="sec-no">03</span><span class="sec-line"></span><span class="sec-en">THE ARCHIVE</span></div>
+        <h2 class="sec-title reveal">三十一件<em>值得继承</em>的过去。</h2>
+        <p class="sec-lead reveal">它们不是演示数据——每一件都在本机干净沙箱里通过了自己的测试，带着接口、被测试钉住的不变量、验证配方、文件哈希和来源许可证。<b>点开任意一件，查阅它的档案。</b></p>
+      </header>
+
+      <div class="archive-tools reveal">
+        <div class="arch-search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="archQ" type="search" placeholder="检索模块、函数或能力，例如 score / gateway / parser …" autocomplete="off" aria-label="检索资产">
+          <kbd>/</kbd>
+        </div>
+        <div class="arch-filters" id="archFilters" role="tablist" aria-label="按状态筛选"></div>
+        <div class="arch-repos" id="archRepos" aria-label="按仓库筛选"></div>
+      </div>
+      <div class="arch-meta reveal"><span id="archCount">—</span><span>每一件都可在本机 <code>cr-mvp verify</code> 重新验真</span></div>
+      <div class="asset-grid" id="assetGrid"></div>
+      <div class="arch-empty" id="archEmpty" hidden>没有匹配的资产。换一个关键词，或看看全部藏品。</div>
+      <div class="arch-more-wrap"><button type="button" class="btn btn-outline-dark" id="archMore" hidden>展开更多藏品 <span id="archMoreN"></span></button></div>
+    </div>
+  </section>
+
+  <!-- ================================================= 04 PIPELINE -->
+  <section class="section dark pipeline" id="pipeline">
+    <div class="wrap">
+      <header class="sec-head">
+        <div class="sec-meta on-dark reveal"><span class="sec-no">04</span><span class="sec-line"></span><span class="sec-en">THE PIPELINE</span></div>
+        <h2 class="sec-title on-dark reveal">从遗物，<span class="hl-gradient">到遗产。</span></h2>
+        <p class="sec-lead on-dark reveal">六道工序，几乎不用模型：静态发现、沙箱验证、内容寻址。算力只花在“证明它今天还对”上——而且几乎不花。点选每一步，看它真实产出的东西。</p>
+      </header>
+      <div class="pipe reveal">
+        <div class="pipe-nav" id="pipeNav" role="tablist" aria-label="回收工序"></div>
+        <div class="pipe-stage">
+          <div class="stage-chrome"><span class="stage-title" id="stageTitle"></span><span class="stage-badge" id="stageBadge"></span></div>
+          <div class="stage-body" id="stageBody" aria-live="polite"></div>
+          <div class="stage-foot"><span id="stageFoot"></span><span class="stage-cmd" id="stageCmd"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= 05 LAWS -->
+  <section class="section light laws" id="laws">
+    <div class="wrap">
+      <header class="sec-head">
+        <div class="sec-meta reveal"><span class="sec-no">05</span><span class="sec-line"></span><span class="sec-en">THE LAWS</span></div>
+        <h2 class="sec-title reveal">四条不可交易的<em>法则</em>。</h2>
+        <p class="sec-lead reveal">不是标语。每一条都对应代码里的一个真实约束，也对应我们踩过、或看别人踩过的坑。</p>
+      </header>
+      <ol class="laws-list">
+        <li class="law reveal">
+          <div class="law-roman num">I</div>
+          <div class="law-main"><h3>证据优先于声称 <span class="law-tag">VERIFIED BY EXECUTION</span></h3><p>一个模块只有在干净沙箱里通过自身测试的当天，才算 <em>verified</em>。等级由执行授予，不由审阅、自称或“看起来能用”授予——复验失败，当天降级。</p></div>
+          <div class="law-code"><span>if test_suite_passes_today:</span><span class="jade">lifecycle = "verified"</span><span>else:</span><span class="ember">lifecycle = "retired"</span></div>
+        </li>
+        <li class="law reveal">
+          <div class="law-roman num">II</div>
+          <div class="law-main"><h3>负面结果也是资产 <span class="law-tag">RETIRE, NEVER ERASE</span></h3><p>退役的资产留在注册表里，带着失败原因与证据。不静默删除，不让下一个人（或下一个模型）在同一个坑里再烧一次算力。</p></div>
+          <div class="law-code"><span>2 retired · kept in register</span><span class="ember">geointel/frameworks.py</span><span class="ember">stockintel/report/build_report.py</span><span class="dim">reason: oracle failed today</span></div>
+        </li>
+        <li class="law reveal">
+          <div class="law-roman num">III</div>
+          <div class="law-main"><h3>复用必须胜过重建 <span class="law-tag">REUSE MUST OUTWEIGH REBUILD</span></h3><p>回收价值不是口号，而是可测的成本差：Δ = 重建成本 − 复用成本。Δ 随消费者模型变化，必须分档报告；若全生命周期里复用更贵，就退役。</p></div>
+          <div class="law-code"><span class="jade">Δ = c_rebuild − c_reuse  &gt; 0</span><span>N* = F / Δ</span><span class="dim"># 盈亏平衡复用次数</span></div>
+        </li>
+        <li class="law reveal">
+          <div class="law-roman num">IV</div>
+          <div class="law-main"><h3>溯源与许可证随资产走 <span class="law-tag">PROVENANCE TRAVELS WITH THE ASSET</span></h3><p>每件资产都带 commit、文件哈希、许可证与验证配方；身份是内容寻址的——代码、测试或配方改动一个字节，它就是另一件资产。无许可证的代码只存指针，不再分发。</p></div>
+          <div class="law-code"><span class="jade">ias:sha256:37c0f6a0…</span><span>license: MIT · commit: ea7a64b3</span><span class="dim"># content-addressed, never renamed</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================================================= 06 DEV -->
+  <section class="section dark dev" id="dev">
+    <div class="wrap">
+      <header class="sec-head">
+        <div class="sec-meta on-dark reveal"><span class="sec-no">06</span><span class="sec-line"></span><span class="sec-en">THE INTERFACE</span></div>
+        <h2 class="sec-title on-dark reveal">给下一位 Agent 的<br><span class="hl-gradient">继承接口。</span></h2>
+        <p class="sec-lead on-dark reveal">不用翻完整个仓库。通过 MCP stdio，下一位 Agent 可以按能力检索、取回接口与不变量、并在依赖之前<b>当场复验</b>。全部零依赖，只跑在本机。</p>
+      </header>
+      <div class="dev-grid">
+        <div class="dev-tools reveal" id="devTools">
+          <button type="button" class="tool is-on" data-tool="search"><span class="tool-no">01</span><span class="tool-body"><code>recycle_search</code><span>按能力找已验证资产。返回 id、标题、摘要、不变量数量与生命周期。</span></span><span class="tool-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="tool" data-tool="get"><span class="tool-no">02</span><span class="tool-body"><code>recycle_get</code><span>取完整 IAS 记录：接口签名、测试钉住的不变量、验证配方、文件哈希、溯源与许可证。</span></span><span class="tool-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="tool" data-tool="verify"><span class="tool-no">03</span><span class="tool-body"><code>recycle_verify</code><span>不信记录，当场复验。沙箱重跑该资产的原测试，返回状态与耗时，并把结果写回注册表。</span></span><span class="tool-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="tool" data-tool="stats"><span class="tool-no">04</span><span class="tool-body"><code>recycle_stats</code><span>注册表体检：已验证 / 已退役数量、覆盖仓库数、测试总数、复用 token 恒为 0。</span></span><span class="tool-arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <div class="terminal reveal">
+          <div class="term-head"><span class="term-dots"><i></i><i></i><i></i></span><span class="term-title" id="termTitle">MCP · recycle_search</span><span class="term-badge">STDIO · 0 DEPS</span></div>
+          <pre class="term-body" id="termBody" aria-live="polite"></pre>
+        </div>
+      </div>
+
+      <div class="start" id="start">
+        <div class="start-copy reveal">
+          <div class="start-kicker">START RECYCLING · 三步</div>
+          <h3>装好，扫一遍你的旧仓库，<br><span class="hl-jade">让它们开始被继承。</span></h3>
+          <div class="start-actions">
+            <a class="btn btn-jade" href="https://github.com/Greatbeing/compute-recycling-mvp" target="_blank" rel="noopener">参考实现 · compute-recycling-mvp <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://github.com/Greatbeing/compute-recycling" target="_blank" rel="noopener">上游标准 · compute-recycling <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="start-steps reveal">
+          <button type="button" class="startline" data-copy="pip install -e ."><span class="sn">01</span><code>pip install -e .</code><span class="sc">安装 · 零运行时依赖</span><i aria-hidden="true">复制</i></button>
+          <button type="button" class="startline" data-copy="cr-mvp build &lt;仓库目录&gt;"><span class="sn">02</span><code>cr-mvp build &lt;仓库目录&gt;</code><span class="sc">扫描 → 验证 → 入册</span><i aria-hidden="true">复制</i></button>
+          <button type="button" class="startline" data-copy="cr-mvp serve"><span class="sn">03</span><code>cr-mvp serve</code><span class="sc">打开实时控制台 · 立即复验</span><i aria-hidden="true">复制</i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= FINAL CTA -->
+  <section class="final" id="final">
+    <div class="final-grain" aria-hidden="true"></div>
+    <div class="wrap final-inner">
+      <div class="final-kicker reveal">THE NEXT TIME YOU RECOMPUTE</div>
+      <h2 class="final-title reveal">别再重算。<br><em>去继承。</em></h2>
+      <p class="final-sub reveal">下一次模型想从零写一个函数的时候，先让它问一句：<br>“这段行为，是不是早就被谁用测试钉住过？”</p>
+      <div class="final-cta reveal">
+        <a class="btn btn-jade btn-lg" href="https://github.com/Greatbeing/compute-recycling-mvp" target="_blank" rel="noopener">查看开源参考实现 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/Greatbeing/compute-recycling" target="_blank" rel="noopener">阅读上游 IAS 标准 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="final-fine reveal">MIT License · 本地优先 · 无遥测 · 数据来自 <span id="genDate">2026-12</span> 本机真实运行：<b>14 个仓库 → 33 候选 → 31 已验证 · 370 个测试 · 0 token</b></div>
+    </div>
+    <div class="final-watermark" aria-hidden="true">算力回收</div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="foot-brand">
+      <span class="brand-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/></svg></span>
+      <div><div class="foot-name">算力回收 <span>Compute Recycling</span></div><div class="foot-tag">把过去计算里被验证的部分，交还给未来。</div></div>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/Greatbeing/compute-recycling-mvp" target="_blank" rel="noopener">参考实现 ↗</a>
+      <a href="https://github.com/Greatbeing/compute-recycling" target="_blank" rel="noopener">上游仓库 ↗</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+    <div class="foot-note">VOL. 01 · 宣传页为独立静态单页，不依赖外部字体或脚本。<br>“已验证”指本机 2026-12-17 运行结果；实证有边界，详见项目 README 的局限性一节。</div>
+  </div>
+</footer>
+
+<!-- ================================================= DOSSIER MODAL -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-x" data-close aria-label="关闭档案">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="site-data" type="application/json">__CR_SITE_DATA__</script>
+<script>
+/*__SITE_JS__*/
+</script>
+</body>
+</html>
