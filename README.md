@@ -12,7 +12,7 @@ instead of recomputing from zero.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Assets](https://img.shields.io/badge/assets-196%20graded-informational.svg)](#asset-registry)
-[![Status](https://img.shields.io/badge/status-stage%201%20skeleton-orange.svg)](ROADMAP.md)
+[![Status](https://img.shields.io/badge/status-stage%203%20in%20progress-orange.svg)](ROADMAP.md)
 
 [Problem statement](COMPUTE-RECYCLING.md) ·
 [Asset standard (IAS)](docs/IAS.md) ·
@@ -60,10 +60,10 @@ flowchart LR
 
 | Engine | What it does | Status |
 |---|---|---|
-| ① Extractor `extract/` | Historical project → candidate IAS assets | writing-engines adapter works; generic repo scan is stage 2 |
+| ① Extractor `extract/` | Historical project → candidate IAS assets | Real: AST repo scan (`cr code-build`) + writing-engines adapter |
 | ② Validator `validate/` | Independent evidence, not claims | Real: paired baselines, confidence intervals, verify-and-repair loop, published negative results |
 | ③ Registry `registry/` | Graded assets, evidence, reuse decisions | Real: 196 assets, lifecycle grading, evidence-driven selection |
-| ④ Recycling meter `measure/` | A/B/C comparison, full lifecycle cost | Accounting structure shipped; first real run is stage 2 |
+| ④ Recycling meter `measure/` | A1/A2 rebuild vs C recycled reuse, full lifecycle cost | Real: `cr code-bench` with bounded repair rounds; no general recycling rate claimed yet |
 
 ## Quick start
 
@@ -77,6 +77,11 @@ cr list --lifecycle tested  # graded assets
 cr route "写一篇公众号文章：年轻人周末流行逛菜市场"
 cr bench --tasks eval/tasks/exp-004.json --model mock --limit 4 --out runs/smoke
 cr check-docs               # doc/registry drift guard
+
+# verified code inheritance (stage 2, the active product line):
+cr code-build path/to/repo --out runs/code-assets   # scan + sandbox-verify
+cr code-bench runs/code-assets --model <model>      # A1/A2 rebuild vs C reuse
+cr mcp runs/code-assets                             # MCP stdio server for agents
 
 # against any OpenAI-compatible endpoint:
 export CR_BASE_URL=https://api.openai.com/v1
@@ -114,10 +119,14 @@ experiments, 700+ model calls:
 
 Full record: [eval/NEGATIVE-RESULTS.md](eval/NEGATIVE-RESULTS.md). That
 validation core is what Compute Recycling builds on — assets earn their
-grade, negative results are kept, and **no recycling rate is claimed until
-the stage-2 A/B/C run produces one**. Current state, plainly: a validation
-core and asset registry, an asset schema, and a four-engine skeleton.
-No users yet, no measured rate yet.
+grade, negative results are kept, and **no general recycling rate is claimed
+yet**. Stage 2 (2026-12-17) shipped the code-asset extractor, sandbox
+validator, and A1/A2-vs-C meter: three public repos produced 33 candidates
+→ 31 tested / 2 retired (371 tests, 7,377 lines, 0 tokens, ~31 s; see
+[POC_RESULTS.md](POC_RESULTS.md)). An MCP server (`cr mcp`) exposes tested
+assets to coding agents. Current state, plainly: the pipeline works on
+owned repos; external proof — a non-owned repo and a real external agent
+user — is the stage-3 gate. No external users yet.
 
 ## Where recycled assets go
 
@@ -136,8 +145,8 @@ standard is shared. Details:
 |---|---|---|
 | 0 | Rebrand, stop the drift: rename, re-extract, honest docs | Done |
 | 1 | Four-engine skeleton + IAS v0.1, 196 assets migrated and validated | Done |
-| 2 | Generic extractor (repo scan) + first measured recycling rate (A/B/C) | Next |
-| 3 | Cross-agent inheritance: assets consumed by agents other than the one that produced them | Planned |
+| 2 | Code-asset extractor + sandbox + A1/A2-vs-C meter | Done (2026-12-17) |
+| 3 | Cross-agent inheritance: MCP server shipped; external proof gate | In progress |
 
 Acceptance criteria per stage: [ROADMAP.md](ROADMAP.md).
 
@@ -145,10 +154,10 @@ Acceptance criteria per stage: [ROADMAP.md](ROADMAP.md).
 
 ```
 compute_recycling/
-  extract/     ① writing_engines adapter, repo_scan (stage 2), base contract
-  validate/    ② evaluation (assertions/CI/blind), runtime (verify-repair), sandbox (stage 2)
+  extract/     ① repo_scan (AST), code_pipeline, writing_engines adapter, base contract
+  validate/    ② evaluation (assertions/CI/blind), runtime (verify-repair), sandbox
   registry/    ③ store (IAS load/lint), evidence, select (reuse decision)
-  measure/     ④ recycling_rate (A/B/C), report
+  measure/     ④ code_bench (A1/A2 vs C), recycling_rate, report
   domains/     writing domain pack (task classes, prompts)
   ias.py       IAS v0.1 entry point    cli.py  single `cr` CLI
 schema/        ias.schema.json, contracts.schema.json
@@ -156,7 +165,7 @@ assets/        writing-engines.json (192, source-versioned), general.json (4)
 eval/          experiment records EXP-001..004, NEGATIVE-RESULTS, trap tasks
 experiments/   drift.py; archive/ one-off scripts
 docs/          IAS.md, RECYCLING-RATE.md, archive/ (cognitive-engine era)
-tests/         18 unit tests
+tests/         40 unit tests
 ```
 
 ## Documentation
