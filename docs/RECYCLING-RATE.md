@@ -117,3 +117,30 @@ metrics not yet built, no measured recycling rate yet).
 exercise the tooling, not to claim a general recycling rate. The writing-engines A/B/C
 definition from v0.1 is kept in the audit archive and is not the active metric for code
 assets.
+
+## First skill-recycling test (2026-12-18): negative result
+
+Pre-registered test: 3 skills x in-boundary/out-of-boundary x 5 arms
+(A bare model, A-eq equal-compute, B1 raw dump, B2 progressive
+disclosure, C contract-processed asset) = 30 runs, blind-scored,
+criteria frozen before running.
+
+**Contract processing (C) did not beat progressive disclosure (B2).**
+In-boundary quality C 0.917 < B2 1.000; review burden C 2.33 >
+B2 1.67. Pre-registered falsification line 1 triggered: extraction
+processing is currently decoration. Decision: pause the processing
+line, ship skills in B2 progressive-disclosure form.
+
+What survived: the skill increment is real under equal compute
+(C 0.917 vs A-eq 0.667; B1/B2 in-boundary 1.000 vs A 0.750), and
+the raw-dump penalty is real out-of-boundary (the only negative
+transfer event, 1/3, came from B1). Review-free reuse did not hold
+in this sample: C's quality avoided-cost vs A-eq is +0.250 but its
+human-hour avoided-cost is negative, so pricing shifts to
+validation / progressive disclosure, not review-free savings.
+Contract completeness did not predict negative transfer here.
+
+Honest limits: n=1 per cell, exploratory, no confidence intervals;
+tokens estimated by characters, review burden scored 1-5 instead of
+timed; text scenario tasks with ceiling effects. No recycling-rate
+percentage is claimed from this test.
