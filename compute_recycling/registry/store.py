@@ -19,7 +19,7 @@ def _check(value, schema, path, errors):
     if "enum" in schema and value not in schema["enum"]:
         errors.append(f"{path}: {value!r} not in {schema['enum']}")
     t = schema.get("type")
-    types = {"object": dict, "array": list, "string": str, "number": (int, float)}
+    types = {"object": dict, "array": list, "string": str, "number": (int, float), "integer": int, "boolean": bool}
     if t and not isinstance(value, types[t]):
         errors.append(f"{path}: expected {t}")
         return
@@ -28,7 +28,7 @@ def _check(value, schema, path, errors):
             errors.append(f"{path}: too short")
         if "pattern" in schema and not re.search(schema["pattern"], value):
             errors.append(f"{path}: {value!r} !~ {schema['pattern']}")
-    if t == "number":
+    if t in ("number", "integer"):
         if value < schema.get("minimum", float("-inf")) or value > schema.get("maximum", float("inf")):
             errors.append(f"{path}: out of range")
     if t == "array":
@@ -55,8 +55,51 @@ def validate(prim: dict, schema: dict | None = None) -> list[str]:
     return errors
 
 
+def contract_parts(prim: dict) -> dict:
+    """The four contract parts (2026-12-18 mechanism-and-contract
+    research): applicability boundary, compact complete description,
+    intake validation gate, selective retrieval. Missing any one,
+    the recycling rate can go below zero. Accepts both the explicit
+    `contract` block and the legacy fields that already carried
+    each part."""
+    contract = prim.get("contract") or {}
+    applicability = prim.get("applicability") or {}
+    capability = prim.get("capability") or {}
+    validation = prim.get("validation") or {}
+    boundary = bool(contract.get("applicability_boundary")
+                    or applicability.get("not_applicable_when")
+                    or applicability.get("preconditions")
+                    or prim.get("preconditions"))
+    summary = contract.get("compact_description") or capability.get("summary") or ""
+    description = bool(summary and prim.get("purpose")
+                       and prim["purpose"] != prim.get("name")
+                       and len(summary) >= 20)
+    gate = contract.get("validation_gate") or {}
+    validation_gate = bool(gate.get("evidence_refs") or validation.get("evidence_refs")
+                           or prim.get("reviewed"))
+    retrieval = contract.get("retrieval") or {}
+    selective = bool(retrieval.get("trigger_conditions")
+                     or prim.get("trigger_conditions")
+                     or capability.get("trigger_conditions"))
+    return {"applicability_boundary": boundary,
+            "compact_description": description,
+            "validation_gate": validation_gate,
+            "selective_retrieval": selective}
+
+
 def completeness(prim: dict) -> float:
-    return round(sum(1 for f in OPTIONAL_SPEC_FIELDS if prim.get(f)) / len(OPTIONAL_SPEC_FIELDS), 2)
+    """Contract completeness: fraction of the four parts present.
+    (Replaces the old optional-field fill rate, which rewarded
+    volume over contract quality.)"""
+    parts = contract_parts(prim)
+    return round(sum(parts.values()) / len(parts), 2)
+
+
+def survival_generations(prim: dict):
+    """Model/API generations survived; None when unrecorded.
+    0 = pending verification, excluded from rate numerators."""
+    survival = prim.get("survival") or {}
+    return survival.get("generations_survived")
 
 
 # ------------------------------------------------------------ registry

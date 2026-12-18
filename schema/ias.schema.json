@@ -297,6 +297,32 @@
         },
         "avoided_cost_est": {
           "type": "number"
+        },
+        "human_hours_invested": {
+          "type": "number",
+          "minimum": 0
+        },
+        "human_hours_saved": {
+          "type": "number",
+          "minimum": 0
+        },
+        "human_hours_saved_per_reuse": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maintenance_rate_annual": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Maintenance-debt interest, empirically 0.23-0.33 of human hours per year."
+        },
+        "reuse_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "remaining_life_years": {
+          "type": "number",
+          "minimum": 0
         }
       }
     },
@@ -317,6 +343,69 @@
           "type": "string"
         },
         "note": {
+          "type": "string"
+        }
+      }
+    },
+    "contract": {
+      "type": "object",
+      "description": "Reuse contract: the four parts that decide the recycling rate's sign (applicability boundary, compact complete description, intake validation gate, selective retrieval).",
+      "properties": {
+        "applicability_boundary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "compact_description": {
+          "type": "string",
+          "minLength": 20
+        },
+        "validation_gate": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string"
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "retrieval": {
+          "type": "object",
+          "properties": {
+            "trigger_conditions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "selective": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "survival": {
+      "type": "object",
+      "description": "Lindy record: model/API generations survived. 0 = pending verification, excluded from recycling-rate numerators.",
+      "properties": {
+        "generations_survived": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_verified_against": {
           "type": "string"
         }
       }

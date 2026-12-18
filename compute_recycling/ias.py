@@ -8,7 +8,7 @@ See docs/IAS.md.
 """
 from __future__ import annotations
 
-from .registry.store import validate, completeness, SCHEMA_PATH
+from .registry.store import validate, completeness, contract_parts, survival_generations, SCHEMA_PATH
 
 IAS_VERSION = "0.1"
-__all__ = ["validate", "completeness", "SCHEMA_PATH", "IAS_VERSION"]
+__all__ = ["validate", "completeness", "contract_parts", "survival_generations", "SCHEMA_PATH", "IAS_VERSION"]

@@ -1,6 +1,6 @@
-# Recycling Rate / Δ — measurement definition (draft v0.2)
+# Recycling Rate / Δ — measurement definition (draft v0.3)
 
-**Status:** draft v0.2, 2026-12-17. Supersedes the writing-centric draft v0.1. No recycling
+**Status:** draft v0.3, 2026-12-18 (dual denominators, equal-compute baseline, retirement). Supersedes the writing-centric draft v0.1. No recycling
 rate or break-even N\* has been claimed yet; `cr code-bench` (see [CODE-ASSETS.md](CODE-ASSETS.md))
 implements the code-asset comparison below. `POC_RESULTS.md` records the first smoke and
 its limits.
@@ -56,6 +56,33 @@ failures. A failed attempt is never dropped from cost.
 
 A recycling rate without its negative-transfer rate is marketing,
 not measurement.
+
+## Dual denominators (v0.3)
+
+Two rates, always reported together with their conversion rate:
+
+- **Compute denominator** -- avoided compute / historical compute
+  (the A1/A2/C token delta above). For narrative and concept
+ 占位. Its denominator is sunk cost and its numerator depreciates
+  roughly 13x/year at fixed capability, so it must never be the
+  pricing or acceptance number.
+- **Human-hours denominator** -- review-free reuse hours saved /
+  recycling hours invested (extraction + validation + contract).
+  For pricing and acceptance: same currency both sides, does not
+  depreciate, enters the P&L. Token spend is ~1.3-2.2% of developer
+  labour cost; the money is in review and maintenance debt
+  (interest empirically 23-33% of human hours per year).
+
+Rules: a measurement without a recorded **equal-compute baseline**
+(control arm at the same compute budget) is invalid and its rates
+are not claimed -- library-learning gains have vanished or reversed
+under equal-compute control. Reuse of assets that survived **0
+model/API generations** is pending verification and excluded from
+the numerator. The **retirement rate** is reported alongside, so
+the ruler cannot reward hoarding: an asset is retired when
+maintenance interest plus recycling cost exceed expected
+review-free savings over its remaining life
+(`measure/retirement.py`).
 
 ## Where recycled assets go: AI-Knowledge-Bank
 

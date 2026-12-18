@@ -32,7 +32,22 @@ mean completeness was 0.28 with six field groups at 0% fill.)
 `validation{method, criteria[], evidence_refs[], last_run}`,
 `lineage{parents[], derived_from}`,
 `economics{extract_cost, reuse_count, avoided_cost_est}`,
-`reviewed{kind: review-only|review-only-with-source-evidence|experiment-validated, by, when, note}`
+`reviewed{kind: review-only|review-only-with-source-evidence|experiment-validated, by, when, note}`,
+`contract{applicability_boundary[], compact_description, validation_gate{method, criteria[], evidence_refs[]}, retrieval{trigger_conditions[], selective}}`,
+`survival{generations_survived, last_verified_against}`,
+`economics{..., human_hours_invested, human_hours_saved, human_hours_saved_per_reuse, maintenance_rate_annual, reuse_probability, remaining_life_years}`
+
+## Contract completeness
+
+`completeness` is no longer an optional-field fill rate. It is the
+fraction of the four contract parts present -- applicability
+boundary, compact complete description, intake validation gate,
+selective retrieval (`contract_parts()` in `registry/store.py`;
+legacy fields that already carried a part still count). Missing
+any one part, reuse can go negative-transfer: the parts decide
+the recycling rate's sign, not the volume of stored text.
+`survival.generations_survived: 0` means pending verification and
+is excluded from recycling-rate numerators.
 
 ## Rules
 
